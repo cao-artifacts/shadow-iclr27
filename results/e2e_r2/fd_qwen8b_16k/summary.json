@@ -1,0 +1,308 @@
+[
+ {
+  "arm": "exact",
+  "selector": "exact",
+  "level": null,
+  "remainder": "exact",
+  "stub": false,
+  "per_task": {
+   "fwe": 0.975,
+   "lb_2wikimqa": 0.4576190476190476,
+   "lb_hotpotqa": 0.44798035298035294,
+   "niah": 1.0,
+   "vt": 0.0
+  },
+  "n_task": {
+   "fwe": 40,
+   "lb_2wikimqa": 40,
+   "lb_hotpotqa": 40,
+   "niah": 40,
+   "vt": 40
+  },
+  "total": 0.5761198801198801,
+  "n": 200,
+  "cost_frac": 1.0,
+  "fallback_frac": 1.0,
+  "rel_all": null,
+  "rel_q": null
+ },
+ {
+  "arm": "fixed_drop_1/8@a4",
+  "selector": "fixed",
+  "level": 0.125,
+  "remainder": "drop",
+  "stub": false,
+  "per_task": {
+   "fwe": 1.0,
+   "lb_2wikimqa": 0.3801904761904762,
+   "lb_hotpotqa": 0.405770757020757,
+   "niah": 0.4,
+   "vt": 0.025
+  },
+  "n_task": {
+   "fwe": 40,
+   "lb_2wikimqa": 40,
+   "lb_hotpotqa": 40,
+   "niah": 40,
+   "vt": 40
+  },
+  "total": 0.44219224664224666,
+  "n": 200,
+  "cost_frac": 0.25271901902248295,
+  "fallback_frac": 0.003642073,
+  "rel_all": 0.10696541531336806,
+  "rel_q": 0.09501951085711806,
+  "diff": -0.13392763347763348,
+  "lo": -0.17355806818181818,
+  "hi": -0.0924324801587302,
+  "n_pairs": 200
+ },
+ {
+  "arm": "fixed_mean_1/32@a4",
+  "selector": "fixed",
+  "level": 0.03125,
+  "remainder": "mean",
+  "stub": false,
+  "per_task": {
+   "fwe": 0.8,
+   "lb_2wikimqa": 0.34902173913043477,
+   "lb_hotpotqa": 0.3014732142857143,
+   "niah": 0.05,
+   "vt": 0.0
+  },
+  "n_task": {
+   "fwe": 40,
+   "lb_2wikimqa": 40,
+   "lb_hotpotqa": 40,
+   "niah": 40,
+   "vt": 40
+  },
+  "total": 0.3000989906832298,
+  "n": 200,
+  "cost_frac": 0.1749988779344892,
+  "fallback_frac": 0.003642073,
+  "rel_all": 0.17070733026171875,
+  "rel_q": 0.1828338259361979,
+  "diff": -0.2760208894366503,
+  "lo": -0.322661148950687,
+  "hi": -0.22783425107501196,
+  "n_pairs": 200
+ },
+ {
+  "arm": "fixed_mean_1/4",
+  "selector": "fixed",
+  "level": 0.25,
+  "remainder": "mean",
+  "stub": false,
+  "per_task": {
+   "fwe": 0.775,
+   "lb_2wikimqa": 0.4003095238095238,
+   "lb_hotpotqa": 0.44488911450867974,
+   "niah": 0.2,
+   "vt": 0.0
+  },
+  "n_task": {
+   "fwe": 40,
+   "lb_2wikimqa": 40,
+   "lb_hotpotqa": 40,
+   "niah": 40,
+   "vt": 40
+  },
+  "total": 0.3640397276636407,
+  "n": 200,
+  "cost_frac": 0.2995457080974087,
+  "fallback_frac": 0.003642073,
+  "rel_all": 0.07568593837760416,
+  "rel_q": 0.1490631830293403,
+  "diff": -0.2120801524562394,
+  "lo": -0.2545629787784679,
+  "hi": -0.16555251552795033,
+  "n_pairs": 200
+ },
+ {
+  "arm": "fixed_mean_1/4@a4",
+  "selector": "fixed",
+  "level": 0.25,
+  "remainder": "mean",
+  "stub": false,
+  "per_task": {
+   "fwe": 0.975,
+   "lb_2wikimqa": 0.43949404761904765,
+   "lb_hotpotqa": 0.4152152014652014,
+   "niah": 0.85,
+   "vt": 0.05
+  },
+  "n_task": {
+   "fwe": 40,
+   "lb_2wikimqa": 40,
+   "lb_hotpotqa": 40,
+   "niah": 40,
+   "vt": 40
+  },
+  "total": 0.5459418498168498,
+  "n": 200,
+  "cost_frac": 0.3929558307195984,
+  "fallback_frac": 0.003642073,
+  "rel_all": 0.046507441917534725,
+  "rel_q": 0.04547148404357639,
+  "diff": -0.0301780303030303,
+  "lo": -0.06391931818181817,
+  "hi": 0.002709090909090905,
+  "n_pairs": 200
+ },
+ {
+  "arm": "fixed_mean_1/8@a4",
+  "selector": "fixed",
+  "level": 0.125,
+  "remainder": "mean",
+  "stub": false,
+  "per_task": {
+   "fwe": 0.95,
+   "lb_2wikimqa": 0.3801904761904762,
+   "lb_hotpotqa": 0.3902152014652015,
+   "niah": 0.425,
+   "vt": 0.0
+  },
+  "n_task": {
+   "fwe": 40,
+   "lb_2wikimqa": 40,
+   "lb_hotpotqa": 40,
+   "niah": 40,
+   "vt": 40
+  },
+  "total": 0.4290811355311355,
+  "n": 200,
+  "cost_frac": 0.2684090005566788,
+  "fallback_frac": 0.003642073,
+  "rel_all": 0.0809909035546875,
+  "rel_q": 0.0831644915624566,
+  "diff": -0.14703874458874458,
+  "lo": -0.18892253787878788,
+  "hi": -0.10670491883116882,
+  "n_pairs": 200
+ },
+ {
+  "arm": "tail_mean_0.05@a4",
+  "selector": "tail",
+  "level": 0.05,
+  "remainder": "mean",
+  "stub": false,
+  "per_task": {
+   "fwe": 0.925,
+   "lb_2wikimqa": 0.39144047619047617,
+   "lb_hotpotqa": 0.3753317515817516,
+   "niah": 0.7,
+   "vt": 0.05
+  },
+  "n_task": {
+   "fwe": 40,
+   "lb_2wikimqa": 40,
+   "lb_hotpotqa": 40,
+   "niah": 40,
+   "vt": 40
+  },
+  "total": 0.4883544455544455,
+  "n": 200,
+  "cost_frac": 0.4314356560554566,
+  "fallback_frac": 0.2851917898611111,
+  "rel_all": 0.04821375598485243,
+  "rel_q": 0.04569876304949176,
+  "diff": -0.08776543456543456,
+  "lo": -0.13392178571428573,
+  "hi": -0.03947931443556445,
+  "n_pairs": 200
+ },
+ {
+  "arm": "tail_mean_0.1@a4",
+  "selector": "tail",
+  "level": 0.1,
+  "remainder": "mean",
+  "stub": false,
+  "per_task": {
+   "fwe": 0.925,
+   "lb_2wikimqa": 0.35285714285714287,
+   "lb_hotpotqa": 0.35960978835978835,
+   "niah": 0.225,
+   "vt": 0.0
+  },
+  "n_task": {
+   "fwe": 40,
+   "lb_2wikimqa": 40,
+   "lb_hotpotqa": 40,
+   "niah": 40,
+   "vt": 40
+  },
+  "total": 0.3724933862433863,
+  "n": 200,
+  "cost_frac": 0.30723682102757005,
+  "fallback_frac": 0.13833797194444444,
+  "rel_all": 0.08411639911957465,
+  "rel_q": 0.07850531968562066,
+  "diff": -0.20362649387649387,
+  "lo": -0.2550088499463499,
+  "hi": -0.15499117063492066,
+  "n_pairs": 200
+ },
+ {
+  "arm": "oracle_exact",
+  "selector": null,
+  "level": null,
+  "remainder": null,
+  "stub": false,
+  "per_task": {
+   "fwe": 0.975,
+   "lb_2wikimqa": 0.4576190476190476,
+   "lb_hotpotqa": 0.44798035298035294,
+   "niah": 1.0,
+   "vt": 0.0
+  },
+  "n_task": {
+   "fwe": 40,
+   "lb_2wikimqa": 40,
+   "lb_hotpotqa": 40,
+   "niah": 40,
+   "vt": 40
+  },
+  "total": 0.5761198801198801,
+  "n": 200,
+  "cost_frac": 1.0,
+  "fallback_frac": 0.0,
+  "rel_all": null,
+  "rel_q": null,
+  "diff": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "n_pairs": 200
+ },
+ {
+  "arm": "oracle_0.03",
+  "selector": null,
+  "level": null,
+  "remainder": null,
+  "stub": false,
+  "per_task": {
+   "fwe": 0.975,
+   "lb_2wikimqa": 0.43261904761904757,
+   "lb_hotpotqa": 0.47298035298035296,
+   "niah": 1.0,
+   "vt": 0.0
+  },
+  "n_task": {
+   "fwe": 40,
+   "lb_2wikimqa": 40,
+   "lb_hotpotqa": 40,
+   "niah": 40,
+   "vt": 40
+  },
+  "total": 0.5761198801198801,
+  "n": 200,
+  "cost_frac": 0.22559703699280123,
+  "fallback_frac": 0.0534765625,
+  "rel_all": null,
+  "rel_q": null,
+  "diff": 0.0,
+  "lo": -0.015,
+  "hi": 0.015,
+  "n_pairs": 200
+ }
+]

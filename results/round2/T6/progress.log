@@ -1,0 +1,18 @@
+2026-09-25T20:46:58Z stage0 start: read brief/reviews/code; created code/round2/T6 (t6a_projected.py <- copy of code/round1/S21/e3_kernels.py sha256 438a3070..., t6b_basis.py <- copy of code/round1/S22/b6_subspace.py sha256 0287da2c...)
+2026-09-25T20:56:22Z stage1 rules frozen: results/round2/T6/rules.frozen.json sha256 771e61ef22fe1a58... (before any real-capture value of a new arm); synthetic tests 10/10
+2026-09-25T20:57:07Z indexing verified: K rows = input_tokens = len(input ids) (sha256 matches capture_plan input_sha256) for 3 seqs x 2 models; Llama position 0 = BOS 128000, Qwen has no BOS; capsweep kh = k[:start] -> history index j = position j (results/round2/T6/tmp/indexing_check.json)
+2026-09-25T20:57:07Z pilotA start -> <repo>/results/round2/T6/pilot/t6a
+2026-09-25T20:57:27Z pilotA done
+2026-09-25T20:57:54Z pilotA repro vs S21 PASSED: 160 windows (80/model); diag,p2,gate128_{p2,exactexp,zero} err_mean/err_median/per-row bitwise equal (max diff 0); wk window means <= 4.3e-16 rel; results/round2/T6/pilot/repro_check.json
+2026-09-25T20:57:54Z pilotB start -> <repo>/results/round2/T6/pilot/t6b
+2026-09-25T20:58:02Z pilotB done
+2026-09-25T20:58:22Z pilotB repro vs S22 PASSED: 160 windows; local/global/anchor_only/restricted(1/128,1/64) err_mean and J_trace, J_gap8_rel, M, T32, r8.cap, r8.E, r8.maxang, r8.sinF bitwise equal (max diff 0). Pilot invariants: wkviol 0, H\S in H', |H n H'| = m - |H n S|
+2026-09-25T20:58:22Z fullA start -> <repo>/results/round2/T6/t6a
+2026-09-25T21:06:56Z fullA done
+2026-09-25T21:06:56Z fullB start -> <repo>/results/round2/T6/t6b
+2026-09-25T21:07:47Z fullA repro vs S21 PASSED on all 5120 windows (2240+2880): existing arms err_mean/err_median/per-row bitwise equal; results/round2/T6/repro_full.json
+2026-09-25T21:08:58Z fullB done
+2026-09-25T21:09:08Z fullB repro vs S22 PASSED on all 5120 windows: local/global/anchor_only/restricted errors and spectral scalars bitwise equal
+2026-09-25T21:14:33Z aggregate done: results/round2/T6/aggregate.{json,md}; aggregate-level repro vs S21 (levels, CIs, closure .95357/.94414: diff 0) and vs S22 (cluster means, capture medians) PASSED; H and H' sets identical in sweeps A and B; prop:weighted violations 0
+2026-09-25T21:18:14Z report written: results/round2/T6/report.md (tables from aggregate.json via code/round2/T6/make_report.py); code_sha256.txt written; originals re-verified identical (code/, results/round1/S21, S22); nothing written under iclr.rank
+2026-09-25T21:18:14Z DONE. T6a: closure(e^t on H) .890/.815 vs full logits .954/.944 (share .933/.863). T6b-1: sink-only .316/.418; survival of .954/.944 under sink-in-all-arms control .673/.565; sink-controlled closure .922/.891. T6b-2: H' basis err .0273/.0321 (+.0067/+.0053 vs full, -.0158/-.0166 vs global), capture median .969/.980, H'-exact closure .662/.654

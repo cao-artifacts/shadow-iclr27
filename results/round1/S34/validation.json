@@ -1,0 +1,102 @@
+{
+ "fd_llama3b_16k": {
+  "arm": "fixed_mean_1/4_ctr@a4",
+  "cost_frac_identical_to_a4_units": 200,
+  "cost_pairs_identical_to_a4_units": 200,
+  "dir": "results/e2e_r3_center/fd_llama3b_16k",
+  "hosts": {
+   "da0480211ba0": 200
+  },
+  "max_abs_cost_frac_diff_vs_a4": 0.0,
+  "max_abs_cost_frac_diff_vs_closed_form": 0.0,
+  "mean_cost_frac": 0.3930640649057276,
+  "mean_cost_frac_4dp": "0.3931",
+  "mean_cost_frac_a4": 0.3930640649057276,
+  "mean_cost_frac_a4_4dp": "0.3931",
+  "model_dims": {
+   "Hq": 24,
+   "layers": 28
+  },
+  "n_failed_files": 0,
+  "n_input_sha_match_e2e_r2": 200,
+  "n_json": 200,
+  "n_passed": 200,
+  "n_within_1e4_of_closed_form": 200,
+  "ok": true,
+  "per_layer_gate_version_center_tail_sum_anchors": [
+   [
+    "r3",
+    "remainder",
+    "prefix",
+    [
+     0,
+     10,
+     21,
+     31
+    ]
+   ]
+  ],
+  "provenance": [
+   {
+    "anchor_gate_r3.py": "d7cad7b1",
+    "fd_anchor_run_r3.py": "a4c3d26b",
+    "fulldepth.py": "2e52f0f1",
+    "fulldepth_models.py": "dabbc951",
+    "torch": "2.13.0+cu129",
+    "transformers": "4.57.6"
+   }
+  ],
+  "provenance_matches_binding": true,
+  "seq_ids_equal_e2e_r2": true
+ },
+ "fd_qwen8b_16k": {
+  "arm": "fixed_mean_1/4_ctr@a4",
+  "cost_frac_identical_to_a4_units": 200,
+  "cost_pairs_identical_to_a4_units": 200,
+  "dir": "results/e2e_r3_center/fd_qwen8b_16k",
+  "hosts": {
+   "da0480211ba0": 200
+  },
+  "max_abs_cost_frac_diff_vs_a4": 0.0,
+  "max_abs_cost_frac_diff_vs_closed_form": 0.0,
+  "mean_cost_frac": 0.3929558307195984,
+  "mean_cost_frac_4dp": "0.3930",
+  "mean_cost_frac_a4": 0.3929558307195984,
+  "mean_cost_frac_a4_4dp": "0.3930",
+  "model_dims": {
+   "Hq": 32,
+   "layers": 36
+  },
+  "n_failed_files": 0,
+  "n_input_sha_match_e2e_r2": 200,
+  "n_json": 200,
+  "n_passed": 200,
+  "n_within_1e4_of_closed_form": 200,
+  "ok": true,
+  "per_layer_gate_version_center_tail_sum_anchors": [
+   [
+    "r3",
+    "remainder",
+    "prefix",
+    [
+     0,
+     10,
+     21,
+     31
+    ]
+   ]
+  ],
+  "provenance": [
+   {
+    "anchor_gate_r3.py": "d7cad7b1",
+    "fd_anchor_run_r3.py": "a4c3d26b",
+    "fulldepth.py": "2e52f0f1",
+    "fulldepth_models.py": "dabbc951",
+    "torch": "2.13.0+cu129",
+    "transformers": "4.57.6"
+   }
+  ],
+  "provenance_matches_binding": true,
+  "seq_ids_equal_e2e_r2": true
+ }
+}

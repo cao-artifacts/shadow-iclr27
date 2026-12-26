@@ -1,0 +1,1563 @@
+{
+ "checks": {
+  "all_pass": true,
+  "llama": {
+   "b4_partner_missing": 0,
+   "max_abs_dev_vs_S21_aggregate": 2.7755575615628914e-17,
+   "per_key": {
+    "dense floats": 0.0,
+    "diag": 0.0,
+    "favor_r8_M3003": 0.0,
+    "favor_r8_M45": 0.0,
+    "favor_r8_M495": 0.0,
+    "gate N/128": 0.0,
+    "gate N/16": 0.0,
+    "gate N/64": 0.0,
+    "p2": 0.0,
+    "p2s2": 0.0,
+    "p2s4": 0.0,
+    "shift_gauss": 0.0,
+    "sqcheb_fixed4": 0.0,
+    "sqcheb_fixed6": 0.0,
+    "sqcheb_fixed8": 0.0,
+    "sqcheb_oracle4": 0.0,
+    "sqcheb_oracle6": 0.0,
+    "sqcheb_oracle8": 0.0,
+    "taylor4": 0.0,
+    "taylor6": 2.7755575615628914e-17,
+    "taylor8": 0.0
+   }
+  },
+  "qwen": {
+   "b4_partner_missing": 0,
+   "max_abs_dev_vs_S21_aggregate": 0.0,
+   "per_key": {
+    "dense floats": 0.0,
+    "diag": 0.0,
+    "favor_r8_M3003": 0.0,
+    "favor_r8_M45": 0.0,
+    "favor_r8_M495": 0.0,
+    "gate N/128": 0.0,
+    "gate N/16": 0.0,
+    "gate N/64": 0.0,
+    "p2": 0.0,
+    "p2s2": 0.0,
+    "p2s4": 0.0,
+    "shift_gauss": 0.0,
+    "sqcheb_fixed4": 0.0,
+    "sqcheb_fixed6": 0.0,
+    "sqcheb_fixed8": 0.0,
+    "sqcheb_oracle4": 0.0,
+    "sqcheb_oracle6": 0.0,
+    "sqcheb_oracle8": 0.0,
+    "taylor4": 0.0,
+    "taylor6": 0.0,
+    "taylor8": 0.0
+   }
+  }
+ },
+ "floats_per_block": "separable: states x (d_v+1), d_v=128 (basis not counted); gate: m(d+d_v)+(d+d_v+1); dense: N(d+d_v); gate and dense averaged over the windows of the group",
+ "models": {
+  "llama": {
+   "all": {
+    "b4_windows": 2240,
+    "candidates": {
+     "favor_r8_M3003": {
+      "ci95": [
+       0.08031633742295306,
+       0.08580126365926087
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.08316050635554688,
+      "states": 3003
+     },
+     "favor_r8_M45": {
+      "ci95": [
+       0.10518286139786533,
+       0.11237284174638633
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.10897089830705883,
+      "states": 45
+     },
+     "favor_r8_M495": {
+      "ci95": [
+       0.08824474981791508,
+       0.09479338432474561
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.09164178255816544,
+      "states": 495
+     },
+     "p2": {
+      "ci95": [
+       0.06686378053806281,
+       0.07233065447901486
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.0695007757559565,
+      "states": 45
+     },
+     "p2s2": {
+      "ci95": [
+       0.044741573256436344,
+       0.04920696284588065
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.04688238050860646,
+      "states": 495
+     },
+     "p2s4": {
+      "ci95": [
+       0.025401469646850066,
+       0.028236027173684
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.026764423147218504,
+      "states": 12870
+     },
+     "shift_gauss": {
+      "ci95": [
+       0.15721591642997215,
+       0.16692735119968158
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.16214593940953664,
+      "states": 45
+     },
+     "sqcheb_fixed4": {
+      "ci95": [
+       0.2061401491519194,
+       0.2120313626616257
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.20910410997036366,
+      "states": 495
+     },
+     "sqcheb_fixed6": {
+      "ci95": [
+       0.11862946104393149,
+       0.12310063910361056
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.12078069156937828,
+      "states": 3003
+     },
+     "sqcheb_fixed8": {
+      "ci95": [
+       0.20877271398508399,
+       0.214005037198203
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.21137755012236062,
+      "states": 12870
+     },
+     "sqcheb_oracle4": {
+      "ci95": [
+       0.10593863012426936,
+       0.11277038495912986
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.1093879401552019,
+      "states": 495
+     },
+     "sqcheb_oracle6": {
+      "ci95": [
+       0.09372376289101411,
+       0.10026374299821662
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.09689649627750667,
+      "states": 3003
+     },
+     "sqcheb_oracle8": {
+      "ci95": [
+       0.07115786118487295,
+       0.07779383776213984
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.07431904176726492,
+      "states": 12870
+     },
+     "taylor4": {
+      "ci95": [
+       0.06743663168349466,
+       0.07320491320464297
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.07020308769372893,
+      "states": 495
+     },
+     "taylor6": {
+      "ci95": [
+       0.06142491544592907,
+       0.06701782193457051
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.06416728063700342,
+      "states": 3003
+     },
+     "taylor8": {
+      "ci95": [
+       0.05252294156104507,
+       0.0574276051149331
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.05492442358824499,
+      "states": 12870
+     }
+    },
+    "dense_floats_per_block_mean": 2287001.6,
+    "gate": [
+     {
+      "ci95": [
+       0.026115050066892364,
+       0.02818297993665227
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 18138.6,
+      "key": "gate.anchor_mass.f0.007812.anchor_only",
+      "m": "N/128",
+      "mean": 0.027165423238654323
+     },
+     {
+      "ci95": [
+       0.023311324065551454,
+       0.025348706132528626
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 36033.0,
+      "key": "gate.anchor_mass.f0.015625.anchor_only",
+      "m": "N/64",
+      "mean": 0.024353939947112123
+     },
+     {
+      "ci95": [
+       0.020198853871249135,
+       0.022106105973695306
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 71725.8,
+      "key": "gate.anchor_mass.f0.031250.anchor_only",
+      "m": "N/32",
+      "mean": 0.02115175893935074
+     },
+     {
+      "ci95": [
+       0.016778567963639714,
+       0.01816706725168062
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 143194.6,
+      "key": "gate.anchor_mass.f0.062500.anchor_only",
+      "m": "N/16",
+      "mean": 0.017478881618392336
+     },
+     {
+      "ci95": [
+       0.012786185356476354,
+       0.013781041125881816
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 286132.2,
+      "key": "gate.anchor_mass.f0.125000.anchor_only",
+      "m": "N/8",
+      "mean": 0.01330369601066871
+     },
+     {
+      "ci95": [
+       0.008459265376216857,
+       0.009122703646490813
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 572007.4,
+      "key": "gate.anchor_mass.f0.250000.anchor_only",
+      "m": "N/4",
+      "mean": 0.008798690118216464
+     }
+    ],
+    "history_mean": 8933.6,
+    "reference": {
+     "diag": {
+      "ci95": [
+       0.019674721312430542,
+       0.0215129316654532
+      ],
+      "clusters": 20,
+      "mean": 0.020547489042812155
+     }
+    },
+    "windows": 2240
+   },
+   "late": {
+    "b4_windows": 1120,
+    "candidates": {
+     "favor_r8_M3003": {
+      "ci95": [
+       0.08921514747785873,
+       0.09625851149239183
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.09291806874524906,
+      "states": 3003
+     },
+     "favor_r8_M45": {
+      "ci95": [
+       0.11642087413219429,
+       0.12531363514475263
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.12120688017414652,
+      "states": 45
+     },
+     "favor_r8_M495": {
+      "ci95": [
+       0.09911650530483514,
+       0.10703529132515169
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.10327921944471856,
+      "states": 495
+     },
+     "p2": {
+      "ci95": [
+       0.07546650625597033,
+       0.08045338038138959
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.0777874297825183,
+      "states": 45
+     },
+     "p2s2": {
+      "ci95": [
+       0.05074433724969051,
+       0.0555590240027825
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.05302662806574836,
+      "states": 495
+     },
+     "p2s4": {
+      "ci95": [
+       0.028038573197830614,
+       0.031170071214173947
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.029539514441057242,
+      "states": 12870
+     },
+     "shift_gauss": {
+      "ci95": [
+       0.17625256855974186,
+       0.1846454326692339
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.18028111628337612,
+      "states": 45
+     },
+     "sqcheb_fixed4": {
+      "ci95": [
+       0.20089559412957256,
+       0.20957512051873572
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.2046383156211884,
+      "states": 495
+     },
+     "sqcheb_fixed6": {
+      "ci95": [
+       0.1273785117022022,
+       0.13379043962985865
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.1305241131086795,
+      "states": 3003
+     },
+     "sqcheb_fixed8": {
+      "ci95": [
+       0.20357658210765264,
+       0.21086244582680833
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.20676861788297768,
+      "states": 12870
+     },
+     "sqcheb_oracle4": {
+      "ci95": [
+       0.12843697020681824,
+       0.1329073762448046
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.13050451144436748,
+      "states": 495
+     },
+     "sqcheb_oracle6": {
+      "ci95": [
+       0.11092100316775254,
+       0.11668092621057324
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.11378318409762529,
+      "states": 3003
+     },
+     "sqcheb_oracle8": {
+      "ci95": [
+       0.0911578034313547,
+       0.09741769562878166
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.09405270853953311,
+      "states": 12870
+     },
+     "taylor4": {
+      "ci95": [
+       0.07648024520532143,
+       0.08212849418168021
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.0792908895174986,
+      "states": 495
+     },
+     "taylor6": {
+      "ci95": [
+       0.07023738034539335,
+       0.0762729692261153
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.07324025292675171,
+      "states": 3003
+     },
+     "taylor8": {
+      "ci95": [
+       0.05979274238366764,
+       0.06543608823519763
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.06263607010952163,
+      "states": 12870
+     }
+    },
+    "dense_floats_per_block_mean": 3658137.6,
+    "gate": [
+     {
+      "ci95": [
+       0.0258465668794659,
+       0.02767505926923594
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 28877.8,
+      "key": "gate.anchor_mass.f0.007812.anchor_only",
+      "m": "N/128",
+      "mean": 0.026780026435772614
+     },
+     {
+      "ci95": [
+       0.023412118327411562,
+       0.025247097992695183
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 57511.4,
+      "key": "gate.anchor_mass.f0.015625.anchor_only",
+      "m": "N/64",
+      "mean": 0.024313176414873232
+     },
+     {
+      "ci95": [
+       0.02063191820022164,
+       0.02247657142736149
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 114573.8,
+      "key": "gate.anchor_mass.f0.031250.anchor_only",
+      "m": "N/32",
+      "mean": 0.021531442487904277
+     },
+     {
+      "ci95": [
+       0.01745984970759024,
+       0.01892623096487743
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 228890.6,
+      "key": "gate.anchor_mass.f0.062500.anchor_only",
+      "m": "N/16",
+      "mean": 0.018174880797923947
+     },
+     {
+      "ci95": [
+       0.013452139593924677,
+       0.014520033777147886
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 457524.2,
+      "key": "gate.anchor_mass.f0.125000.anchor_only",
+      "m": "N/8",
+      "mean": 0.013976557115963639
+     },
+     {
+      "ci95": [
+       0.008928158161102961,
+       0.009583023444080104
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 914791.4,
+      "key": "gate.anchor_mass.f0.250000.anchor_only",
+      "m": "N/4",
+      "mean": 0.009245809946852751
+     }
+    ],
+    "history_mean": 14289.6,
+    "reference": {
+     "diag": {
+      "ci95": [
+       0.020691791787584592,
+       0.022683188558285355
+      ],
+      "clusters": 20,
+      "mean": 0.02167497340585158
+     }
+    },
+    "windows": 1120
+   },
+   "quarter": {
+    "b4_windows": 1120,
+    "candidates": {
+     "favor_r8_M3003": {
+      "ci95": [
+       0.06951582329490426,
+       0.0771692443028936
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.07340294396584472,
+      "states": 3003
+     },
+     "favor_r8_M45": {
+      "ci95": [
+       0.0914749678384877,
+       0.10176546086353885
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.0967349164399711,
+      "states": 45
+     },
+     "favor_r8_M495": {
+      "ci95": [
+       0.07529701644443204,
+       0.08455309379228552
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.08000434567161228,
+      "states": 495
+     },
+     "p2": {
+      "ci95": [
+       0.05671056092529738,
+       0.06594927830017416
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.06121412172939472,
+      "states": 45
+     },
+     "p2s2": {
+      "ci95": [
+       0.03745413903465809,
+       0.04434957372213709
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.04073813295146456,
+      "states": 495
+     },
+     "p2s4": {
+      "ci95": [
+       0.02184373140166331,
+       0.026358157445303045
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.023989331853379765,
+      "states": 12870
+     },
+     "shift_gauss": {
+      "ci95": [
+       0.13507727172802705,
+       0.1526860886328649
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.1440107625356972,
+      "states": 45
+     },
+     "sqcheb_fixed4": {
+      "ci95": [
+       0.2076768488318132,
+       0.21968449496082837
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.21356990431953898,
+      "states": 495
+     },
+     "sqcheb_fixed6": {
+      "ci95": [
+       0.10781335857233479,
+       0.11412071683843325
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.11103727003007706,
+      "states": 3003
+     },
+     "sqcheb_fixed8": {
+      "ci95": [
+       0.21031924381473185,
+       0.2219045223819829
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.21598648236174361,
+      "states": 12870
+     },
+     "sqcheb_oracle4": {
+      "ci95": [
+       0.08188347967735841,
+       0.09437550497583572
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.08827136886603634,
+      "states": 495
+     },
+     "sqcheb_oracle6": {
+      "ci95": [
+       0.07441495954497289,
+       0.08578293979299798
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.08000980845738805,
+      "states": 3003
+     },
+     "sqcheb_oracle8": {
+      "ci95": [
+       0.04925585218024492,
+       0.06000625260155768
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.05458537499499674,
+      "states": 12870
+     },
+     "taylor4": {
+      "ci95": [
+       0.05668206221929432,
+       0.06587936444053558
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.06111528586995929,
+      "states": 495
+     },
+     "taylor6": {
+      "ci95": [
+       0.0510564357671286,
+       0.059518645061865764
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.055094308347255094,
+      "states": 3003
+     },
+     "taylor8": {
+      "ci95": [
+       0.043830907416116435,
+       0.0508293056016412
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.047212777066968345,
+      "states": 12870
+     }
+    },
+    "dense_floats_per_block_mean": 915865.6,
+    "gate": [
+     {
+      "ci95": [
+       0.02553381512836765,
+       0.029460817410563687
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 7399.4,
+      "key": "gate.anchor_mass.f0.007812.anchor_only",
+      "m": "N/128",
+      "mean": 0.02755082004153604
+     },
+     {
+      "ci95": [
+       0.022357001625202703,
+       0.026289954336179727
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 14554.6,
+      "key": "gate.anchor_mass.f0.015625.anchor_only",
+      "m": "N/64",
+      "mean": 0.024394703479351007
+     },
+     {
+      "ci95": [
+       0.018960888883016905,
+       0.02246933763961467
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 28877.8,
+      "key": "gate.anchor_mass.f0.031250.anchor_only",
+      "m": "N/32",
+      "mean": 0.020772075390797208
+     },
+     {
+      "ci95": [
+       0.015416452053817977,
+       0.018099128676197132
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 57498.6,
+      "key": "gate.anchor_mass.f0.062500.anchor_only",
+      "m": "N/16",
+      "mean": 0.016782882438860728
+     },
+     {
+      "ci95": [
+       0.011647600491916944,
+       0.013589980204040824
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 114740.2,
+      "key": "gate.anchor_mass.f0.125000.anchor_only",
+      "m": "N/8",
+      "mean": 0.012630834905373783
+     },
+     {
+      "ci95": [
+       0.00764740098970621,
+       0.0090533735724054
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 229223.4,
+      "key": "gate.anchor_mass.f0.250000.anchor_only",
+      "m": "N/4",
+      "mean": 0.008351570289580178
+     }
+    ],
+    "history_mean": 3577.6,
+    "reference": {
+     "diag": {
+      "ci95": [
+       0.017816111742066845,
+       0.02095269062919513
+      ],
+      "clusters": 20,
+      "mean": 0.019420004679772732
+     }
+    },
+    "windows": 1120
+   }
+  },
+  "qwen": {
+   "all": {
+    "b4_windows": 2880,
+    "candidates": {
+     "favor_r8_M3003": {
+      "ci95": [
+       0.09538949204400711,
+       0.09997930457356584
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.09770687307548168,
+      "states": 3003
+     },
+     "favor_r8_M45": {
+      "ci95": [
+       0.11463597575507727,
+       0.12032689433141261
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.11760627542609241,
+      "states": 45
+     },
+     "favor_r8_M495": {
+      "ci95": [
+       0.10160955490814992,
+       0.1069221840255193
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.10429969342765757,
+      "states": 495
+     },
+     "p2": {
+      "ci95": [
+       0.0625153694778793,
+       0.06788170819224375
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.06526333264432058,
+      "states": 45
+     },
+     "p2s2": {
+      "ci95": [
+       0.04664129062295755,
+       0.05095630878160198
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.048838927616096525,
+      "states": 495
+     },
+     "p2s4": {
+      "ci95": [
+       0.03515901122168525,
+       0.03798388709043001
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.036571482334720504,
+      "states": 12870
+     },
+     "shift_gauss": {
+      "ci95": [
+       0.15456019465412912,
+       0.16714833993208292
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.16092946118979423,
+      "states": 45
+     },
+     "sqcheb_fixed4": {
+      "ci95": [
+       0.17146849046046797,
+       0.17648647431272982
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.17399292378823666,
+      "states": 495
+     },
+     "sqcheb_fixed6": {
+      "ci95": [
+       0.1479255649430388,
+       0.15475596415675313
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.15120185957414647,
+      "states": 3003
+     },
+     "sqcheb_fixed8": {
+      "ci95": [
+       0.17371133689767018,
+       0.17883647176109002
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.17630022233806264,
+      "states": 12870
+     },
+     "sqcheb_oracle4": {
+      "ci95": [
+       0.12306244093802517,
+       0.12750065780199368
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.12531981338888498,
+      "states": 495
+     },
+     "sqcheb_oracle6": {
+      "ci95": [
+       0.11576922860817392,
+       0.1204213448194203
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.11812223456341611,
+      "states": 3003
+     },
+     "sqcheb_oracle8": {
+      "ci95": [
+       0.09694462803374423,
+       0.10288804064660997
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.09993714963080443,
+      "states": 12870
+     },
+     "taylor4": {
+      "ci95": [
+       0.05357498660534704,
+       0.05915642489275197
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.05641682570580357,
+      "states": 495
+     },
+     "taylor6": {
+      "ci95": [
+       0.04611869358865019,
+       0.0512916209355085
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.048805437695097945,
+      "states": 3003
+     },
+     "taylor8": {
+      "ci95": [
+       0.03981594802174424,
+       0.04417487664617948
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.042131498199230066,
+      "states": 12870
+     }
+    },
+    "dense_floats_per_block_mean": 2324684.8,
+    "gate": [
+     {
+      "ci95": [
+       0.032586533789818,
+       0.0350268485759402
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 18433.0,
+      "key": "gate.anchor_mass.f0.007812.anchor_only",
+      "m": "N/128",
+      "mean": 0.03378788026048969
+     },
+     {
+      "ci95": [
+       0.02761898864204574,
+       0.029959646105987926
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 36615.4,
+      "key": "gate.anchor_mass.f0.015625.anchor_only",
+      "m": "N/64",
+      "mean": 0.028802623638027387
+     },
+     {
+      "ci95": [
+       0.02284241352686775,
+       0.02518711102991541
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 72903.4,
+      "key": "gate.anchor_mass.f0.031250.anchor_only",
+      "m": "N/32",
+      "mean": 0.02403616614868939
+     },
+     {
+      "ci95": [
+       0.018093071479477252,
+       0.020302016334720247
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 145549.8,
+      "key": "gate.anchor_mass.f0.062500.anchor_only",
+      "m": "N/16",
+      "mean": 0.019207335270217476
+     },
+     {
+      "ci95": [
+       0.01349296972737941,
+       0.015302732045593471
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 290842.6,
+      "key": "gate.anchor_mass.f0.125000.anchor_only",
+      "m": "N/8",
+      "mean": 0.014378260683596258
+     },
+     {
+      "ci95": [
+       0.008709121013288787,
+       0.010042772244949963
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 581428.2,
+      "key": "gate.anchor_mass.f0.250000.anchor_only",
+      "m": "N/4",
+      "mean": 0.009358807978021794
+     }
+    ],
+    "history_mean": 9080.8,
+    "reference": {
+     "diag": {
+      "ci95": [
+       0.025865143282077965,
+       0.02776173163431697
+      ],
+      "clusters": 20,
+      "mean": 0.02681816654293796
+     }
+    },
+    "windows": 2880
+   },
+   "late": {
+    "b4_windows": 1440,
+    "candidates": {
+     "favor_r8_M3003": {
+      "ci95": [
+       0.10172562152042137,
+       0.10753250421250556
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.10466075319521598,
+      "states": 3003
+     },
+     "favor_r8_M45": {
+      "ci95": [
+       0.12116662921792568,
+       0.12819043878635303
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.12481374771724714,
+      "states": 45
+     },
+     "favor_r8_M495": {
+      "ci95": [
+       0.10890000744144258,
+       0.11574117012286829
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.11240998394790827,
+      "states": 495
+     },
+     "p2": {
+      "ci95": [
+       0.07401044740580708,
+       0.0822503105096013
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.07794757862343867,
+      "states": 45
+     },
+     "p2s2": {
+      "ci95": [
+       0.05680602942877117,
+       0.06435009031490396
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.06026418703915419,
+      "states": 495
+     },
+     "p2s4": {
+      "ci95": [
+       0.04181835289102194,
+       0.047387459794200885
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.04434768676491414,
+      "states": 12870
+     },
+     "shift_gauss": {
+      "ci95": [
+       0.17186257589109624,
+       0.1873878417844694
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.17954831129541868,
+      "states": 45
+     },
+     "sqcheb_fixed4": {
+      "ci95": [
+       0.1805064383576917,
+       0.18453377078507896
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.18251490076856505,
+      "states": 495
+     },
+     "sqcheb_fixed6": {
+      "ci95": [
+       0.1646626507796243,
+       0.17516755233636183
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.16937285836918736,
+      "states": 3003
+     },
+     "sqcheb_fixed8": {
+      "ci95": [
+       0.18375552579678442,
+       0.1880810242427518
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.18597436207002746,
+      "states": 12870
+     },
+     "sqcheb_oracle4": {
+      "ci95": [
+       0.15059895266935006,
+       0.1580707961837875
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.15425300067099065,
+      "states": 495
+     },
+     "sqcheb_oracle6": {
+      "ci95": [
+       0.13899520076923996,
+       0.14848915180873787
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.14338410566082566,
+      "states": 3003
+     },
+     "sqcheb_oracle8": {
+      "ci95": [
+       0.12656251497920376,
+       0.13664043394902345
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.13129001348902872,
+      "states": 12870
+     },
+     "taylor4": {
+      "ci95": [
+       0.06562664845302954,
+       0.07402419516818065
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.06970502644867248,
+      "states": 495
+     },
+     "taylor6": {
+      "ci95": [
+       0.05706713265270676,
+       0.06479768637414623
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.0609406576212456,
+      "states": 3003
+     },
+     "taylor8": {
+      "ci95": [
+       0.04901252725689135,
+       0.05579828723742218
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.05245129988612509,
+      "states": 12870
+     }
+    },
+    "dense_floats_per_block_mean": 3718758.4,
+    "gate": [
+     {
+      "ci95": [
+       0.03418294366259338,
+       0.037357170069363274
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 29338.6,
+      "key": "gate.anchor_mass.f0.007812.anchor_only",
+      "m": "N/128",
+      "mean": 0.035768815437420776
+     },
+     {
+      "ci95": [
+       0.029570046292673693,
+       0.03311948327443481
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 58433.0,
+      "key": "gate.anchor_mass.f0.015625.anchor_only",
+      "m": "N/64",
+      "mean": 0.031248992387211388
+     },
+     {
+      "ci95": [
+       0.02520772448553158,
+       0.028820631687619645
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 116468.2,
+      "key": "gate.anchor_mass.f0.031250.anchor_only",
+      "m": "N/32",
+      "mean": 0.026870631710878872
+     },
+     {
+      "ci95": [
+       0.02071026010132457,
+       0.02395432156071448
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 232679.4,
+      "key": "gate.anchor_mass.f0.062500.anchor_only",
+      "m": "N/16",
+      "mean": 0.02217714836082092
+     },
+     {
+      "ci95": [
+       0.01600363703015575,
+       0.018805487191174326
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 465101.8,
+      "key": "gate.anchor_mass.f0.125000.anchor_only",
+      "m": "N/8",
+      "mean": 0.017244587649762746
+     },
+     {
+      "ci95": [
+       0.010665633382078677,
+       0.012995267611976537
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 929946.6,
+      "key": "gate.anchor_mass.f0.250000.anchor_only",
+      "m": "N/4",
+      "mean": 0.011689450921351197
+     }
+    ],
+    "history_mean": 14526.4,
+    "reference": {
+     "diag": {
+      "ci95": [
+       0.028633832329470792,
+       0.03170489075462871
+      ],
+      "clusters": 20,
+      "mean": 0.03011895635052538
+     }
+    },
+    "windows": 1440
+   },
+   "quarter": {
+    "b4_windows": 1440,
+    "candidates": {
+     "favor_r8_M3003": {
+      "ci95": [
+       0.0879441039924077,
+       0.09368434882308764
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.09075299295574737,
+      "states": 3003
+     },
+     "favor_r8_M45": {
+      "ci95": [
+       0.10719472966755665,
+       0.11379824557938599
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.1103988031349377,
+      "states": 45
+     },
+     "favor_r8_M495": {
+      "ci95": [
+       0.09322824779899161,
+       0.09943381798029241
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.09618940290740689,
+      "states": 495
+     },
+     "p2": {
+      "ci95": [
+       0.049028765974138716,
+       0.056590128400417015
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.052579086665202536,
+      "states": 45
+     },
+     "p2s2": {
+      "ci95": [
+       0.034479024842048595,
+       0.04085856192192572
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.03741366819303886,
+      "states": 495
+     },
+     "p2s4": {
+      "ci95": [
+       0.02680075130524398,
+       0.0310777864441814
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.02879527790452686,
+      "states": 12870
+     },
+     "shift_gauss": {
+      "ci95": [
+       0.1338020993754177,
+       0.15091448957253667
+      ],
+      "clusters": 20,
+      "floats_per_block": 5805,
+      "mean": 0.14231061108416979,
+      "states": 45
+     },
+     "sqcheb_fixed4": {
+      "ci95": [
+       0.16204120692116677,
+       0.16912338795846074
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.16547094680790816,
+      "states": 495
+     },
+     "sqcheb_fixed6": {
+      "ci95": [
+       0.12950062515217933,
+       0.1362931122702059
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.1330308607791056,
+      "states": 3003
+     },
+     "sqcheb_fixed8": {
+      "ci95": [
+       0.1633613758371722,
+       0.17007624434348867
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.1666260826060978,
+      "states": 12870
+     },
+     "sqcheb_oracle4": {
+      "ci95": [
+       0.09324386287141379,
+       0.09966889410396457
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.09638662610677932,
+      "states": 495
+     },
+     "sqcheb_oracle6": {
+      "ci95": [
+       0.08917729239447632,
+       0.0968117386128786
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.09286036346600654,
+      "states": 3003
+     },
+     "sqcheb_oracle8": {
+      "ci95": [
+       0.06457084710831418,
+       0.07333249029443138
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.06858428577258013,
+      "states": 12870
+     },
+     "taylor4": {
+      "ci95": [
+       0.03932407507419193,
+       0.047736360760253144
+      ],
+      "clusters": 20,
+      "floats_per_block": 63855,
+      "mean": 0.04312862496293468,
+      "states": 495
+     },
+     "taylor6": {
+      "ci95": [
+       0.03306593784126465,
+       0.040967300799940314
+      ],
+      "clusters": 20,
+      "floats_per_block": 387387,
+      "mean": 0.03667021776895027,
+      "states": 3003
+     },
+     "taylor8": {
+      "ci95": [
+       0.028705956911189424,
+       0.035512652175841875
+      ],
+      "clusters": 20,
+      "floats_per_block": 1660230,
+      "mean": 0.031811696512335064,
+      "states": 12870
+     }
+    },
+    "dense_floats_per_block_mean": 930611.2,
+    "gate": [
+     {
+      "ci95": [
+       0.029319121602156738,
+       0.03459529936794306
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 7527.4,
+      "key": "gate.anchor_mass.f0.007812.anchor_only",
+      "m": "N/128",
+      "mean": 0.03180694508355861
+     },
+     {
+      "ci95": [
+       0.024120013678268677,
+       0.028931136503019053
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 14797.8,
+      "key": "gate.anchor_mass.f0.015625.anchor_only",
+      "m": "N/64",
+      "mean": 0.026356254888843394
+     },
+     {
+      "ci95": [
+       0.01926301568517258,
+       0.023426330041951493
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 29338.6,
+      "key": "gate.anchor_mass.f0.031250.anchor_only",
+      "m": "N/32",
+      "mean": 0.02120170058649991
+     },
+     {
+      "ci95": [
+       0.014619216245064766,
+       0.01808394334968286
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 58420.2,
+      "key": "gate.anchor_mass.f0.062500.anchor_only",
+      "m": "N/16",
+      "mean": 0.01623752217961403
+     },
+     {
+      "ci95": [
+       0.010321012792204112,
+       0.012896112273179917
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 116583.4,
+      "key": "gate.anchor_mass.f0.125000.anchor_only",
+      "m": "N/8",
+      "mean": 0.011511933717429767
+     },
+     {
+      "ci95": [
+       0.006330571546671195,
+       0.007829859455488367
+      ],
+      "clusters": 20,
+      "floats_per_block_mean": 232909.8,
+      "key": "gate.anchor_mass.f0.250000.anchor_only",
+      "m": "N/4",
+      "mean": 0.007028165034692386
+     }
+    ],
+    "history_mean": 3635.2,
+    "reference": {
+     "diag": {
+      "ci95": [
+       0.021926792680078543,
+       0.025351469286143544
+      ],
+      "clusters": 20,
+      "mean": 0.02351737673535053
+     }
+    },
+    "windows": 1440
+   }
+  }
+ },
+ "protocol": "b4 cluster aggregation (capagg.level_cluster_stat), 95% cluster bootstrap 2000 x seed 202609102",
+ "states": {
+  "favor_r8_M3003": 3003,
+  "favor_r8_M45": 45,
+  "favor_r8_M495": 495,
+  "p2": 45,
+  "p2s2": 495,
+  "p2s4": 12870,
+  "shift_gauss": 45,
+  "sqcheb_fixed4": 495,
+  "sqcheb_fixed6": 3003,
+  "sqcheb_fixed8": 12870,
+  "sqcheb_oracle4": 495,
+  "sqcheb_oracle6": 3003,
+  "sqcheb_oracle8": 12870,
+  "taylor4": 495,
+  "taylor6": 3003,
+  "taylor8": 12870
+ },
+ "step": "S40",
+ "what": "mean L2/Vmax against floats per block on the test split, quarter and late windows separately; separable candidates from the S21 sweep (local r=8 coordinates), zero-order gate from results/b4_test"
+}

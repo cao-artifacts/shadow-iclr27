@@ -1,0 +1,103 @@
+{
+ "n16384": {
+  "pairs": {
+   "fixed_mean_1/4@a4": 0.39197412839487333,
+   "fixed_drop_1/4@a4": 0.37625877326823315,
+   "quoka_mean_1/4": 0.3921663826182007,
+   "quoka_drop_1/4": 0.3764510274915605,
+   "fixed_rk16off_1/4@a4 (= fixed_rk16_1/4@a4)": 0.3949286695148001,
+   "fixed_rk4off_1/4@a4": 0.3809262473298749,
+   "fixed_m1u_1/4@a4": 0.8911498464678059
+  },
+  "macs": {
+   "fixed_mean_1/4@a4": 0.3413869979434673,
+   "fixed_drop_1/4@a4": 0.31388465059505644,
+   "quoka_mean_1/4": 0.34157925216679463,
+   "quoka_drop_1/4": 0.3140769048183838,
+   "fixed_rk16off_1/4@a4 (= fixed_rk16_1/4@a4)": 0.33255454684162344,
+   "fixed_rk4off_1/4@a4": 0.3185521246566982,
+   "fixed_m1u_1/4@a4": 0.8288371119005927
+  }
+ },
+ "e2e": {
+  "fd_llama3b_16k|pairs": {
+   "fixed_mean_1/4@a4": 0.3930640649057276,
+   "fixed_drop_1/4@a4": 0.37737688084899335,
+   "quoka_mean_1/4": 0.39331567549264,
+   "quoka_drop_1/4": 0.37762849143590566,
+   "fixed_rk16off_1/4@a4 (= fixed_rk16_1/4@a4)": 0.41432663619176274,
+   "fixed_rk4off_1/4@a4": 0.3866143196846857,
+   "fixed_m1u_1/4@a4": 0.8962818278717011
+  },
+  "fd_qwen8b_16k|pairs": {
+   "fixed_mean_1/4@a4": 0.3929558307195984,
+   "fixed_drop_1/4@a4": 0.37726584918540246,
+   "quoka_mean_1/4": 0.39320344139712377,
+   "quoka_drop_1/4": 0.3775134598629279,
+   "fixed_rk16off_1/4@a4 (= fixed_rk16_1/4@a4)": 0.412845578495106,
+   "fixed_rk4off_1/4@a4": 0.38616078151282834,
+   "fixed_m1u_1/4@a4": 0.8959288567548249
+  },
+  "fd_llama3b_16k|macs": {
+   "fixed_mean_1/4@a4": 0.34260559416520986,
+   "fixed_drop_1/4@a4": 0.3151145689338926,
+   "quoka_mean_1/4": 0.3428572047521222,
+   "quoka_drop_1/4": 0.315366179520805,
+   "fixed_rk16off_1/4@a4 (= fixed_rk16_1/4@a4)": 0.35206432427666207,
+   "fixed_rk4off_1/4@a4": 0.32435200776958495,
+   "fixed_m1u_1/4@a4": 0.8340998569608373
+  },
+  "fd_qwen8b_16k|macs": {
+   "fixed_mean_1/4@a4": 0.34248578873813285,
+   "fixed_drop_1/4@a4": 0.31499243410394273,
+   "quoka_mean_1/4": 0.3427333994156583,
+   "quoka_drop_1/4": 0.3152400447814681,
+   "fixed_rk16off_1/4@a4 (= fixed_rk16_1/4@a4)": 0.3505721634136462,
+   "fixed_rk4off_1/4@a4": 0.3238873664313686,
+   "fixed_m1u_1/4@a4": 0.8337345054788127
+  }
+ },
+ "quoka_vs_a4": {
+  "fd_llama3b_16k|pairs": {
+   "n_inputs": 200,
+   "N_min": 4310,
+   "N_max": 16384,
+   "mean_rel_max": 0.0018002576420235172,
+   "mean_rel_min": 0.0004904768182396602,
+   "drop_rel_max": 0.0018723699634668467,
+   "drop_rel_min": 0.0005109627654855675,
+   "all_within_1pct": true
+  },
+  "fd_qwen8b_16k|pairs": {
+   "n_inputs": 200,
+   "N_min": 4194,
+   "N_max": 16384,
+   "mean_rel_max": 0.0018839934275460823,
+   "mean_rel_min": 0.0004904768182396602,
+   "drop_rel_max": 0.0019612734385621167,
+   "drop_rel_min": 0.0005109627654855675,
+   "all_within_1pct": true
+  },
+  "fd_llama3b_16k|macs": {
+   "n_inputs": 200,
+   "N_min": 4310,
+   "N_max": 16384,
+   "mean_rel_max": 0.0020530481907232723,
+   "mean_rel_min": 0.0005631562551753344,
+   "drop_rel_max": 0.0022263206690664727,
+   "drop_rel_min": 0.0006124996012479844,
+   "all_within_1pct": true
+  },
+  "fd_qwen8b_16k|macs": {
+   "n_inputs": 200,
+   "N_min": 4194,
+   "N_max": 16384,
+   "mean_rel_max": 0.002155462861486601,
+   "mean_rel_min": 0.0005631562551753344,
+   "drop_rel_max": 0.002342672502234633,
+   "drop_rel_min": 0.0006124996012479844,
+   "all_within_1pct": true
+  }
+ },
+ "note": "Block structure as anchor_gate_r3b (offset 0): first block and a final partial block dense; gated block = the r3 ledger (code/tools/cost_ledger.py) plus the S72 terms (code/round1/S72/budget_map.py): quoka_style overhead; momentkv_prefix; reskv_prefix with the per-block refit (iters r s d MACs) for s <= F = 2048 and the new-key assignment (L r d) after."
+}

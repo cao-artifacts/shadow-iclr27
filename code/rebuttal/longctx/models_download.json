@@ -1,0 +1,10 @@
+{
+ "note": "config for code/rebuttal/fresh_struct/pod/download_models.py --config (format of fresh_struct pipeline.json: models + collections with the wl dirs whose model_manifest.json is the frozen identity)",
+ "models": {
+  "llama": {"hf": "unsloth/Llama-3.2-3B", "revision": "d4446454d87d51aa42e1fb174f25acc5f8762331"},
+  "qwen": {"hf": "Qwen/Qwen3-8B-Base", "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4"}
+ },
+ "collections": {
+  "long": {"wl": {"llama": "iclr.rank/data/wl/fd_llama3b_128k", "qwen": "iclr.rank/data/wl/fd_qwen8b_32k"}}
+ }
+}

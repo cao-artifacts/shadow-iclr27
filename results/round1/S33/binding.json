@@ -1,0 +1,147 @@
+{
+ "analysis": {
+  "delta": 0.05,
+  "holm": "across the 2 models, one-sided alpha .025 on p_ni",
+  "primary_endpoint": "E4",
+  "registered": "code/round1/S18/prereg_analysis.py (s33_judgment, ni_holm, endpoint, ceiling_checks, recovered_fraction)",
+  "script": "code/round1/S33/analyze_s33.py"
+ },
+ "arms": {
+  "conditional_d": "fixed_mean_13/64@b8: run only if the primary comparison fails on at least one model (s33_judgment.arm_d_triggered_if_budget_allows) and the S04 --spent balance allows ~5 GPU-h; exploratory, descriptive only (17a 5.2)",
+  "models": [
+   "fd_llama3b_16k",
+   "fd_qwen8b_16k"
+  ],
+  "n_inputs_per_model": 200,
+  "primary": "fixed_mean_1/4@prog4",
+  "secondary": [
+   "fixed_mean_11/32",
+   "fixed_mean_1/4@prev4"
+  ]
+ },
+ "authority": "confirmed by the author delegation of 2026-09-25 (registered plan 17a sec. 5.2; S33 spec)",
+ "code_note": "anchor_gate_r3.py / fd_anchor_run_r3.py are the S73 versions (S73 options off by default; every r2 and S15 arm torch.equal to the S15 version, S73 report sec. 3)",
+ "code_sha256": {
+  "anchor_gate_r3.py": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f",
+  "fd_anchor_run_r3.py": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd",
+  "fulldepth.py": "2e52f0f13ea7a893353c6d15f7f6c9d07edffa31c5a6ced7e5da99d2178a0992",
+  "fulldepth_models.py": "dabbc95111c2f3c9c906734d14f5c2517083d2aaf1981dcd8d6b7cdfdbb37be7",
+  "predictor_e2e.json": "1ddad469406c848676a3a8278ce2f71c6d811f044cde183270f0c390c0294d46",
+  "prefix_invariance_real.py": "a0c70ae31a8e079be97a762603ccb2accdaf497a0e589fc93e19082200387646",
+  "worker.sh": "6b0314e73753bb44f60b4a6dc21673d4e092237a18a17f9cf648a220337766ff"
+ },
+ "gates": {
+  "r3_gpu_regression": {
+   "all_pass_S19_d": true,
+   "file": "results/round1/S33/r3_regress.json",
+   "gen_ids_equal": 19,
+   "n": 20,
+   "sha256": "71053f7297ad400f76644fe6c1b428456bfee8d42c38e5dc99b368e0634cd0e6"
+  },
+  "zero_a": {
+   "tf4576": {
+    "file": "results/round1/S33/0a/tiny_tf4576.json",
+    "passed": 45,
+    "sha256": "df9ebc5467262d08b33785dfdd595ce1c8eda920b267cda7cfb5e26f0fcae3e0",
+    "total": 45,
+    "transformers": "4.57.6"
+   },
+   "tf513": {
+    "file": "results/round1/S33/0a/tiny_tf513.json",
+    "passed": 45,
+    "sha256": "b0a37ff94ad6a3ba21de23f38f46a5d84dc3002455968195e19f7fe478126753",
+    "total": 45,
+    "transformers": "5.13.0"
+   }
+  },
+  "zero_b": {
+   "fd_llama3b_16k": {
+    "causal_arms_passed": true,
+    "file": "results/round1/S33/prefix_real/fd_llama3b_16k.json",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "lookahead_detected": {
+     "niah_0": {
+      "fixed_mean_1/4@a4": true
+     },
+     "niah_1": {
+      "fixed_mean_1/4@a4": true
+     }
+    },
+    "sha256": "717720de1d3ce7f972d8f62105d30e98c7d537e8b6ffd77a3ff0bf375460ba3e"
+   },
+   "fd_qwen8b_16k": {
+    "causal_arms_passed": true,
+    "file": "results/round1/S33/prefix_real/fd_qwen8b_16k.json",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "lookahead_detected": {
+     "niah_0": {
+      "fixed_mean_1/4@a4": true
+     },
+     "niah_1": {
+      "fixed_mean_1/4@a4": true
+     }
+    },
+    "sha256": "24ac8374c3c6ae77ff401deb983139bdfac298fc2676d21c95db9fbf00b96371"
+   }
+  }
+ },
+ "pods": [
+  {
+   "gpus": 1,
+   "pod_id": "lqs6oj3r6eppkh"
+  },
+  {
+   "gpus": 2,
+   "pod_id": "on2sknub8y5gtp"
+  }
+ ],
+ "prereg": {
+  "analysis_code": {
+   "fd_anchor_pertask.py": {
+    "path": "code/anchor/fd_anchor_pertask.py",
+    "sha256": "7710967316444147d5719fda06698f08c37bc2399da6578161ba73f991d90fcb"
+   },
+   "prereg_analysis.py": {
+    "path": "code/round1/S18/prereg_analysis.py",
+    "sha256": "714e38e8e65e3dfb540ffd994e3f44993bea02d36d263ebda41c4ae041d76356"
+   }
+  },
+  "authority": "confirmed by the author delegation of 2026-09-25",
+  "extra": {
+   "binding": "results/round1/S33/binding.json",
+   "code_anchor_gate_r3": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f",
+   "code_fd_anchor_run_r3": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd",
+   "reference_units": "e2e_r2"
+  },
+  "notes": {
+   "17a": {
+    "path": "docs/research_notes/17a_e2e_preregistration.md",
+    "sha256": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180"
+   }
+  },
+  "registered_utc": "2026-09-25T02:51:44Z",
+  "stamped_utc": "2026-09-25T04:23:08Z",
+  "step": "S33"
+ },
+ "reference_units": {
+  "choice": "e2e_r2 units (exact, fixed_mean_1/4@a4, fixed_mean_1/4) -- S19 cross-pod smoke passed (acceptance (c)(d)), so by 17a sec. 5 the archived units are the paired references; no reference re-run.  Decided on S19 alone, before any new-arm unit exists.",
+  "dirs": [
+   "results/e2e_r2/fd_llama3b_16k",
+   "results/e2e_r2/fd_qwen8b_16k"
+  ],
+  "s19_acceptance": "results/round1/S19/acceptance.json",
+  "s19_acceptance_sha256": "6bc38f708e719721f7b8849b4742f14b1cb88166f79876ee35fb549fc195c3d1"
+ },
+ "runner": {
+  "block": 32,
+  "command": "fd_anchor_run_r3.py --base /runpod-volume/h2e2e/exp --run <run> --out <out> --arms fixed_mean_1/4@prog4,fixed_mean_11/32,fixed_mean_1/4@prev4 --shard <i> --nshards 3 --predictor predictor_e2e.json --device cuda",
+  "gate_module": "anchor_gate_r3",
+  "gpus": "H100 80GB HBM3 only (S19: new arms preferably on H100)",
+  "log_reference": true,
+  "teacher_force": "none",
+  "teacher_force_note": "gold teacher forcing is optional for S33 (17a 3.2); not used: the paired reference units (e2e_r2) carry no teacher-forcing record, so no paired continuous endpoint could be formed",
+  "worker": "code/runpod-side code/round1/S33/worker.sh"
+ },
+ "step": "S33",
+ "written_utc": "2026-09-25T04:23:08Z"
+}

@@ -1,0 +1,51 @@
+{
+ "sources": {
+  "paired": {
+   "path": "results/round1/S69/A2_paired.json",
+   "sha256": "38031ea765197e818aabe84e74693d5318c948b88a477748f7ed40c413b2b302"
+  },
+  "kernels": {
+   "path": "results/round1/S21/e3_kernels/aggregate.json",
+   "sha256": "4e036ceb4eff0626b2bfaf6cb5f38c092fa87cd45cf8a734256098520deb6fc7"
+  },
+  "numbers": {
+   "path": "results/paper_numbers.json",
+   "sha256": "e6f373cb577db6ef39c405f9294cb3cea4acaac1b879e02f913528eb55f2a12e"
+  }
+ },
+ "pair": "global.r8->local_tilted.r8 (test, with anchor rows)",
+ "panel_a": {
+  "llama": {
+   "exact_exp": {
+    "estimate": -0.022479706912314563,
+    "ci95": [
+     -0.024938748648479305,
+     -0.020084875659037292
+    ]
+   },
+   "p2": {
+    "estimate": -0.0025154819178147087,
+    "ci95": [
+     -0.0036168949293420485,
+     -0.001137811367479884
+    ]
+   }
+  },
+  "qwen": {
+   "exact_exp": {
+    "estimate": -0.02189334775600634,
+    "ci95": [
+     -0.024100227135466147,
+     -0.01980170760775708
+    ]
+   },
+   "p2": {
+    "estimate": -0.00545878018378237,
+    "ci95": [
+     -0.0062367089321712305,
+     -0.0045591597474433105
+    ]
+   }
+  }
+ }
+}

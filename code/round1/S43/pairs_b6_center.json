@@ -1,0 +1,322 @@
+[
+ {
+  "id": "kbarO_vs_kbar_a1_128",
+  "set": "paper",
+  "a": "a1.f0.007812.kbarO",
+  "b": "a1.f0.007812.kbar",
+  "label": "a1 1/128: zero-order centered at kbar_O vs at kbar",
+  "source": "S24 (ii); gated.tex centering sentence, tab:app_centering"
+ },
+ {
+  "id": "eqcost_kp_a1_128",
+  "set": "paper",
+  "a": "a1.f0.007812.kbar",
+  "b": "a1.f0.007812.drop_kp",
+  "label": "a1 1/128: zero-order at m vs drop at equal key-pair cost m_kp",
+  "source": "S24 (vi); gated.tex equal-cost sentence, tab:app_equal_cost"
+ },
+ {
+  "id": "eqcost_mac_a1_128",
+  "set": "paper",
+  "a": "a1.f0.007812.kbar",
+  "b": "a1.f0.007812.drop_mac",
+  "label": "a1 1/128: zero-order at m vs drop at equal MAC count m_mac",
+  "source": "S24 (vi); gated.tex equal-cost sentence, tab:app_equal_cost"
+ },
+ {
+  "id": "zo_vs_drop_a1_128",
+  "set": "supplementary",
+  "a": "a1.f0.007812.kbar",
+  "b": "a1.f0.007812.drop",
+  "label": "a1 1/128: zero-order vs drop at the same m",
+  "source": "cross-check of S14 zo_vs_drop_* (a1) / 4-anchor same-m reading"
+ },
+ {
+  "id": "m1_vs_kbarO_a1_128",
+  "set": "text",
+  "a": "a1.f0.007812.kbarO_m1",
+  "b": "a1.f0.007812.kbarO",
+  "label": "a1 1/128: kbar_O + first moment M1 (diagnostic) vs kbar_O",
+  "source": "S24 (4)-(3); tab:app_centering"
+ },
+ {
+  "id": "kbarO_vs_kbar_a1_64",
+  "set": "text",
+  "a": "a1.f0.015625.kbarO",
+  "b": "a1.f0.015625.kbar",
+  "label": "a1 1/64: zero-order centered at kbar_O vs at kbar",
+  "source": "S24 (ii); gated.tex centering sentence, tab:app_centering"
+ },
+ {
+  "id": "eqcost_kp_a1_64",
+  "set": "text",
+  "a": "a1.f0.015625.kbar",
+  "b": "a1.f0.015625.drop_kp",
+  "label": "a1 1/64: zero-order at m vs drop at equal key-pair cost m_kp",
+  "source": "S24 (vi); gated.tex equal-cost sentence, tab:app_equal_cost"
+ },
+ {
+  "id": "eqcost_mac_a1_64",
+  "set": "text",
+  "a": "a1.f0.015625.kbar",
+  "b": "a1.f0.015625.drop_mac",
+  "label": "a1 1/64: zero-order at m vs drop at equal MAC count m_mac",
+  "source": "S24 (vi); gated.tex equal-cost sentence, tab:app_equal_cost"
+ },
+ {
+  "id": "zo_vs_drop_a1_64",
+  "set": "supplementary",
+  "a": "a1.f0.015625.kbar",
+  "b": "a1.f0.015625.drop",
+  "label": "a1 1/64: zero-order vs drop at the same m",
+  "source": "cross-check of S14 zo_vs_drop_* (a1) / 4-anchor same-m reading"
+ },
+ {
+  "id": "m1_vs_kbarO_a1_64",
+  "set": "text",
+  "a": "a1.f0.015625.kbarO_m1",
+  "b": "a1.f0.015625.kbarO",
+  "label": "a1 1/64: kbar_O + first moment M1 (diagnostic) vs kbar_O",
+  "source": "S24 (4)-(3); tab:app_centering"
+ },
+ {
+  "id": "kbarO_vs_kbar_a1_32",
+  "set": "text",
+  "a": "a1.f0.031250.kbarO",
+  "b": "a1.f0.031250.kbar",
+  "label": "a1 1/32: zero-order centered at kbar_O vs at kbar",
+  "source": "S24 (ii); gated.tex centering sentence, tab:app_centering"
+ },
+ {
+  "id": "eqcost_kp_a1_32",
+  "set": "text",
+  "a": "a1.f0.031250.kbar",
+  "b": "a1.f0.031250.drop_kp",
+  "label": "a1 1/32: zero-order at m vs drop at equal key-pair cost m_kp",
+  "source": "S24 (vi); gated.tex equal-cost sentence, tab:app_equal_cost"
+ },
+ {
+  "id": "eqcost_mac_a1_32",
+  "set": "text",
+  "a": "a1.f0.031250.kbar",
+  "b": "a1.f0.031250.drop_mac",
+  "label": "a1 1/32: zero-order at m vs drop at equal MAC count m_mac",
+  "source": "S24 (vi); gated.tex equal-cost sentence, tab:app_equal_cost"
+ },
+ {
+  "id": "zo_vs_drop_a1_32",
+  "set": "supplementary",
+  "a": "a1.f0.031250.kbar",
+  "b": "a1.f0.031250.drop",
+  "label": "a1 1/32: zero-order vs drop at the same m",
+  "source": "cross-check of S14 zo_vs_drop_* (a1) / 4-anchor same-m reading"
+ },
+ {
+  "id": "m1_vs_kbarO_a1_32",
+  "set": "text",
+  "a": "a1.f0.031250.kbarO_m1",
+  "b": "a1.f0.031250.kbarO",
+  "label": "a1 1/32: kbar_O + first moment M1 (diagnostic) vs kbar_O",
+  "source": "S24 (4)-(3); tab:app_centering"
+ },
+ {
+  "id": "kbarO_vs_kbar_a1_16",
+  "set": "text",
+  "a": "a1.f0.062500.kbarO",
+  "b": "a1.f0.062500.kbar",
+  "label": "a1 1/16: zero-order centered at kbar_O vs at kbar",
+  "source": "S24 (ii); gated.tex centering sentence, tab:app_centering"
+ },
+ {
+  "id": "eqcost_kp_a1_16",
+  "set": "text",
+  "a": "a1.f0.062500.kbar",
+  "b": "a1.f0.062500.drop_kp",
+  "label": "a1 1/16: zero-order at m vs drop at equal key-pair cost m_kp",
+  "source": "S24 (vi); gated.tex equal-cost sentence, tab:app_equal_cost"
+ },
+ {
+  "id": "eqcost_mac_a1_16",
+  "set": "text",
+  "a": "a1.f0.062500.kbar",
+  "b": "a1.f0.062500.drop_mac",
+  "label": "a1 1/16: zero-order at m vs drop at equal MAC count m_mac",
+  "source": "S24 (vi); gated.tex equal-cost sentence, tab:app_equal_cost"
+ },
+ {
+  "id": "zo_vs_drop_a1_16",
+  "set": "supplementary",
+  "a": "a1.f0.062500.kbar",
+  "b": "a1.f0.062500.drop",
+  "label": "a1 1/16: zero-order vs drop at the same m",
+  "source": "cross-check of S14 zo_vs_drop_* (a1) / 4-anchor same-m reading"
+ },
+ {
+  "id": "m1_vs_kbarO_a1_16",
+  "set": "text",
+  "a": "a1.f0.062500.kbarO_m1",
+  "b": "a1.f0.062500.kbarO",
+  "label": "a1 1/16: kbar_O + first moment M1 (diagnostic) vs kbar_O",
+  "source": "S24 (4)-(3); tab:app_centering"
+ },
+ {
+  "id": "kbarO_vs_kbar_a1_8",
+  "set": "text",
+  "a": "a1.f0.125000.kbarO",
+  "b": "a1.f0.125000.kbar",
+  "label": "a1 1/8: zero-order centered at kbar_O vs at kbar",
+  "source": "S24 (ii); gated.tex centering sentence, tab:app_centering"
+ },
+ {
+  "id": "eqcost_kp_a1_8",
+  "set": "text",
+  "a": "a1.f0.125000.kbar",
+  "b": "a1.f0.125000.drop_kp",
+  "label": "a1 1/8: zero-order at m vs drop at equal key-pair cost m_kp",
+  "source": "S24 (vi); gated.tex equal-cost sentence, tab:app_equal_cost"
+ },
+ {
+  "id": "eqcost_mac_a1_8",
+  "set": "text",
+  "a": "a1.f0.125000.kbar",
+  "b": "a1.f0.125000.drop_mac",
+  "label": "a1 1/8: zero-order at m vs drop at equal MAC count m_mac",
+  "source": "S24 (vi); gated.tex equal-cost sentence, tab:app_equal_cost"
+ },
+ {
+  "id": "zo_vs_drop_a1_8",
+  "set": "supplementary",
+  "a": "a1.f0.125000.kbar",
+  "b": "a1.f0.125000.drop",
+  "label": "a1 1/8: zero-order vs drop at the same m",
+  "source": "cross-check of S14 zo_vs_drop_* (a1) / 4-anchor same-m reading"
+ },
+ {
+  "id": "m1_vs_kbarO_a1_8",
+  "set": "text",
+  "a": "a1.f0.125000.kbarO_m1",
+  "b": "a1.f0.125000.kbarO",
+  "label": "a1 1/8: kbar_O + first moment M1 (diagnostic) vs kbar_O",
+  "source": "S24 (4)-(3); tab:app_centering"
+ },
+ {
+  "id": "kbarO_vs_kbar_a1_4",
+  "set": "paper",
+  "a": "a1.f0.250000.kbarO",
+  "b": "a1.f0.250000.kbar",
+  "label": "a1 1/4: zero-order centered at kbar_O vs at kbar",
+  "source": "S24 (ii); gated.tex centering sentence, tab:app_centering"
+ },
+ {
+  "id": "eqcost_kp_a1_4",
+  "set": "text",
+  "a": "a1.f0.250000.kbar",
+  "b": "a1.f0.250000.drop_kp",
+  "label": "a1 1/4: zero-order at m vs drop at equal key-pair cost m_kp",
+  "source": "S24 (vi); gated.tex equal-cost sentence, tab:app_equal_cost"
+ },
+ {
+  "id": "eqcost_mac_a1_4",
+  "set": "text",
+  "a": "a1.f0.250000.kbar",
+  "b": "a1.f0.250000.drop_mac",
+  "label": "a1 1/4: zero-order at m vs drop at equal MAC count m_mac",
+  "source": "S24 (vi); gated.tex equal-cost sentence, tab:app_equal_cost"
+ },
+ {
+  "id": "zo_vs_drop_a1_4",
+  "set": "supplementary",
+  "a": "a1.f0.250000.kbar",
+  "b": "a1.f0.250000.drop",
+  "label": "a1 1/4: zero-order vs drop at the same m",
+  "source": "cross-check of S14 zo_vs_drop_* (a1) / 4-anchor same-m reading"
+ },
+ {
+  "id": "m1_vs_kbarO_a1_4",
+  "set": "text",
+  "a": "a1.f0.250000.kbarO_m1",
+  "b": "a1.f0.250000.kbarO",
+  "label": "a1 1/4: kbar_O + first moment M1 (diagnostic) vs kbar_O",
+  "source": "S24 (4)-(3); tab:app_centering"
+ },
+ {
+  "id": "kbarO_vs_kbar_a4_16",
+  "set": "text",
+  "a": "a4.f0.062500.kbarO",
+  "b": "a4.f0.062500.kbar",
+  "label": "a4 1/16: zero-order centered at kbar_O vs at kbar",
+  "source": "S24 (ii); gated.tex centering sentence, tab:app_centering"
+ },
+ {
+  "id": "eqcost_kp_a4_16",
+  "set": "text",
+  "a": "a4.f0.062500.kbar",
+  "b": "a4.f0.062500.drop_kp",
+  "label": "a4 1/16: zero-order at m vs drop at equal key-pair cost m_kp",
+  "source": "S24 (vi); gated.tex equal-cost sentence, tab:app_equal_cost"
+ },
+ {
+  "id": "eqcost_mac_a4_16",
+  "set": "text",
+  "a": "a4.f0.062500.kbar",
+  "b": "a4.f0.062500.drop_mac",
+  "label": "a4 1/16: zero-order at m vs drop at equal MAC count m_mac",
+  "source": "S24 (vi); gated.tex equal-cost sentence, tab:app_equal_cost"
+ },
+ {
+  "id": "zo_vs_drop_a4_16",
+  "set": "supplementary",
+  "a": "a4.f0.062500.kbar",
+  "b": "a4.f0.062500.drop",
+  "label": "a4 1/16: zero-order vs drop at the same m",
+  "source": "cross-check of S14 zo_vs_drop_* (a1) / 4-anchor same-m reading"
+ },
+ {
+  "id": "m1_vs_kbarO_a4_16",
+  "set": "text",
+  "a": "a4.f0.062500.kbarO_m1",
+  "b": "a4.f0.062500.kbarO",
+  "label": "a4 1/16: kbar_O + first moment M1 (diagnostic) vs kbar_O",
+  "source": "S24 (4)-(3); tab:app_centering"
+ },
+ {
+  "id": "kbarO_vs_kbar_a4_4",
+  "set": "text",
+  "a": "a4.f0.250000.kbarO",
+  "b": "a4.f0.250000.kbar",
+  "label": "a4 1/4: zero-order centered at kbar_O vs at kbar",
+  "source": "S24 (ii); gated.tex centering sentence, tab:app_centering"
+ },
+ {
+  "id": "eqcost_kp_a4_4",
+  "set": "text",
+  "a": "a4.f0.250000.kbar",
+  "b": "a4.f0.250000.drop_kp",
+  "label": "a4 1/4: zero-order at m vs drop at equal key-pair cost m_kp",
+  "source": "S24 (vi); gated.tex equal-cost sentence, tab:app_equal_cost"
+ },
+ {
+  "id": "eqcost_mac_a4_4",
+  "set": "text",
+  "a": "a4.f0.250000.kbar",
+  "b": "a4.f0.250000.drop_mac",
+  "label": "a4 1/4: zero-order at m vs drop at equal MAC count m_mac",
+  "source": "S24 (vi); gated.tex equal-cost sentence, tab:app_equal_cost"
+ },
+ {
+  "id": "zo_vs_drop_a4_4",
+  "set": "supplementary",
+  "a": "a4.f0.250000.kbar",
+  "b": "a4.f0.250000.drop",
+  "label": "a4 1/4: zero-order vs drop at the same m",
+  "source": "cross-check of S14 zo_vs_drop_* (a1) / 4-anchor same-m reading"
+ },
+ {
+  "id": "m1_vs_kbarO_a4_4",
+  "set": "text",
+  "a": "a4.f0.250000.kbarO_m1",
+  "b": "a4.f0.250000.kbarO",
+  "label": "a4 1/4: kbar_O + first moment M1 (diagnostic) vs kbar_O",
+  "source": "S24 (4)-(3); tab:app_centering"
+ }
+]

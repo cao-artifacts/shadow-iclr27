@@ -1,0 +1,57 @@
+{
+ "validation_ok": true,
+ "ni_holm": {
+  "Llama-3.2-3B": {
+   "p_ni": 0.9305347326336831,
+   "holm_threshold": 0.008333333333333333,
+   "passes": false,
+   "lb97_5": -0.09922586133128422
+  },
+  "Qwen3-8B-Base": {
+   "p_ni": 0.999000499750125,
+   "holm_threshold": 0.0125,
+   "passes": false,
+   "lb97_5": -0.11209697491508908
+  },
+  "Mistral-7B-v0.3": {
+   "p_ni": 1.0,
+   "holm_threshold": 0.025,
+   "passes": false,
+   "lb97_5": -0.24725736746107113
+  }
+ },
+ "primary": {
+  "Llama-3.2-3B": {
+   "diff": -0.07114968618992482,
+   "ci95": [
+    -0.09922586133128422,
+    -0.04350244311930273
+   ],
+   "lb97_5": -0.09922586133128422,
+   "p_ni": 0.9305347326336831
+  },
+  "Mistral-7B-v0.3": {
+   "diff": -0.20341831556646373,
+   "ci95": [
+    -0.24725736746107113,
+    -0.16499558205854506
+   ],
+   "lb97_5": -0.24725736746107113,
+   "p_ni": 1.0
+  },
+  "Qwen3-8B-Base": {
+   "diff": -0.08904695800690372,
+   "ci95": [
+    -0.11209697491508908,
+    -0.06620063212350945
+   ],
+   "lb97_5": -0.11209697491508908,
+   "p_ni": 0.999000499750125
+  }
+ },
+ "sentences": {
+  "llama": "On fresh inputs, the [headline] representation did not meet the preregistered margin of $5$ points on Llama-3.2-3B (paired $\\Delta = -7.1$, 95\\% CI $[-9.9, -4.4]$).",
+  "mistral": "On fresh inputs, the [headline] representation did not meet the preregistered margin of $5$ points on Mistral-7B-v0.3 (paired $\\Delta = -20.3$, 95\\% CI $[-24.7, -16.5]$).",
+  "qwen": "On fresh inputs, the [headline] representation did not meet the preregistered margin of $5$ points on Qwen3-8B-Base (paired $\\Delta = -8.9$, 95\\% CI $[-11.2, -6.6]$)."
+ }
+}

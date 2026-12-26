@@ -1,0 +1,369 @@
+{
+ "schema": "fresh_struct-pipeline-v1",
+ "note": "DRY-RUN variant of pipeline.json (local CPU, read-only on the archived captures in iclr.rank). Identical analyzers and tolerances; collections replaced by: dry_niah4 = archived test sequence niah_4 (Llama, Qwen) used as an 'analysis' collection (verify: files), and dry_train = archived items 0,1 of Llama exposed under the model name 'llamax' through a symlink, so that the geometry stage (fit + merge) must reproduce the archived Llama geometry bitwise under new keys. Written by the WP-A dry run; not used on the pod.",
+ "heads": [
+  0,
+  1
+ ],
+ "models": {
+  "llama": {
+   "hf": "unsloth/Llama-3.2-3B",
+   "revision": "d4446454d87d51aa42e1fb174f25acc5f8762331",
+   "layers": 28,
+   "hq": 24,
+   "hkv": 8
+  },
+  "qwen": {
+   "hf": "Qwen/Qwen3-8B-Base",
+   "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+   "layers": 36,
+   "hq": 32,
+   "hkv": 8
+  },
+  "mistral": {
+   "hf": "mistralai/Mistral-7B-v0.3",
+   "revision": "caa1feb0e54d415e2df31207e5f4e273e33509b1",
+   "layers": 32,
+   "hq": 32,
+   "hkv": 8
+  },
+  "llamax": {
+   "hf": "unsloth/Llama-3.2-3B",
+   "revision": "d4446454d87d51aa42e1fb174f25acc5f8762331",
+   "layers": 28,
+   "hq": 24,
+   "hkv": 8,
+   "note": "alias of llama for the geometry-stage dry run"
+  }
+ },
+ "collections": {
+  "dry_niah4": {
+   "role": "analysis",
+   "required": true,
+   "verify": "files",
+   "description": "archived test sequence niah_4",
+   "wl": {
+    "llama": "<archive>/data/wl/fd_llama3b_16k",
+    "qwen": "<archive>/data/wl/fd_qwen8b_16k"
+   },
+   "items": [
+    4
+   ],
+   "tasks": [
+    "niah"
+   ],
+   "synthetic_only": false,
+   "captures": "<archive>/data/captures"
+  },
+  "dry_train": {
+   "role": "geometry_train",
+   "required": true,
+   "verify": "files",
+   "description": "archived Llama items 0,1 as 'llamax'",
+   "wl": {
+    "llamax": "<archive>/data/wl/fd_llama3b_16k"
+   },
+   "items": [
+    0,
+    1
+   ],
+   "tasks": [
+    "niah",
+    "vt",
+    "fwe",
+    "lb_hotpotqa",
+    "lb_2wikimqa"
+   ],
+   "synthetic_only": false,
+   "captures": "<repo>/results/rebuttal/fresh_struct/dryrun/archived_link"
+  },
+  "setB_absent": {
+   "role": "analysis",
+   "required": false,
+   "description": "absent wl dirs: must be skipped cleanly",
+   "wl": {
+    "llama": "data/wl_rebuttal/setb/does_not_exist"
+   },
+   "items": [
+    0
+   ],
+   "tasks": [
+    "niah"
+   ],
+   "synthetic_only": true,
+   "captures": "captures/setB_absent"
+  }
+ },
+ "geometry": {
+  "base": "<archive>/data/geometry_compact.npz",
+  "base_sha256": "see prereg.json (archived iclr.rank/data/geometry_compact.npz)",
+  "fit": {
+   "llamax": "dry_train"
+  },
+  "out": "geometry/geometry_fresh.npz"
+ },
+ "control": {
+  "note": "P3: re-capture one archived test sequence and compare with the archived captures (s28_pod_check compare + b4)",
+  "seq": "niah_4",
+  "task": "niah",
+  "item": 4,
+  "wl": {
+   "llama": "data/wl/fd_llama3b_16k",
+   "qwen": "data/wl/fd_qwen8b_16k"
+  },
+  "archive": "data/captures"
+ },
+ "gate": {
+  "note": "P6: every analyzer with a reference re-run on archived captures and compared window by window with the archived rows (gate.wl = the archived frozen inputs of the gate captures, for analyzers that need QROW_META)",
+  "captures": "<archive>/data/captures",
+  "geometry": "<archive>/data/geometry_compact.npz",
+  "models": [
+   "llama",
+   "qwen"
+  ],
+  "seqs": [
+   4
+  ],
+  "tasks": [
+   "niah"
+  ],
+  "refs": "gate_ref",
+  "wl": {
+   "llama": "<archive>/data/wl/fd_llama3b_16k",
+   "qwen": "<archive>/data/wl/fd_qwen8b_16k"
+  }
+ },
+ "reserve_gb": 30,
+ "analyzers": [
+  {
+   "name": "t6a",
+   "spec": "code/round2/T6/t6a_projected.py:analyze",
+   "lane": "cpu",
+   "device": "cpu",
+   "dtype": "float64",
+   "omp_per_worker": 1,
+   "save_npz": true,
+   "collections": [
+    "dry_niah4",
+    "setB_absent"
+   ],
+   "windows": "quarter,late",
+   "purpose": "(c) exact-set correction p2/diag/gate128_{zero,p2,exactexp} + T6c support controls; (d) projected-only and sink arms",
+   "gate": {
+    "ref": "results/round2/T6/t6a/{model}/summary.jsonl",
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-10
+   },
+   "primary_keys": [
+    "p2",
+    "diag",
+    "gate128_zero",
+    "gate128_p2",
+    "gate128_exactexp",
+    "gate128_p2_projexact",
+    "sink_only_p2",
+    "hprime128_p2"
+   ]
+  },
+  {
+   "name": "t6b",
+   "spec": "code/round2/T6/t6b_basis.py:analyze",
+   "lane": "cpu",
+   "device": "cpu",
+   "dtype": "float32",
+   "omp_per_worker": 1,
+   "save_npz": true,
+   "collections": [
+    "dry_niah4",
+    "setB_absent"
+   ],
+   "windows": "quarter,late",
+   "purpose": "(b) restricted basis, full-history and global bases, r8 capture; (d) sink-excluded restricted basis",
+   "gate": {
+    "ref": "results/round2/T6/t6b/{model}/summary.jsonl",
+    "abs_tol": 1e-05
+   },
+   "primary_keys": [
+    "local.r8.exactexp",
+    "global.r8.exactexp",
+    "anchor_only.r0",
+    "f0.007812.restricted.r8",
+    "f0.007812.hprime.r8"
+   ]
+  },
+  {
+   "name": "h2lab",
+   "spec": "h2lab",
+   "group": "gpu32",
+   "lane": "gpu",
+   "device": "cuda",
+   "dtype": "float32",
+   "workers": 2,
+   "omp_per_worker": 2,
+   "save_npz": true,
+   "collections": [
+    "dry_niah4",
+    "setB_absent"
+   ],
+   "windows": "quarter,late",
+   "purpose": "(a) fixed-rank global->local pairs (global/local r1..r16, exactexp and P2, per row with --save-npz)",
+   "gate": {
+    "ref": "results/round1/S20/b0_test/{model}/summary_shard*.jsonl",
+    "abs_tol": 0.0001,
+    "abs_tol_cpu": 1e-05
+   },
+   "primary_keys": [
+    "local.r8.exactexp",
+    "local.r8.p2",
+    "global.r8.exactexp",
+    "global.r8.p2",
+    "global.r1.p2",
+    "global.r1.exactexp"
+   ]
+  },
+  {
+   "name": "b4",
+   "spec": "b4",
+   "group": "gpu32",
+   "lane": "gpu",
+   "device": "cuda",
+   "dtype": "float32",
+   "workers": 2,
+   "omp_per_worker": 2,
+   "save_npz": true,
+   "collections": [
+    "dry_niah4",
+    "setB_absent"
+   ],
+   "windows": "quarter,late",
+   "purpose": "tab:operator candidates incl. gate.anchor_mass.f0.007812.drop and the restricted basis (paper's b4 path)",
+   "gate": {
+    "ref": "results/b4_test/{model}/summary.jsonl",
+    "abs_tol": 0.0001
+   },
+   "primary_keys": [
+    "anchor_only.r0",
+    "local.r8.exactexp",
+    "local.r8.p2",
+    "gate.anchor_mass.f0.007812.drop",
+    "gate.anchor_mass.f0.007812.anchor_only"
+   ]
+  },
+  {
+   "name": "b6sub",
+   "spec": "code/rebuttal/fresh_struct/analyzers/b6_subspace_all.py:analyze",
+   "lane": "cpu",
+   "device": "cpu",
+   "dtype": "float32",
+   "omp_per_worker": 1,
+   "save_npz": true,
+   "collections": [
+    "dry_niah4",
+    "setB_absent"
+   ],
+   "items": [
+    4
+   ],
+   "windows": "quarter,late",
+   "purpose": "(b) basis-layer support controls (tail/unif/next/pas/lev/geo/mm) and principal angles; S22 b6_subspace with the is_test gate neutralised",
+   "gate": {
+    "ref": "results/round1/S22/b6_subspace/test/{model}/summary.jsonl",
+    "abs_tol": 1e-05
+   },
+   "primary_keys": [
+    "local.r8.exactexp",
+    "f0.007812.restricted.r8",
+    "f0.007812.c.tail.r8",
+    "f0.007812.c.unif0.r8",
+    "f0.007812.c.next.r8"
+   ]
+  },
+  {
+   "name": "norms128",
+   "spec": "code/rebuttal/offline/norms128.py:analyze",
+   "if_exists": "code/rebuttal/offline/norms128.py",
+   "lane": "cpu",
+   "device": "cpu",
+   "dtype": "float32",
+   "omp_per_worker": 1,
+   "save_npz": false,
+   "collections": [
+    "dry_niah4",
+    "setB_absent"
+   ],
+   "windows": "quarter,late",
+   "purpose": "W5: output-relative-error arms (vmax/onorm/rms/raw) of gate N/128 and N/64 (zero, drop, P2 remainder), local r8 P2/e^t, global r8 e^t, own top-k (drop, zero), gate N/16 and N/8 (code/rebuttal/offline); smoke-gated",
+   "gate": null,
+   "primary_keys": [
+    "vmax.gate.anchor_mass.f0.007812.anchor_only",
+    "onorm.gate.anchor_mass.f0.007812.anchor_only",
+    "onorm.local.r8.p2"
+   ]
+  },
+  {
+   "name": "qrow_budget",
+   "spec": "code/rebuttal/offline/qrow_budget.py:analyze",
+   "if_exists": "code/rebuttal/offline/qrow_budget.py",
+   "lane": "cpu",
+   "device": "cpu",
+   "dtype": "float64",
+   "omp_per_worker": 1,
+   "save_npz": false,
+   "collections": [
+    "dry_niah4",
+    "setB_absent"
+   ],
+   "tasks": [
+    "niah"
+   ],
+   "windows": "late",
+   "allow_skips": false,
+   "purpose": "W1: question-row error vs exact budget up to m = N on the final (question) block of the synthetic items; question_start from the collection's own meta.json (QROW_META), preflight capture -> .npy -> meta hashes",
+   "gate": null,
+   "primary_keys": [],
+   "geometry": "none",
+   "env": {
+    "QROW_META": "{meta_spec}"
+   },
+   "preflight": [
+    "{py}",
+    "{repo}/code/rebuttal/offline/qrow_budget.py",
+    "preflight",
+    "--captures",
+    "{captures}",
+    "--meta",
+    "{meta_spec}",
+    "--models",
+    "{models}",
+    "--seqs",
+    "{seqs}",
+    "--tasks",
+    "{tasks}",
+    "--out",
+    "{out}/preflight.json"
+   ]
+  },
+  {
+   "name": "fastcfg",
+   "spec": "code/rebuttal/offline/fastcfg.py:analyze",
+   "if_exists": "code/rebuttal/offline/fastcfg.py",
+   "lane": "cpu",
+   "device": "cpu",
+   "dtype": "float64",
+   "geometry": "none",
+   "omp_per_worker": 1,
+   "save_npz": false,
+   "collections": [
+    "dry_niah4",
+    "setB_absent"
+   ],
+   "windows": "quarter:128,late:128",
+   "env": {
+    "QROW_META": "{meta_spec}"
+   },
+   "purpose": "W3: 128-query blocks at fixed m (256..4096, N/4), one or four anchor rows, against 32-query blocks on the same rows; all five tasks; the late:128 window holds the question block of the synthetic items (question-row metrics via QROW_META); lowest priority, last in the CPU lane",
+   "gate": null,
+   "primary_keys": []
+  }
+ ]
+}

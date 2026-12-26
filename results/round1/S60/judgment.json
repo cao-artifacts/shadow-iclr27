@@ -1,0 +1,241 @@
+{
+ "E5_variant_descriptive": {
+  "Llama-3.2-3B": {
+   "inputs": {
+    "ci90": [
+     -0.05566930378989203,
+     0.020976361655773414
+    ],
+    "ci95": [
+     -0.0621281746031746,
+     0.029234190428308042
+    ],
+    "delta": 0.05,
+    "diff": -0.016903660609542966,
+    "lb97_5": -0.0621281746031746,
+    "n_per_task": {
+     "fwe": 40,
+     "lb_2wikimqa": 40,
+     "lb_hotpotqa": 40,
+     "niah": 40,
+     "vt": 40
+    },
+    "tasks": [
+     "fwe",
+     "lb_2wikimqa",
+     "lb_hotpotqa",
+     "niah",
+     "vt"
+    ]
+   },
+   "remainder_effect_y": {
+    "a4": {
+     "ci95": [
+      -0.02664583333333333,
+      0.05502083333333333
+     ],
+     "diff": 0.013354166666666667
+    },
+    "quoka": {
+     "ci95": [
+      -0.03520767973856209,
+      0.0284080065359477
+     ],
+     "diff": -0.005094771241830065
+    }
+   },
+   "tost_branch": {
+    "branch": "b_inconclusive",
+    "ci90": [
+     -0.05566930378989203,
+     0.020976361655773414
+    ],
+    "ci95": [
+     -0.0621281746031746,
+     0.029234190428308042
+    ],
+    "may_write_on_par": false,
+    "tost_equivalent": false
+   }
+  },
+  "Qwen3-8B-Base": {
+   "inputs": {
+    "ci90": [
+     0.005963493589743592,
+     0.07753333333333333
+    ],
+    "ci95": [
+     4.4743589743590085e-05,
+     0.08471333333333325
+    ],
+    "delta": 0.05,
+    "diff": 0.041536538461538465,
+    "lb97_5": 4.4743589743590085e-05,
+    "n_per_task": {
+     "fwe": 40,
+     "lb_2wikimqa": 40,
+     "lb_hotpotqa": 40,
+     "niah": 40,
+     "vt": 40
+    },
+    "tasks": [
+     "fwe",
+     "lb_2wikimqa",
+     "lb_hotpotqa",
+     "niah",
+     "vt"
+    ]
+   },
+   "remainder_effect_y": {
+    "a4": {
+     "ci95": [
+      -0.004794791666666668,
+      0.04030590277777778
+     ],
+     "diff": 0.01701388888888889
+    },
+    "quoka": {
+     "ci95": [
+      -0.04928685185185185,
+      0.01904694444444444
+     ],
+     "diff": -0.01493148148148148
+    }
+   },
+   "tost_branch": {
+    "branch": "c_ours_better",
+    "ci90": [
+     0.005963493589743592,
+     0.07753333333333333
+    ],
+    "ci95": [
+     4.4743589743590085e-05,
+     0.08471333333333325
+    ],
+    "may_write_on_par": false,
+    "tost_equivalent": false
+   }
+  }
+ },
+ "branch_per_model": {
+  "Llama-3.2-3B": "b_inconclusive",
+  "Qwen3-8B-Base": "b_inconclusive"
+ },
+ "function": "code/round1/S18/prereg_analysis.py tost_branch(endpoint(fixed_mean_1/4@a4 - quoka_mean_1/4, E4 = PRIMARY_TASKS_DEV, delta=.05))",
+ "per_model": {
+  "Llama-3.2-3B": {
+   "inputs": {
+    "ci90": [
+     -0.06238751226986521,
+     0.03246065862242333
+    ],
+    "ci95": [
+     -0.07030831777155307,
+     0.04208878519356456
+    ],
+    "delta": 0.05,
+    "diff": -0.014879575761928705,
+    "lb97_5": -0.07030831777155307,
+    "n_per_task": {
+     "fwe": 40,
+     "lb_2wikimqa": 40,
+     "lb_hotpotqa": 40,
+     "niah": 40
+    },
+    "tasks": [
+     "fwe",
+     "lb_2wikimqa",
+     "lb_hotpotqa",
+     "niah"
+    ]
+   },
+   "remainder_effect_y": {
+    "a4": {
+     "ci95": [
+      -0.038516276041666665,
+      0.05945182291666653
+     ],
+     "diff": 0.010442708333333332
+    },
+    "quoka": {
+     "ci95": [
+      -0.0489874387254902,
+      0.026878472222222206
+     ],
+     "diff": -0.012618464052287582
+    }
+   },
+   "tost_branch": {
+    "branch": "b_inconclusive",
+    "ci90": [
+     -0.06238751226986521,
+     0.03246065862242333
+    ],
+    "ci95": [
+     -0.07030831777155307,
+     0.04208878519356456
+    ],
+    "may_write_on_par": false,
+    "tost_equivalent": false
+   }
+  },
+  "Qwen3-8B-Base": {
+   "inputs": {
+    "ci90": [
+     -0.0022942708333333318,
+     0.08063012820512822
+    ],
+    "ci95": [
+     -0.011039022435897435,
+     0.08782676282051279
+    ],
+    "delta": 0.05,
+    "diff": 0.039420673076923075,
+    "lb97_5": -0.011039022435897435,
+    "n_per_task": {
+     "fwe": 40,
+     "lb_2wikimqa": 40,
+     "lb_hotpotqa": 40,
+     "niah": 40
+    },
+    "tasks": [
+     "fwe",
+     "lb_2wikimqa",
+     "lb_hotpotqa",
+     "niah"
+    ]
+   },
+   "remainder_effect_y": {
+    "a4": {
+     "ci95": [
+      -0.005993489583333334,
+      0.050382378472222225
+     ],
+     "diff": 0.021267361111111112
+    },
+    "quoka": {
+     "ci95": [
+      -0.05277777777777778,
+      0.02778067129629628
+     ],
+     "diff": -0.01241435185185185
+    }
+   },
+   "tost_branch": {
+    "branch": "b_inconclusive",
+    "ci90": [
+     -0.0022942708333333318,
+     0.08063012820512822
+    ],
+    "ci95": [
+     -0.011039022435897435,
+     0.08782676282051279
+    ],
+    "may_write_on_par": false,
+    "tost_equivalent": false
+   }
+  }
+ },
+ "registered": "E4",
+ "rule_text": "17b 1.3: (c) ours better if the 95% CI lower end > 0; (d) baseline better if the 95% CI upper end < 0; (a) equivalent if TOST holds (90% CI within (-delta, +delta)) and neither (c) nor (d); (b) inconclusive otherwise.  Each model on its own, no cross-model correction.  'on par' / 'matches' only when TOST holds."
+}

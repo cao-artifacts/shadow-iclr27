@@ -1,0 +1,11 @@
+{
+  "code/round1/S56/analyze_s56.py": "08eff4e82f37543272a290cdd7e2aeffdb385460cf80b75519f1118ed7069025",
+  "code/round1/S56/fresh_registry.py": "3e32aa13f8fb0555e8b8e91e00e63d7140c180acf31aa219bf547f65d115fd74",
+  "code/round1/S56/collect_units.py": "9bea2b3efbe15761bc2b24a4aaafa3d95d13f4f800d03c797cfe86181449289d",
+  "code/round1/S18/prereg_analysis.py": "714e38e8e65e3dfb540ffd994e3f44993bea02d36d263ebda41c4ae041d76356",
+  "code/round1/S18/tests_prereg_analysis.py": "7b0ea70c888af6a31a5c29ba0454418f1fbf3f6f117ef852553efe5c103f6c08",
+  "code/anchor/fd_anchor_pertask.py": "7710967316444147d5719fda06698f08c37bc2399da6578161ba73f991d90fcb",
+  "code/anchor/fd_anchor_stats.py": "f6f2cf3fe844249c57b10053ede9ecf1ee38bfd4c9ae371dd261f920dc290c12",
+  "code/main_campaign/code/fulldepth.py": "2e52f0f13ea7a893353c6d15f7f6c9d07edffa31c5a6ced7e5da99d2178a0992",
+  "code/fresh/fresh_tasks.py": "867fa8d032ef043ebf29c0d9c28d4f2d4d8f8ade54e883ed81bc861e2df207ed"
+}

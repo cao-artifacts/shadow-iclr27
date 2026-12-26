@@ -1,0 +1,75 @@
+{
+ "criteria": "17b 1.2 / S19: per unit input_sha256 equal, cost_frac identical, |d rel_question_mean| <= .002, validation.passed, gate anchor_gate_r3b; per pod and model >= 19/20 identical pred",
+ "failing_pod_hosts": [],
+ "note": "decided from the regression units only, before any S60 new-arm unit was analysed",
+ "per_pod": {
+  "1fe64c3c5961": {
+   "gen_ids_equal": 40,
+   "n": 40,
+   "passes": true,
+   "per_run": {
+    "fd_llama3b_16k": {
+     "n": 20,
+     "pred_equal": 20
+    },
+    "fd_qwen8b_16k": {
+     "n": 20,
+     "pred_equal": 20
+    }
+   },
+   "pred_ok": true,
+   "units_pass": 40
+  },
+  "28a5dfeeb63e": {
+   "gen_ids_equal": 40,
+   "n": 40,
+   "passes": true,
+   "per_run": {
+    "fd_llama3b_16k": {
+     "n": 20,
+     "pred_equal": 20
+    },
+    "fd_qwen8b_16k": {
+     "n": 20,
+     "pred_equal": 20
+    }
+   },
+   "pred_ok": true,
+   "units_pass": 40
+  },
+  "da0480211ba0": {
+   "gen_ids_equal": 40,
+   "n": 40,
+   "passes": true,
+   "per_run": {
+    "fd_llama3b_16k": {
+     "n": 20,
+     "pred_equal": 20
+    },
+    "fd_qwen8b_16k": {
+     "n": 20,
+     "pred_equal": 20
+    }
+   },
+   "pred_ok": true,
+   "units_pass": 40
+  }
+ },
+ "pod_labels": {
+  "A": "1fe64c3c5961",
+  "B": "da0480211ba0",
+  "C": "28a5dfeeb63e"
+ },
+ "reference": "e2e_r2",
+ "rule": "17b 1.2 (binding results/e2e_r3/prereg_binding_S60.json reference_units.rule)",
+ "step": "S60",
+ "totals": {
+  "eps_del_all_layers_equal": 120,
+  "gen_ids_equal": 120,
+  "max_d_rel_question_mean": 0.0,
+  "n": 120,
+  "pred_equal": 120,
+  "score_equal": 120
+ },
+ "written_utc": "2026-09-25T08:01:08Z"
+}

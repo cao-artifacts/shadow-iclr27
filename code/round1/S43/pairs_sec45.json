@@ -1,0 +1,58 @@
+[
+ {
+  "id": "p2_local8_vs_global1",
+  "set": "paper",
+  "a": "local.r8.p2",
+  "b": "global.r1.p2",
+  "label": "P2 on every key: local r8 vs global r1",
+  "source": "paradox.tex '.0806 to .0695' / '.0810 to .0653'"
+ },
+ {
+  "id": "exact_local8_vs_global1",
+  "set": "paper",
+  "a": "local.r8.exactexp",
+  "b": "global.r1.exactexp",
+  "label": "exact-exp diagnostic: local r8 vs global r1",
+  "source": "paradox.tex '.0701 to .0205' / '.0749 to .0268'"
+ },
+ {
+  "id": "p2_local8_vs_global8",
+  "set": "paper",
+  "a": "local.r8.p2",
+  "b": "global.r8.p2",
+  "label": "P2 on every key: local r8 vs global r8",
+  "source": "paradox.tex 'close to global P2'"
+ },
+ {
+  "id": "exact_global8_vs_random8",
+  "set": "paper",
+  "a": "global.r8.exactexp",
+  "b": "random.r8.exactexp",
+  "label": "exact-exp diagnostic: global r8 vs random r8",
+  "source": "paradox.tex basis ordering"
+ },
+ {
+  "id": "exact_random8_vs_r0",
+  "set": "paper",
+  "a": "random.r8.exactexp",
+  "b": "anchor_only.r0",
+  "label": "exact-exp diagnostic random r8 vs anchor only r0",
+  "source": "paradox.tex 'random basis reproduces the r=0 baseline'"
+ },
+ {
+  "id": "p2_vs_exact_local8",
+  "set": "paper",
+  "a": "local.r8.p2",
+  "b": "local.r8.exactexp",
+  "label": "every key, local r8: P2 vs exact exp",
+  "source": "paradox.tex (.0695 vs .0205); = S14 p2all_vs_exactall"
+ },
+ {
+  "id": "p2_vs_exact_global1",
+  "set": "paper",
+  "a": "global.r1.p2",
+  "b": "global.r1.exactexp",
+  "label": "every key, global r1: P2 vs exact exp",
+  "source": "paradox.tex gap '.0105 to .0490' (start point)"
+ }
+]

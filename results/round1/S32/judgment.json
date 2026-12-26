@@ -1,0 +1,105 @@
+{
+ "judgment": {
+  "E4": {
+   "rules": [
+    {
+     "models": [
+      "Llama-3.2-3B",
+      "Qwen3-8B-Base"
+     ],
+     "rule": "R3_contains_zero",
+     "sentence": "At $m = N/4$ the task-score recovery comes from the four-row selection; the zero-order remainder lowers the question-row error but does not raise the task score at equal arithmetic cost."
+    },
+    {
+     "interaction_ci95": [
+      -0.05995291286521127,
+      0.06041666666666667
+     ],
+     "may_claim_interaction": false,
+     "models": [
+      "Llama-3.2-3B"
+     ],
+     "rule": "R6_interaction"
+    },
+    {
+     "interaction_ci95": [
+      -0.024820142663043478,
+      0.061741187349033784
+     ],
+     "may_claim_interaction": false,
+     "models": [
+      "Qwen3-8B-Base"
+     ],
+     "rule": "R6_interaction"
+    }
+   ],
+   "same_m_signs": {
+    "Llama-3.2-3B": "zero",
+    "Qwen3-8B-Base": "zero"
+   },
+   "signs": {
+    "Llama-3.2-3B": "zero",
+    "Qwen3-8B-Base": "zero"
+   }
+  },
+  "E5": {
+   "rules": [
+    {
+     "models": [
+      "Llama-3.2-3B",
+      "Qwen3-8B-Base"
+     ],
+     "rule": "R3_contains_zero",
+     "sentence": "At $m = N/4$ the task-score recovery comes from the four-row selection; the zero-order remainder lowers the question-row error but does not raise the task score at equal arithmetic cost."
+    },
+    {
+     "interaction_ci95": [
+      -0.05109018002606713,
+      0.050715910448571704
+     ],
+     "may_claim_interaction": false,
+     "models": [
+      "Llama-3.2-3B"
+     ],
+     "rule": "R6_interaction"
+    },
+    {
+     "interaction_ci95": [
+      -0.01985611413043478,
+      0.04939294987922703
+     ],
+     "may_claim_interaction": false,
+     "models": [
+      "Qwen3-8B-Base"
+     ],
+     "rule": "R6_interaction"
+    }
+   ],
+   "same_m_signs": {
+    "Llama-3.2-3B": "zero",
+    "Qwen3-8B-Base": "zero"
+   },
+   "signs": {
+    "Llama-3.2-3B": "zero",
+    "Qwen3-8B-Base": "zero"
+   }
+  }
+ },
+ "paper_uses": "E4 (17a 5.1: if E5 differs in category, App F reports E5 as well)",
+ "trigger_2prime": {
+  "per_model": {
+   "Llama-3.2-3B": {
+    "differ": false,
+    "same_m_E4": "zero",
+    "same_mac_E4": "zero"
+   },
+   "Qwen3-8B-Base": {
+    "differ": false,
+    "same_m_E4": "zero",
+    "same_mac_E4": "zero"
+   }
+  },
+  "rule": "(2') fixed_drop_17/64@a4 runs only if the E4 judgment categories of (1) same m and (2) same MAC differ on either model (17a 5.1)",
+  "run_2prime": false
+ }
+}

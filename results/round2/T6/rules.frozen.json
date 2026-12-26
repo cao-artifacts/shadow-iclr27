@@ -1,0 +1,129 @@
+{
+ "task": "T6, round-2 reviews: two operator-level control experiments for Section 4.4 (projected-only correction; sink controls), plus supplementary exact-set controls",
+ "brief": "docs/planning/task6_brief.md",
+ "reviews": [
+  "reviews/round2/review.md: Major 1, Major 2, D.10, D.11, F.1 (P0 rows)",
+  "reviews/round2/review.short.md: Major 2, Major 6, section 10, D.7 Experiments A and B"
+ ],
+ "written_utc": "2026-09-25T20:56:22Z",
+ "written_before": "the pilot reproduction runs and both full sweeps. No value of any new arm on a real capture had been computed when this file was written.",
+ "seen_before_writing": "the brief; reviews/round2/{review,review.short}.md; the archived S21 and S22 aggregates and prereg files; the paper's quoted numbers (P2 .0695/.0653, gate128_p2 .0228/.0290, diag .0205/.0268, closure .954/.944, gate128_exactexp .0172/.0216, global .0430/.0487, restricted .0223/.0289, median capture 97.8%/98.5%, sink masses .83/.36 and .97/.55); synthetic unit tests of the analyzers (code/round2/T6/tests_t6.py, 10/10 pass, random data only).",
+ "change_policy": "Rules are not changed after full-sweep numbers are seen. Any change (with its reason) is recorded in report.md. Code fixes found by the pilot are allowed and recorded; they do not change these rules.",
+ "code_sha256_at_freeze": {
+  "code/round2/T6/t6a_projected.py": "b61a27bbe1b146df88ba45e812bbac8942d991b41c5af772a8f9cc65d6ced6b1",
+  "code/round2/T6/t6b_basis.py": "ee37cf40ce58f2ff889f8dad126eb60fd607b0558933fd597eac3d33a7218d24",
+  "code/round2/T6/tests_t6.py": "7d0e17f6d04d232d8df8c64df6a7856bee8f2d3395e2a4b7be4ac2b944be84a0"
+ },
+ "data": {
+  "captures": "<archive>/data/captures (read only)",
+  "geometry": "<archive>/data/geometry_compact.npz (read only)",
+  "split": "test (seqs 4-7); models llama (Llama-3.2-3B) and qwen (Qwen3-8B-Base); captured heads 0,1; windows quarter, late (32 queries); 1280 capture files, 5120 windows (2240 llama + 2880 qwen), as S21 and S22"
+ },
+ "sweeps": {
+  "A": {
+   "analyzer": "t6a=code/round2/T6/t6a_projected.py:analyze",
+   "dtype": "float64",
+   "settings": "code/anchor/capsweep.py sweep, --device cpu --threads 8 --workers 8 --save-npz --resume (S21 settings)",
+   "out": "results/round2/T6/t6a",
+   "content": "T6a, T6b-1, the T6b-2 gate arm, T6c"
+  },
+  "B": {
+   "analyzer": "t6b=code/round2/T6/t6b_basis.py:analyze",
+   "dtype": "float32 attention path, float64 spectra (S22 convention)",
+   "settings": "OMP_NUM_THREADS=1, --device cpu --threads 8 --workers 8 --save-npz --resume (S22 settings)",
+   "out": "results/round2/T6/t6b",
+   "content": "T6b-2 bases"
+  }
+ },
+ "definitions": {
+  "indexing": "history key index j equals sequence position j: capsweep Ctx.dense uses kh = k[:start], and the captures hold K for positions 0..n-1 of the full input (code/main_campaign/code/capture.py recomputes Q/K/V from the hidden states of the whole sequence). This is re-verified on the capture files before the sweep and recorded in the report.",
+  "S": "history positions 0..3 (the S25 convention, b7_shared_set.SINK = 4)",
+  "H": "top m = max(1, round(N/128)) history keys by p_a (h2lab.topk_mask, the S21 gate set); N = history length; float64 weights in sweep A, float32 weights in sweep B as S22",
+  "H_prime": "top m keys by p_a among positions >= 4, same m",
+  "H64, H_prime64": "the same with m = max(1, round(N/64)) (descriptive)",
+  "logit notation": "base = s_a(j) + c_i; t = projected interaction on the local r=8 basis; lh = full (dense) logit = base + u_i^T w_j; P2(t) = 1 + t + t^2/2; an arm gives each history key the logit lh (full logits) or base + t (e^t, '_projexact') on its exact set E and base + log P2(t) elsewhere unless stated; the legal in-block keys are exact in every arm",
+  "arms_sweep_A": {
+   "p2": "P2 on every key (existing)",
+   "diag": "e^t on every key (existing; the exact-exponential diagnostic)",
+   "gate128_zero": "lh on H, base (zero order) elsewhere (existing)",
+   "gate128_p2": "lh on H, P2 elsewhere (existing; the paper's .954/.944 arm; reviewer arm C)",
+   "gate128_exactexp": "lh on H, e^t elsewhere (existing; reviewer arm E)",
+   "gate128_p2_projexact": "e^t on H, P2 elsewhere (new; reviewer arm B)",
+   "sink_only_p2 / sink_only_p2_projexact": "E = S",
+   "gate128_or_sink_p2 / _projexact": "E = H u S",
+   "gate128_minus_sink_p2 / _projexact": "E = H minus S",
+   "sink_only_exactexp": "lh on S, e^t elsewhere (endpoint of the sink-controlled closure)",
+   "hprime128_p2": "lh on H', P2 elsewhere (the T6b-2 gate arm)",
+   "hprime128_p2_projexact, hprime128_exactexp": "e^t on H' / lh on H' with e^t elsewhere (descriptive)",
+   "gate64_p2, hprime64_p2": "lh on H64 / H'64, P2 elsewhere (descriptive)",
+   "ctrl.<c>_p2 / ctrl.<c>_p2_projexact": "T6c (supplementary): exact set of size m = N/128 given by c in unif0-2 (uniform), next (ranks m+1..2m by p_a), pas0-2 (drawn by p_a without replacement), mm0-2 (drawn by p_a until the mass of H is reached), i.e. the S22 control sets with the S22 seeds, and oracle (per row, the top m keys by p_a(j)|P2(t_ij) - e^t_ij|); P2 elsewhere"
+  },
+  "bases_sweep_B": {
+   "local.r8": "U_8(J), full-history basis (S22 key local.r8.exactexp)",
+   "global.r8": "frozen global basis (S22 key global.r8.exactexp)",
+   "<tag>.restricted.r8": "B_8(J_H), S22 restricted basis",
+   "<tag>.hprime.r8": "B_8(J_H'), J_H' = sum over H' of p_a(j) w_j w_j^T, full-history centre kbar, weights not renormalised (T6b-2 primary)",
+   "<tag>.hprime_rc.r8": "the same keys, centre recomputed from the sink-excluded history kbar_S' = sum_{j>=4} p_a(j) k_j / sum_{j>=4} p_a(j) (T6b-2 secondary, a different question)",
+   "notS.r8, notS_rc.r8": "all keys at positions >= 4, centre kbar / kbar_S' (descriptive)",
+   "diagnostic": "every basis is evaluated with the same exact-exponential diagnostic in the full-history decomposition (only the basis changes), float32, S22 Batch arithmetic",
+   "tags": "f0.007812 (m = N/128, primary), f0.015625 (m = N/64, descriptive)"
+  },
+  "metrics": {
+   "err": "per row ||o_X - o_dense|| / Vmax (ctx.err); window value err_mean over the 32 rows (anchor row included)",
+   "vsdiag": "per row ||o_X - o_diag|| / Vmax, window mean over the 32 rows",
+   "kernel error": "per row Gamma_i / M_i of prop:weighted: dense version Gamma_i = sum_j p_a(j)|g_ij - e^{x_ij}|, M_i = sum_j p_a(j) e^{x_ij}; projected version with t in place of x; g = exp(logit - base); parts over H and over S; window value = mean over rows 1..31",
+   "bound check": "err <= 2 h_dense Gamma/M (dense) and vsdiag <= 2 h_diag Gamma/M (projected) with tolerance (1 + 1e-9) and 1e-12, in every row of every arm; violations must be 0 (an implementation check)",
+   "capture": "tr(B^T J B) / sum_{l<=8} lambda_l(J) with J the full-history tilted covariance (S22 definition); capS: the same with J_S' (sink-excluded population, centre kbar_S') in place of J (descriptive)",
+   "set statistics": "anchor mass of S, H, H minus S, H u S, H', H64, H'64; |H n S|; per-row dense history-conditional mass of S, H, H' (descriptive)"
+  }
+ },
+ "aggregation": {
+  "protocol": "b4 / S21 / S22 convention: window values averaged within cluster task:seq, clusters equal within task, tasks equal; 95% CI = cluster bootstrap within task, 2000 resamples, seed 202609102, b4 RNG scheme (tasks sorted, one integers() draw per task); test split only; every model separately",
+  "levels": "capagg.level_cluster_stat of err_mean (also le3 and the rows-1..31 no-anchor column, reported next to the main column; decisions use the main column)",
+  "paired": "per-window difference a - b, then the cluster mean and CI (S21 aggregate.multi_cluster_boot)",
+  "ratios": "closures and shares are ratios of cluster means; CI by resampling clusters jointly for numerator and denominator (S21 aggregate.multi_cluster_boot)",
+  "seeded controls": "unif, pas and mm seeds are averaged within the window before any aggregation (S22 convention)",
+  "window statistics": "medians over windows (numpy linear quantile, each window equal weight) and cluster means with CI",
+  "kernel error": "cluster mean and CI of the per-window mean over rows 1..31; pooled row medians reported as well",
+  "output keys": "aggregate.json: levels.<arm>.<model> and gap.<arm>.<model> (g, g_ci95, lo, hi, paired_minus_p2, g_ee = closure with gate128_exactexp as endpoint) mirroring results/round1/S21/e3_kernels/aggregate.json, plus t6a, t6b1, t6b2, t6c, kernel_error, repro, decisions blocks"
+ },
+ "quantities": {
+  "closure(X)": "(E[p2] - E[X]) / (E[p2] - E[diag]), E = cluster mean of err_mean",
+  "closure_ee(X)": "(E[p2] - E[X]) / (E[p2] - E[gate128_exactexp])",
+  "share_B_of_C": "(E[p2] - E[gate128_p2_projexact]) / (E[p2] - E[gate128_p2])",
+  "delta_BC": "E[gate128_p2_projexact] - E[gate128_p2] (paired)",
+  "delta_ns": "E[sink_only] - E[gate128_or_sink] (paired)",
+  "inc_closure_ns": "(E[sink_only] - E[gate128_or_sink]) / (E[p2] - E[diag])",
+  "survival": "(E[sink_only] - E[gate128_or_sink]) / (E[p2] - E[gate128]): the share of the gate's measured reduction (the .954/.944 closure) that remains when positions 0-3 are exact in both arms; survival x closure(gate128) = inc_closure_ns",
+  "sink_share": "(E[p2] - E[sink_only]) / (E[p2] - E[gate128])",
+  "sink_controlled_closure": "full-logit: (E[sink_only_p2] - E[gate128_or_sink_p2]) / (E[sink_only_p2] - E[sink_only_exactexp]); projected: (E[sink_only_p2_projexact] - E[gate128_or_sink_p2_projexact]) / (E[sink_only_p2_projexact] - E[diag]); reported as undefined if the CI of the paired denominator includes 0",
+  "T6b-1 versions": "every T6b-1 quantity is computed for the full-logit arms (primary, the paper's intervention) and for the _projexact arms (reported alongside with the same statistics)"
+ },
+ "decisions": {
+  "scope": "per model (llama, qwen), test split, m = N/128; each statement is made per model and the 'both models' summary is also given. Statements describe measured quantities only.",
+  "T6a_1_polynomial_localization": "e^t on H alone (projection unchanged) closes the realization gap iff closure(gate128_p2_projexact) >= .75 (the S21 rule-(3) threshold, the only gap-closing threshold)",
+  "T6a_2_omitted_directions": "restoring the omitted directions on H lowers the error further iff the CI of delta_BC has lower bound > 0; raises it iff upper bound < 0; else no detectable difference",
+  "T6a_3_reading": "on share_B_of_C (point estimate): >= .75 -> the projected-only correction captures most of the full-logit correction (the reviewer's 'polynomial-localization account strengthened'); <= .50 -> the full-logit correction is much better than the projected-only one (restoring omitted directions is an important part); otherwise both parts contribute",
+  "T6a_4_reference_dependence": "closure_ee of gate128_p2 and of gate128_p2_projexact, and closure of both, are reported with CIs; no threshold",
+  "T6a_repro": "closure(gate128_p2) must reproduce the archived S21 values .95357/.94414 (results/round1/S21/e3_kernels/aggregate.json gap.gate128_p2.<model>.g) to 1e-8 absolute",
+  "T6b1_1_sink_only": "sink-only correction closes the gap iff closure(sink_only) >= .75",
+  "T6b1_2_nonsink_increment": "the non-sink part of H adds a detectable reduction with positions 0-3 exact in both arms iff the CI of delta_ns has lower bound > 0",
+  "T6b1_3_reading": "on sink_share (point estimate): >= .90 -> sink-only correction captures nearly all of the gate's reduction (the reviewer's 'sink-conditioned account'); <= .50 -> sinks account for at most half of it; otherwise sinks account for more than half but not nearly all",
+  "T6b1_4_nonsink_alone": "the non-sink part of H alone closes the gap iff closure(gate128_minus_sink) >= .75",
+  "T6b1_5_sink_controlled": "with positions 0-3 exact in every comparator, the non-sink part of H closes the remaining gap iff sink_controlled_closure >= .75 (only when defined)",
+  "T6b1_statement": "report.md states plainly, per model, survival and inc_closure_ns: the share of the .954/.944 closure that survives the sink-in-all-arms control",
+  "T6b2_1_match_full": "the H' basis matches the full-history basis iff E[hprime] - E[local] <= .003 (paired point estimate, sweep B; the paper's all-head criterion)",
+  "T6b2_2_beats_global": "the H' basis beats the frozen global basis iff the CI of E[hprime] - E[global] has upper bound < 0",
+  "T6b2_3_gate_closure": "H' exact with full logits and P2 elsewhere closes the gap iff closure(hprime128_p2) >= .75 (sweep A)",
+  "T6b2_capture": "median and cluster mean (CI) of capture for H' and H, paired capture difference H' - H (CI), anchor mass of H'; descriptive, no threshold",
+  "T6b2_secondary": "hprime_rc (centre recomputed from the sink-excluded history): the same statistics, labelled as a different question; no decision",
+  "T6b2_N64": "the same statistics at m = N/64, descriptive",
+  "T6c": "supplementary and descriptive (not in the brief's arm list; requested by review.short.md Major 6 / D.7 Experiment B): per control, level, closure and the paired difference to the top-m arm of the same version; 'top-m outperforms control c' iff the CI of E[top-m arm] - E[control arm] has upper bound < 0"
+ },
+ "reproduction": {
+  "pilot_A": "sweep A settings on a random sample of 160 test windows (capsweep --sample-windows 160 --sample-seed 20260925; 80 per model, all tasks) before the full sweep. Pass iff for every pilot window and key in {diag, p2, gate128_p2, gate128_exactexp, gate128_zero}: |new - old| <= 1e-10 |old| for err_mean and err_median against results/round1/S21/e3_kernels/<model>/summary.jsonl, and every row |new - old| <= 1e-10 |old| + 1e-15 against the archived per-row npz (read only, <archive>/results/round1/S21/e3_kernels). Also compared with the same tolerance and reported: window means of wk.X.d against the archived wk.X.dn + wk.X.dp for X in p2, diag, gate128_zero, gate128_p2; wk.p2.p against wk.p2.pn + wk.p2.pp; vsdiag.p2 against wk.p2.errdiag; h_dense, h_diag; scalars history, gate128.m, identity_gap. If the pilot fails no new arm is trusted: the analyzer is fixed and the pilot is rerun (recorded).",
+  "pilot_B": "sweep B settings on the same 160 windows against results/round1/S22/b6_subspace/test/<model>/summary.jsonl: err_mean of local.r8.exactexp, global.r8.exactexp, anchor_only.r0, f0.007812.restricted.r8, f0.015625.restricted.r8 within 1e-6 absolute (float32; the batch composition differs from S22); spectral scalars J_trace, J_gap8_rel, <tag>.M, <tag>.r8.cap, <tag>.r8.E within 1e-10 relative; <tag>.T32, <tag>.r8.maxang, <tag>.r8.sinF within 1e-6 absolute",
+  "full_A": "all 5120 windows of sweep A reproduce the archived S21 err_mean of the five existing arms to 1e-10 relative; the aggregate levels of p2, diag, gate128_p2, gate128_exactexp, gate128_zero and closure(gate128_p2) equal the archived S21 aggregate to 1e-8",
+  "full_B": "all 5120 windows of sweep B within the pilot_B tolerances of S22; cluster means print as S22: restricted .0223/.0289, local .0205/.0268, global .0430/.0487 (4 decimals), median capture .978/.985 (3 decimals)"
+ }
+}

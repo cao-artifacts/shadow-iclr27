@@ -1,0 +1,665 @@
+{
+ "interval": "prereg_analysis.endpoint: stratified paired bootstrap, seed 20260726, B=2000, 95% percentile",
+ "judgment": {
+  "inputs": {
+   "exact_drop": {
+    "llama|off0|fwe": -0.1,
+    "llama|off0|niah": 0.0,
+    "llama|off25|fwe": -0.475,
+    "llama|off25|niah": 0.0
+   },
+   "orig_four_niah": {
+    "llama": {
+     "ci95": [
+      -0.1,
+      0.05
+     ],
+     "diff": -0.025
+    }
+   },
+   "v0_single_niah": {
+    "llama": {
+     "ci95": [
+      -0.175,
+      0.025
+     ],
+     "diff": -0.075
+    }
+   },
+   "v25_four_niah": {
+    "llama": {
+     "ci95": [
+      -0.075,
+      0.0
+     ],
+     "diff": -0.025
+    }
+   }
+  },
+  "s71_judgment": {
+   "descriptive_only": {
+    "llama|off0|fwe": false,
+    "llama|off0|niah": false,
+    "llama|off25|fwe": true,
+    "llama|off25|niah": false
+   },
+   "i_per_model": {
+    "llama": true
+   },
+   "ii_per_model": {
+    "llama": false
+   },
+   "sentences": [
+    "i"
+   ]
+  }
+ },
+ "model": "Llama-3.2-3B",
+ "original": {
+  "exact": {
+   "fwe": {
+    "level": 0.65
+   },
+   "niah": {
+    "level": 0.975
+   }
+  },
+  "fixed_mean_1/4": {
+   "fwe": {
+    "ci95": [
+     -0.2,
+     0.15
+    ],
+    "diff": -0.025,
+    "level": 0.625,
+    "n": 40,
+    "rel_q": 0.10981
+   },
+   "niah": {
+    "ci95": [
+     -0.625,
+     -0.3
+    ],
+    "diff": -0.45,
+    "level": 0.525,
+    "n": 40,
+    "rel_q": 0.19924
+   }
+  },
+  "fixed_mean_1/4@a4": {
+   "fwe": {
+    "ci95": [
+     -0.15,
+     0.1
+    ],
+    "diff": -0.025,
+    "level": 0.625,
+    "n": 40,
+    "rel_q": 0.06079
+   },
+   "niah": {
+    "ci95": [
+     -0.1,
+     0.05
+    ],
+    "diff": -0.025,
+    "level": 0.95,
+    "n": 40,
+    "rel_q": 0.076
+   }
+  },
+  "fixed_mean_1/4@prog4": {
+   "fwe": {
+    "ci95": [
+     -0.175,
+     0.125
+    ],
+    "diff": -0.025,
+    "level": 0.625,
+    "n": 40,
+    "rel_q": 0.0805
+   },
+   "niah": {
+    "ci95": [
+     -0.225,
+     -0.025
+    ],
+    "diff": -0.125,
+    "level": 0.85,
+    "n": 40,
+    "rel_q": 0.1075
+   }
+  }
+ },
+ "scope": "rows 0 and 25; NIAH + FWE; 40 inputs per task (17c_S71_addendum)",
+ "variants": {
+  "off0": {
+   "arms": {
+    "fixed_mean_1/4": {
+     "fwe": {
+      "ci95": [
+       -0.625,
+       -0.225
+      ],
+      "ci_overlap_with_original": false,
+      "dd_vs_original_by_seq": {
+       "ci95": [
+        -0.6,
+        -0.2
+       ],
+       "mean": -0.4,
+       "n": 40.0
+      },
+      "diff_vs_exact": -0.425,
+      "level": 0.125,
+      "n": 40,
+      "original": {
+       "ci95": [
+        -0.2,
+        0.15
+       ],
+       "diff_vs_exact": -0.025,
+       "level": 0.625,
+       "rel_q_mean": 0.10981
+      },
+      "original_partial_level": 0.825,
+      "partial_diff_vs_exact": {
+       "ci95": [
+        -0.1417,
+        0.0917
+       ],
+       "mean": -0.025,
+       "n": 40.0
+      },
+      "partial_level": 0.8,
+      "rel_q_change_vs_original_by_seq": {
+       "ci95": [
+        -0.05318,
+        -0.04942
+       ],
+       "mean": -0.05127,
+       "n": 40.0
+      },
+      "rel_q_mean": 0.05854,
+      "rel_q_median": 0.0588
+     },
+     "niah": {
+      "ci95": [
+       -0.175,
+       0.025
+      ],
+      "ci_overlap_with_original": false,
+      "dd_vs_original_by_seq": {
+       "ci95": [
+        0.225,
+        0.525
+       ],
+       "mean": 0.375,
+       "n": 40.0
+      },
+      "diff_vs_exact": -0.075,
+      "level": 0.9,
+      "n": 40,
+      "original": {
+       "ci95": [
+        -0.625,
+        -0.3
+       ],
+       "diff_vs_exact": -0.45,
+       "level": 0.525,
+       "rel_q_mean": 0.19924
+      },
+      "original_partial_level": 0.525,
+      "partial_diff_vs_exact": {
+       "ci95": [
+        -0.175,
+        0.025
+       ],
+       "mean": -0.075,
+       "n": 40.0
+      },
+      "partial_level": 0.9,
+      "rel_q_change_vs_original_by_seq": {
+       "ci95": [
+        -0.1342,
+        -0.12304
+       ],
+       "mean": -0.12886,
+       "n": 40.0
+      },
+      "rel_q_mean": 0.07038,
+      "rel_q_median": 0.07025
+     }
+    },
+    "fixed_mean_1/4@a4": {
+     "fwe": {
+      "ci95": [
+       -0.625,
+       -0.275
+      ],
+      "ci_overlap_with_original": false,
+      "dd_vs_original_by_seq": {
+       "ci95": [
+        -0.6,
+        -0.25
+       ],
+       "mean": -0.425,
+       "n": 40.0
+      },
+      "diff_vs_exact": -0.45,
+      "level": 0.1,
+      "n": 40,
+      "original": {
+       "ci95": [
+        -0.15,
+        0.1
+       ],
+       "diff_vs_exact": -0.025,
+       "level": 0.625,
+       "rel_q_mean": 0.06079
+      },
+      "original_partial_level": 0.825,
+      "partial_diff_vs_exact": {
+       "ci95": [
+        -0.1167,
+        0.075
+       ],
+       "mean": -0.0167,
+       "n": 40.0
+      },
+      "partial_level": 0.8083,
+      "rel_q_change_vs_original_by_seq": {
+       "ci95": [
+        -0.01376,
+        -0.01278
+       ],
+       "mean": -0.01327,
+       "n": 40.0
+      },
+      "rel_q_mean": 0.04752,
+      "rel_q_median": 0.04734
+     },
+     "niah": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "ci_overlap_with_original": true,
+      "dd_vs_original_by_seq": {
+       "ci95": [
+        -0.05,
+        0.1
+       ],
+       "mean": 0.025,
+       "n": 40.0
+      },
+      "diff_vs_exact": 0.0,
+      "level": 0.975,
+      "n": 40,
+      "original": {
+       "ci95": [
+        -0.1,
+        0.05
+       ],
+       "diff_vs_exact": -0.025,
+       "level": 0.95,
+       "rel_q_mean": 0.076
+      },
+      "original_partial_level": 0.95,
+      "partial_diff_vs_exact": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0,
+       "n": 40.0
+      },
+      "partial_level": 0.975,
+      "rel_q_change_vs_original_by_seq": {
+       "ci95": [
+        -0.02784,
+        -0.02636
+       ],
+       "mean": -0.02711,
+       "n": 40.0
+      },
+      "rel_q_mean": 0.04888,
+      "rel_q_median": 0.04879
+     }
+    },
+    "fixed_mean_1/4@prog4": {
+     "fwe": {
+      "ci95": [
+       -0.65,
+       -0.25
+      ],
+      "ci_overlap_with_original": false,
+      "dd_vs_original_by_seq": {
+       "ci95": [
+        -0.625,
+        -0.225
+       ],
+       "mean": -0.425,
+       "n": 40.0
+      },
+      "diff_vs_exact": -0.45,
+      "level": 0.1,
+      "n": 40,
+      "original": {
+       "ci95": [
+        -0.175,
+        0.125
+       ],
+       "diff_vs_exact": -0.025,
+       "level": 0.625,
+       "rel_q_mean": 0.0805
+      },
+      "original_partial_level": 0.7833,
+      "partial_diff_vs_exact": {
+       "ci95": [
+        -0.15,
+        0.1
+       ],
+       "mean": -0.025,
+       "n": 40.0
+      },
+      "partial_level": 0.8,
+      "rel_q_change_vs_original_by_seq": {
+       "ci95": [
+        -0.03281,
+        -0.03095
+       ],
+       "mean": -0.03185,
+       "n": 40.0
+      },
+      "rel_q_mean": 0.04865,
+      "rel_q_median": 0.0487
+     },
+     "niah": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "ci_overlap_with_original": false,
+      "dd_vs_original_by_seq": {
+       "ci95": [
+        0.025,
+        0.225
+       ],
+       "mean": 0.125,
+       "n": 40.0
+      },
+      "diff_vs_exact": 0.0,
+      "level": 0.975,
+      "n": 40,
+      "original": {
+       "ci95": [
+        -0.225,
+        -0.025
+       ],
+       "diff_vs_exact": -0.125,
+       "level": 0.85,
+       "rel_q_mean": 0.1075
+      },
+      "original_partial_level": 0.85,
+      "partial_diff_vs_exact": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "mean": 0.0,
+       "n": 40.0
+      },
+      "partial_level": 0.975,
+      "rel_q_change_vs_original_by_seq": {
+       "ci95": [
+        -0.05062,
+        -0.04744
+       ],
+       "mean": -0.04907,
+       "n": 40.0
+      },
+      "rel_q_mean": 0.05843,
+      "rel_q_median": 0.05822
+     }
+    }
+   },
+   "exact": {
+    "fwe": {
+     "change_vs_original": -0.1,
+     "descriptive_only": false,
+     "level": 0.55,
+     "original_level": 0.65,
+     "original_partial_level": 0.8667,
+     "partial_level": 0.825
+    },
+    "niah": {
+     "change_vs_original": 0.0,
+     "descriptive_only": false,
+     "level": 0.975,
+     "original_level": 0.975,
+     "original_partial_level": 0.975,
+     "partial_level": 0.975
+    }
+   },
+   "run": "fd_llama3b_16k_off0",
+   "target_row": 0
+  },
+  "off25": {
+   "arms": {
+    "fixed_mean_1/4@a4": {
+     "fwe": {
+      "ci95": [
+       -0.25,
+       0.025
+      ],
+      "ci_overlap_with_original": true,
+      "dd_vs_original_by_seq": {
+       "ci95": [
+        -0.225,
+        0.05
+       ],
+       "mean": -0.075,
+       "n": 40.0
+      },
+      "diff_vs_exact": -0.1,
+      "level": 0.075,
+      "n": 40,
+      "original": {
+       "ci95": [
+        -0.15,
+        0.1
+       ],
+       "diff_vs_exact": -0.025,
+       "level": 0.625,
+       "rel_q_mean": 0.06079
+      },
+      "original_partial_level": 0.825,
+      "partial_diff_vs_exact": {
+       "ci95": [
+        -0.1002,
+        0.25
+       ],
+       "mean": 0.075,
+       "n": 40.0
+      },
+      "partial_level": 0.5083,
+      "rel_q_change_vs_original_by_seq": {
+       "ci95": [
+        -0.01426,
+        -0.0133
+       ],
+       "mean": -0.01378,
+       "n": 40.0
+      },
+      "rel_q_mean": 0.04701,
+      "rel_q_median": 0.04695
+     },
+     "niah": {
+      "ci95": [
+       -0.075,
+       0.0
+      ],
+      "ci_overlap_with_original": true,
+      "dd_vs_original_by_seq": {
+       "ci95": [
+        -0.075,
+        0.075
+       ],
+       "mean": 0.0,
+       "n": 40.0
+      },
+      "diff_vs_exact": -0.025,
+      "level": 0.95,
+      "n": 40,
+      "original": {
+       "ci95": [
+        -0.1,
+        0.05
+       ],
+       "diff_vs_exact": -0.025,
+       "level": 0.95,
+       "rel_q_mean": 0.076
+      },
+      "original_partial_level": 0.95,
+      "partial_diff_vs_exact": {
+       "ci95": [
+        -0.075,
+        0.0
+       ],
+       "mean": -0.025,
+       "n": 40.0
+      },
+      "partial_level": 0.95,
+      "rel_q_change_vs_original_by_seq": {
+       "ci95": [
+        -0.02503,
+        -0.02335
+       ],
+       "mean": -0.02418,
+       "n": 40.0
+      },
+      "rel_q_mean": 0.05182,
+      "rel_q_median": 0.05163
+     }
+    },
+    "fixed_mean_1/4@prog4": {
+     "fwe": {
+      "ci95": [
+       -0.25,
+       0.0
+      ],
+      "ci_overlap_with_original": true,
+      "dd_vs_original_by_seq": {
+       "ci95": [
+        -0.25,
+        0.075
+       ],
+       "mean": -0.1,
+       "n": 40.0
+      },
+      "diff_vs_exact": -0.125,
+      "level": 0.05,
+      "n": 40,
+      "original": {
+       "ci95": [
+        -0.175,
+        0.125
+       ],
+       "diff_vs_exact": -0.025,
+       "level": 0.625,
+       "rel_q_mean": 0.0805
+      },
+      "original_partial_level": 0.7833,
+      "partial_diff_vs_exact": {
+       "ci95": [
+        -0.0667,
+        0.2002
+       ],
+       "mean": 0.0667,
+       "n": 40.0
+      },
+      "partial_level": 0.5,
+      "rel_q_change_vs_original_by_seq": {
+       "ci95": [
+        -0.02546,
+        -0.02396
+       ],
+       "mean": -0.02472,
+       "n": 40.0
+      },
+      "rel_q_mean": 0.05578,
+      "rel_q_median": 0.05558
+     },
+     "niah": {
+      "ci95": [
+       -0.2,
+       -0.025
+      ],
+      "ci_overlap_with_original": true,
+      "dd_vs_original_by_seq": {
+       "ci95": [
+        -0.075,
+        0.15
+       ],
+       "mean": 0.025,
+       "n": 40.0
+      },
+      "diff_vs_exact": -0.1,
+      "level": 0.875,
+      "n": 40,
+      "original": {
+       "ci95": [
+        -0.225,
+        -0.025
+       ],
+       "diff_vs_exact": -0.125,
+       "level": 0.85,
+       "rel_q_mean": 0.1075
+      },
+      "original_partial_level": 0.85,
+      "partial_diff_vs_exact": {
+       "ci95": [
+        -0.2,
+        -0.025
+       ],
+       "mean": -0.1,
+       "n": 40.0
+      },
+      "partial_level": 0.875,
+      "rel_q_change_vs_original_by_seq": {
+       "ci95": [
+        -0.0343,
+        -0.03127
+       ],
+       "mean": -0.03277,
+       "n": 40.0
+      },
+      "rel_q_mean": 0.07473,
+      "rel_q_median": 0.07484
+     }
+    }
+   },
+   "exact": {
+    "fwe": {
+     "change_vs_original": -0.475,
+     "descriptive_only": true,
+     "level": 0.175,
+     "original_level": 0.65,
+     "original_partial_level": 0.8667,
+     "partial_level": 0.4333
+    },
+    "niah": {
+     "change_vs_original": 0.0,
+     "descriptive_only": false,
+     "level": 0.975,
+     "original_level": 0.975,
+     "original_partial_level": 0.975,
+     "partial_level": 0.975
+    }
+   },
+   "run": "fd_llama3b_16k_off25",
+   "target_row": 25
+  }
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "fd_llama3b_16k": {
+  "fixed_mean_1/4@prog4": {
+   "run": "fd_llama3b_16k",
+   "arm": "fixed_mean_1/4@prog4",
+   "n_units": 200,
+   "n_failed_files": 0,
+   "failed_files": [],
+   "n_expected": 200,
+   "all_passed": true,
+   "issues": [],
+   "n_issues": 0,
+   "cost_frac_max_abs_dev_vs_a4": 0.0,
+   "cost_frac_within_005_of_a4": true,
+   "cost_frac_max_abs_dev_vs_closed_form": 0.0,
+   "cost_frac_closed_form_ok": true,
+   "source_sha256": [
+    {
+     "anchor_gate_r3.py": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f",
+     "fd_anchor_run_r3.py": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd",
+     "fulldepth.py": "2e52f0f13ea7a893353c6d15f7f6c9d07edffa31c5a6ced7e5da99d2178a0992",
+     "fulldepth_models.py": "dabbc95111c2f3c9c906734d14f5c2517083d2aaf1981dcd8d6b7cdfdbb37be7"
+    }
+   ],
+   "source_sha256_as_bound": true
+  },
+  "fixed_mean_11/32": {
+   "run": "fd_llama3b_16k",
+   "arm": "fixed_mean_11/32",
+   "n_units": 200,
+   "n_failed_files": 0,
+   "failed_files": [],
+   "n_expected": 200,
+   "all_passed": true,
+   "issues": [],
+   "n_issues": 0,
+   "cost_frac_max_abs_dev_vs_a4": 0.0,
+   "cost_frac_within_005_of_a4": true,
+   "cost_frac_max_abs_dev_vs_closed_form": 0.0,
+   "cost_frac_closed_form_ok": true,
+   "source_sha256": [
+    {
+     "anchor_gate_r3.py": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f",
+     "fd_anchor_run_r3.py": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd",
+     "fulldepth.py": "2e52f0f13ea7a893353c6d15f7f6c9d07edffa31c5a6ced7e5da99d2178a0992",
+     "fulldepth_models.py": "dabbc95111c2f3c9c906734d14f5c2517083d2aaf1981dcd8d6b7cdfdbb37be7"
+    }
+   ],
+   "source_sha256_as_bound": true
+  },
+  "fixed_mean_1/4@prev4": {
+   "run": "fd_llama3b_16k",
+   "arm": "fixed_mean_1/4@prev4",
+   "n_units": 200,
+   "n_failed_files": 0,
+   "failed_files": [],
+   "n_expected": 200,
+   "all_passed": true,
+   "issues": [],
+   "n_issues": 0,
+   "cost_frac_max_abs_dev_vs_a4": 0.0,
+   "cost_frac_within_005_of_a4": true,
+   "cost_frac_max_abs_dev_vs_closed_form": 0.0,
+   "cost_frac_closed_form_ok": true,
+   "source_sha256": [
+    {
+     "anchor_gate_r3.py": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f",
+     "fd_anchor_run_r3.py": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd",
+     "fulldepth.py": "2e52f0f13ea7a893353c6d15f7f6c9d07edffa31c5a6ced7e5da99d2178a0992",
+     "fulldepth_models.py": "dabbc95111c2f3c9c906734d14f5c2517083d2aaf1981dcd8d6b7cdfdbb37be7"
+    }
+   ],
+   "source_sha256_as_bound": true
+  },
+  "fixed_mean_13/64@b8": {
+   "run": "fd_llama3b_16k",
+   "arm": "fixed_mean_13/64@b8",
+   "n_units": 200,
+   "n_failed_files": 0,
+   "failed_files": [],
+   "n_expected": 200,
+   "all_passed": true,
+   "issues": [],
+   "n_issues": 0,
+   "cost_frac_max_abs_dev_vs_a4": 0.009234852852670727,
+   "cost_frac_within_005_of_a4": false,
+   "cost_frac_max_abs_dev_vs_closed_form": 0.0,
+   "cost_frac_closed_form_ok": true,
+   "source_sha256": [
+    {
+     "anchor_gate_r3.py": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f",
+     "fd_anchor_run_r3.py": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd",
+     "fulldepth.py": "2e52f0f13ea7a893353c6d15f7f6c9d07edffa31c5a6ced7e5da99d2178a0992",
+     "fulldepth_models.py": "dabbc95111c2f3c9c906734d14f5c2517083d2aaf1981dcd8d6b7cdfdbb37be7"
+    }
+   ],
+   "source_sha256_as_bound": true
+  }
+ },
+ "fd_qwen8b_16k": {
+  "fixed_mean_1/4@prog4": {
+   "run": "fd_qwen8b_16k",
+   "arm": "fixed_mean_1/4@prog4",
+   "n_units": 200,
+   "n_failed_files": 0,
+   "failed_files": [],
+   "n_expected": 200,
+   "all_passed": true,
+   "issues": [],
+   "n_issues": 0,
+   "cost_frac_max_abs_dev_vs_a4": 0.0,
+   "cost_frac_within_005_of_a4": true,
+   "cost_frac_max_abs_dev_vs_closed_form": 0.0,
+   "cost_frac_closed_form_ok": true,
+   "source_sha256": [
+    {
+     "anchor_gate_r3.py": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f",
+     "fd_anchor_run_r3.py": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd",
+     "fulldepth.py": "2e52f0f13ea7a893353c6d15f7f6c9d07edffa31c5a6ced7e5da99d2178a0992",
+     "fulldepth_models.py": "dabbc95111c2f3c9c906734d14f5c2517083d2aaf1981dcd8d6b7cdfdbb37be7"
+    }
+   ],
+   "source_sha256_as_bound": true
+  },
+  "fixed_mean_11/32": {
+   "run": "fd_qwen8b_16k",
+   "arm": "fixed_mean_11/32",
+   "n_units": 200,
+   "n_failed_files": 0,
+   "failed_files": [],
+   "n_expected": 200,
+   "all_passed": true,
+   "issues": [],
+   "n_issues": 0,
+   "cost_frac_max_abs_dev_vs_a4": 0.0,
+   "cost_frac_within_005_of_a4": true,
+   "cost_frac_max_abs_dev_vs_closed_form": 0.0,
+   "cost_frac_closed_form_ok": true,
+   "source_sha256": [
+    {
+     "anchor_gate_r3.py": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f",
+     "fd_anchor_run_r3.py": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd",
+     "fulldepth.py": "2e52f0f13ea7a893353c6d15f7f6c9d07edffa31c5a6ced7e5da99d2178a0992",
+     "fulldepth_models.py": "dabbc95111c2f3c9c906734d14f5c2517083d2aaf1981dcd8d6b7cdfdbb37be7"
+    }
+   ],
+   "source_sha256_as_bound": true
+  },
+  "fixed_mean_1/4@prev4": {
+   "run": "fd_qwen8b_16k",
+   "arm": "fixed_mean_1/4@prev4",
+   "n_units": 200,
+   "n_failed_files": 0,
+   "failed_files": [],
+   "n_expected": 200,
+   "all_passed": true,
+   "issues": [],
+   "n_issues": 0,
+   "cost_frac_max_abs_dev_vs_a4": 0.0,
+   "cost_frac_within_005_of_a4": true,
+   "cost_frac_max_abs_dev_vs_closed_form": 0.0,
+   "cost_frac_closed_form_ok": true,
+   "source_sha256": [
+    {
+     "anchor_gate_r3.py": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f",
+     "fd_anchor_run_r3.py": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd",
+     "fulldepth.py": "2e52f0f13ea7a893353c6d15f7f6c9d07edffa31c5a6ced7e5da99d2178a0992",
+     "fulldepth_models.py": "dabbc95111c2f3c9c906734d14f5c2517083d2aaf1981dcd8d6b7cdfdbb37be7"
+    }
+   ],
+   "source_sha256_as_bound": true
+  },
+  "fixed_mean_13/64@b8": {
+   "run": "fd_qwen8b_16k",
+   "arm": "fixed_mean_13/64@b8",
+   "n_units": 200,
+   "n_failed_files": 0,
+   "failed_files": [],
+   "n_expected": 200,
+   "all_passed": true,
+   "issues": [],
+   "n_issues": 0,
+   "cost_frac_max_abs_dev_vs_a4": 0.00900021360391512,
+   "cost_frac_within_005_of_a4": false,
+   "cost_frac_max_abs_dev_vs_closed_form": 0.0,
+   "cost_frac_closed_form_ok": true,
+   "source_sha256": [
+    {
+     "anchor_gate_r3.py": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f",
+     "fd_anchor_run_r3.py": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd",
+     "fulldepth.py": "2e52f0f13ea7a893353c6d15f7f6c9d07edffa31c5a6ced7e5da99d2178a0992",
+     "fulldepth_models.py": "dabbc95111c2f3c9c906734d14f5c2517083d2aaf1981dcd8d6b7cdfdbb37be7"
+    }
+   ],
+   "source_sha256_as_bound": true
+  }
+ }
+}

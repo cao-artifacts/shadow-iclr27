@@ -1,0 +1,36 @@
+{
+  "binding_sha256": "c161c16887ca570cfcb1c8bbb19a9e087207334d3856571277e9b77142713a85",
+  "duplicate_units": [],
+  "errors": [],
+  "expected_units": 6497,
+  "extra": [],
+  "failed_markers": [],
+  "input_bytes_validation": {
+    "binding_confirm_npy_files": 2033,
+    "manifest_npy_files": 6435,
+    "ok": true,
+    "report": "results/shadow_fresh/input_bytes_validation.json"
+  },
+  "input_hash_scope": "\u5df2\u72ec\u7acb\u5bf9\u672c\u5730\u539f\u59cb token npy \u7684\u5b8c\u6574\u6587\u4ef6\u5b57\u8282\u8ba1\u7b97 SHA-256\uff1a\u4e0e\u51bb\u7ed3 MANIFEST \u5168\u96c6\u548c binding \u786e\u8ba4\u5b50\u96c6\u5747\u4e00\u81f4\uff1b\u89c1 input_bytes_validation.json\u3002",
+  "missing": [],
+  "ok": true,
+  "part_counts": {
+    "fd_llama3b_16k_fresh_p0": 492,
+    "fd_llama3b_16k_fresh_p1": 492,
+    "fd_llama3b_16k_fresh_p2": 492,
+    "fd_llama3b_16k_fresh_p3": 489,
+    "fd_llama3b_16k_fresh_p4": 486,
+    "fd_mistral7b_16k_fresh_p0": 320,
+    "fd_mistral7b_16k_fresh_p1": 320,
+    "fd_mistral7b_16k_fresh_p2": 320,
+    "fd_mistral7b_16k_fresh_p3": 316,
+    "fd_mistral7b_16k_fresh_p4": 316,
+    "fd_qwen8b_16k_fresh_p0": 495,
+    "fd_qwen8b_16k_fresh_p1": 495,
+    "fd_qwen8b_16k_fresh_p2": 492,
+    "fd_qwen8b_16k_fresh_p3": 486,
+    "fd_qwen8b_16k_fresh_p4": 486
+  },
+  "parts_sha256": "bc3107f580bf8e40d81280cba2494bb1d738190dd7199c2a495288b543675b02",
+  "unique_units": 6497
+}

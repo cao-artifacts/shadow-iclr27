@@ -1,0 +1,8 @@
+# sha256 of every file in code/round2/T6 (T6 analyzers, sweep script, checks, aggregation, report generator)
+d4823efb62dca0e58439f810544cb5a1b46378a6b44c89f4312c5250e285cc07  code/round2/T6/aggregate.py
+eab96a505bb817cc347b94addacb10678ad371301c3b8f0f963de2fba778624f  code/round2/T6/make_report.py
+2a89a42fa56a5aef334c5bacb55ed343f3926d70d4386bff46c8235ac42e01b3  code/round2/T6/repro_check.py
+4fe7126c2c6eecf5af678c0a769e4cf63e29e23c9eb73340e20432649f3dc49a  code/round2/T6/run_sweep.sh
+b61a27bbe1b146df88ba45e812bbac8942d991b41c5af772a8f9cc65d6ced6b1  code/round2/T6/t6a_projected.py
+ee37cf40ce58f2ff889f8dad126eb60fd607b0558933fd597eac3d33a7218d24  code/round2/T6/t6b_basis.py
+7d0e17f6d04d232d8df8c64df6a7856bee8f2d3395e2a4b7be4ac2b944be84a0  code/round2/T6/tests_t6.py

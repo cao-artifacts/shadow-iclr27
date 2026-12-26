@@ -1,0 +1,366 @@
+{
+ "fd_llama3b_16k": {
+  "fixed_rk16off_1/4@a4": {
+   "arm": "fixed_rk16off_1/4@a4",
+   "causality": {
+    "block_lookahead": 200
+   },
+   "cost_1pct_rule": "not required (descriptive ResKV-style arm; prefix refit of early blocks costs more on short inputs, S57 sec. 4.1)",
+   "cost_ref_arm": "fixed_mean_1/4@a4",
+   "cost_rel_diff_vs_ref_unit": {
+    "max": 0.5553660473057129,
+    "mean": 0.05360438111064854,
+    "min": 0.007537592167180973
+   },
+   "dir": "results/e2e_r3/fd_llama3b_16k",
+   "gate_module": [
+    "anchor_gate_r3b"
+   ],
+   "gate_version": [
+    "r3"
+   ],
+   "gpu_peak_allocated_GB": {
+    "max": 12.165313024,
+    "median": 11.855253504
+   },
+   "hosts": {
+    "1fe64c3c5961": 100,
+    "28a5dfeeb63e": 50,
+    "da0480211ba0": 50
+   },
+   "max_abs_cost_frac_diff_vs_closed_form": 0.0,
+   "max_abs_rel_cost_diff_vs_ref_unit": 0.5553660473057129,
+   "mean_cost_frac": 0.41432663619176274,
+   "mean_cost_frac_ref": 0.3930640649057276,
+   "n_cost_frac_equal_closed_form": 200,
+   "n_cost_within_1pct_of_ref_unit": 120,
+   "n_failed_files": 0,
+   "n_input_sha_match_e2e_r2": 200,
+   "n_json": 200,
+   "n_passed": 200,
+   "n_prereg_sha_as_registered": 200,
+   "n_source_sha_as_bound": 200,
+   "ok": true,
+   "prereg_expected": {
+    "docs/research_notes/17a_e2e_preregistration.md": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180",
+    "docs/research_notes/17b_baseline_addendum.md": "0c9f4f1b50d023e6c9a8494b9eff8ff61c224911905bf215024ff3f8d8ad8194",
+    "results/e2e_r3/prereg_binding_S60.json": "70fef7fc54d05aed1029c4931aea568a1503ac09bf1883ab261795ed73ff50f8"
+   },
+   "seq_ids_equal_e2e_r2": true,
+   "source_expected": {
+    "anchor_gate_r3b.py": "5d7fccb6c98b",
+    "fd_anchor_run_r3b.py": "014f76fe9c29",
+    "fulldepth.py": "2e52f0f13ea7",
+    "fulldepth_models.py": "dabbc95111c2"
+   },
+   "timing_total_s": {
+    "max": 19.7736,
+    "mean": 14.454266,
+    "median": 17.67325,
+    "sum_h": 0.8030147777777777
+   }
+  },
+  "quoka_drop_1/4": {
+   "arm": "quoka_drop_1/4",
+   "causality": {
+    "block_lookahead": 200
+   },
+   "cost_1pct_rule": "required (17b 1.1)",
+   "cost_ref_arm": "fixed_drop_1/4@a4",
+   "cost_rel_diff_vs_ref_unit": {
+    "max": 0.0018723699634668467,
+    "mean": 0.0006651504466683578,
+    "min": 0.0005109627654855675
+   },
+   "dir": "results/e2e_r3/fd_llama3b_16k",
+   "gate_module": [
+    "anchor_gate_r3b"
+   ],
+   "gate_version": [
+    "r3"
+   ],
+   "gpu_peak_allocated_GB": {
+    "max": 11.69010944,
+    "median": 11.45126912
+   },
+   "hosts": {
+    "1fe64c3c5961": 100,
+    "28a5dfeeb63e": 50,
+    "da0480211ba0": 50
+   },
+   "max_abs_cost_frac_diff_vs_closed_form": 0.0,
+   "max_abs_rel_cost_diff_vs_ref_unit": 0.0018723699634668467,
+   "mean_cost_frac": 0.37762849143590566,
+   "mean_cost_frac_ref": 0.37737688084899335,
+   "n_cost_frac_equal_closed_form": 200,
+   "n_cost_within_1pct_of_ref_unit": 200,
+   "n_failed_files": 0,
+   "n_input_sha_match_e2e_r2": 200,
+   "n_json": 200,
+   "n_passed": 200,
+   "n_prereg_sha_as_registered": 200,
+   "n_source_sha_as_bound": 200,
+   "ok": true,
+   "prereg_expected": {
+    "docs/research_notes/17a_e2e_preregistration.md": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180",
+    "docs/research_notes/17b_baseline_addendum.md": "0c9f4f1b50d023e6c9a8494b9eff8ff61c224911905bf215024ff3f8d8ad8194",
+    "results/e2e_r3/prereg_binding_S60.json": "70fef7fc54d05aed1029c4931aea568a1503ac09bf1883ab261795ed73ff50f8"
+   },
+   "seq_ids_equal_e2e_r2": true,
+   "source_expected": {
+    "anchor_gate_r3b.py": "5d7fccb6c98b",
+    "fd_anchor_run_r3b.py": "014f76fe9c29",
+    "fulldepth.py": "2e52f0f13ea7",
+    "fulldepth_models.py": "dabbc95111c2"
+   },
+   "timing_total_s": {
+    "max": 10.173,
+    "mean": 7.29908,
+    "median": 9.1047,
+    "sum_h": 0.40550444444444445
+   }
+  },
+  "quoka_mean_1/4": {
+   "arm": "quoka_mean_1/4",
+   "causality": {
+    "block_lookahead": 200
+   },
+   "cost_1pct_rule": "required (17b 1.1)",
+   "cost_ref_arm": "fixed_mean_1/4@a4",
+   "cost_rel_diff_vs_ref_unit": {
+    "max": 0.0018002576420235172,
+    "mean": 0.0006386995493228131,
+    "min": 0.0004904768182396602
+   },
+   "dir": "results/e2e_r3/fd_llama3b_16k",
+   "gate_module": [
+    "anchor_gate_r3b"
+   ],
+   "gate_version": [
+    "r3"
+   ],
+   "gpu_peak_allocated_GB": {
+    "max": 11.690113024,
+    "median": 11.451269632
+   },
+   "hosts": {
+    "1fe64c3c5961": 100,
+    "28a5dfeeb63e": 50,
+    "da0480211ba0": 50
+   },
+   "max_abs_cost_frac_diff_vs_closed_form": 0.0,
+   "max_abs_rel_cost_diff_vs_ref_unit": 0.0018002576420235172,
+   "mean_cost_frac": 0.39331567549263996,
+   "mean_cost_frac_ref": 0.3930640649057276,
+   "n_cost_frac_equal_closed_form": 200,
+   "n_cost_within_1pct_of_ref_unit": 200,
+   "n_failed_files": 0,
+   "n_input_sha_match_e2e_r2": 200,
+   "n_json": 200,
+   "n_passed": 200,
+   "n_prereg_sha_as_registered": 200,
+   "n_source_sha_as_bound": 200,
+   "ok": true,
+   "prereg_expected": {
+    "docs/research_notes/17a_e2e_preregistration.md": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180",
+    "docs/research_notes/17b_baseline_addendum.md": "0c9f4f1b50d023e6c9a8494b9eff8ff61c224911905bf215024ff3f8d8ad8194",
+    "results/e2e_r3/prereg_binding_S60.json": "70fef7fc54d05aed1029c4931aea568a1503ac09bf1883ab261795ed73ff50f8"
+   },
+   "seq_ids_equal_e2e_r2": true,
+   "source_expected": {
+    "anchor_gate_r3b.py": "5d7fccb6c98b",
+    "fd_anchor_run_r3b.py": "014f76fe9c29",
+    "fulldepth.py": "2e52f0f13ea7",
+    "fulldepth_models.py": "dabbc95111c2"
+   },
+   "timing_total_s": {
+    "max": 9.8308,
+    "mean": 7.449790499999999,
+    "median": 9.3037,
+    "sum_h": 0.41387725
+   }
+  }
+ },
+ "fd_qwen8b_16k": {
+  "fixed_rk16off_1/4@a4": {
+   "arm": "fixed_rk16off_1/4@a4",
+   "causality": {
+    "block_lookahead": 200
+   },
+   "cost_1pct_rule": "not required (descriptive ResKV-style arm; prefix refit of early blocks costs more on short inputs, S57 sec. 4.1)",
+   "cost_ref_arm": "fixed_mean_1/4@a4",
+   "cost_rel_diff_vs_ref_unit": {
+    "max": 0.5957814617844739,
+    "mean": 0.05021141304573491,
+    "min": 0.007537592167180973
+   },
+   "dir": "results/e2e_r3/fd_qwen8b_16k",
+   "gate_module": [
+    "anchor_gate_r3b"
+   ],
+   "gate_version": [
+    "r3"
+   ],
+   "gpu_peak_allocated_GB": {
+    "max": 23.029971968,
+    "median": 22.751877632
+   },
+   "hosts": {
+    "1fe64c3c5961": 100,
+    "28a5dfeeb63e": 50,
+    "da0480211ba0": 50
+   },
+   "max_abs_cost_frac_diff_vs_closed_form": 0.0,
+   "max_abs_rel_cost_diff_vs_ref_unit": 0.5957814617844739,
+   "mean_cost_frac": 0.41284557849510606,
+   "mean_cost_frac_ref": 0.3929558307195984,
+   "n_cost_frac_equal_closed_form": 200,
+   "n_cost_within_1pct_of_ref_unit": 120,
+   "n_failed_files": 0,
+   "n_input_sha_match_e2e_r2": 200,
+   "n_json": 200,
+   "n_passed": 200,
+   "n_prereg_sha_as_registered": 200,
+   "n_source_sha_as_bound": 200,
+   "ok": true,
+   "prereg_expected": {
+    "docs/research_notes/17a_e2e_preregistration.md": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180",
+    "docs/research_notes/17b_baseline_addendum.md": "0c9f4f1b50d023e6c9a8494b9eff8ff61c224911905bf215024ff3f8d8ad8194",
+    "results/e2e_r3/prereg_binding_S60.json": "70fef7fc54d05aed1029c4931aea568a1503ac09bf1883ab261795ed73ff50f8"
+   },
+   "seq_ids_equal_e2e_r2": true,
+   "source_expected": {
+    "anchor_gate_r3b.py": "5d7fccb6c98b",
+    "fd_anchor_run_r3b.py": "014f76fe9c29",
+    "fulldepth.py": "2e52f0f13ea7",
+    "fulldepth_models.py": "dabbc95111c2"
+   },
+   "timing_total_s": {
+    "max": 32.7126,
+    "mean": 24.920468,
+    "median": 30.36085,
+    "sum_h": 1.3844704444444444
+   }
+  },
+  "quoka_drop_1/4": {
+   "arm": "quoka_drop_1/4",
+   "causality": {
+    "block_lookahead": 200
+   },
+   "cost_1pct_rule": "required (17b 1.1)",
+   "cost_ref_arm": "fixed_drop_1/4@a4",
+   "cost_rel_diff_vs_ref_unit": {
+    "max": 0.0019612734385621167,
+    "mean": 0.0006549719704956336,
+    "min": 0.0005109627654855675
+   },
+   "dir": "results/e2e_r3/fd_qwen8b_16k",
+   "gate_module": [
+    "anchor_gate_r3b"
+   ],
+   "gate_version": [
+    "r3"
+   ],
+   "gpu_peak_allocated_GB": {
+    "max": 22.588613632,
+    "median": 22.58828544
+   },
+   "hosts": {
+    "1fe64c3c5961": 100,
+    "28a5dfeeb63e": 50,
+    "da0480211ba0": 50
+   },
+   "max_abs_cost_frac_diff_vs_closed_form": 0.0,
+   "max_abs_rel_cost_diff_vs_ref_unit": 0.0019612734385621167,
+   "mean_cost_frac": 0.3775134598629279,
+   "mean_cost_frac_ref": 0.37726584918540246,
+   "n_cost_frac_equal_closed_form": 200,
+   "n_cost_within_1pct_of_ref_unit": 200,
+   "n_failed_files": 0,
+   "n_input_sha_match_e2e_r2": 200,
+   "n_json": 200,
+   "n_passed": 200,
+   "n_prereg_sha_as_registered": 200,
+   "n_source_sha_as_bound": 200,
+   "ok": true,
+   "prereg_expected": {
+    "docs/research_notes/17a_e2e_preregistration.md": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180",
+    "docs/research_notes/17b_baseline_addendum.md": "0c9f4f1b50d023e6c9a8494b9eff8ff61c224911905bf215024ff3f8d8ad8194",
+    "results/e2e_r3/prereg_binding_S60.json": "70fef7fc54d05aed1029c4931aea568a1503ac09bf1883ab261795ed73ff50f8"
+   },
+   "seq_ids_equal_e2e_r2": true,
+   "source_expected": {
+    "anchor_gate_r3b.py": "5d7fccb6c98b",
+    "fd_anchor_run_r3b.py": "014f76fe9c29",
+    "fulldepth.py": "2e52f0f13ea7",
+    "fulldepth_models.py": "dabbc95111c2"
+   },
+   "timing_total_s": {
+    "max": 15.8428,
+    "mean": 12.7803215,
+    "median": 15.7355,
+    "sum_h": 0.7100178611111111
+   }
+  },
+  "quoka_mean_1/4": {
+   "arm": "quoka_mean_1/4",
+   "causality": {
+    "block_lookahead": 200
+   },
+   "cost_1pct_rule": "required (17b 1.1)",
+   "cost_ref_arm": "fixed_mean_1/4@a4",
+   "cost_rel_diff_vs_ref_unit": {
+    "max": 0.0018839934275460823,
+    "mean": 0.0006289019560284214,
+    "min": 0.0004904768182396602
+   },
+   "dir": "results/e2e_r3/fd_qwen8b_16k",
+   "gate_module": [
+    "anchor_gate_r3b"
+   ],
+   "gate_version": [
+    "r3"
+   ],
+   "gpu_peak_allocated_GB": {
+    "max": 22.588614144,
+    "median": 22.588285952
+   },
+   "hosts": {
+    "1fe64c3c5961": 100,
+    "28a5dfeeb63e": 50,
+    "da0480211ba0": 50
+   },
+   "max_abs_cost_frac_diff_vs_closed_form": 0.0,
+   "max_abs_rel_cost_diff_vs_ref_unit": 0.0018839934275460823,
+   "mean_cost_frac": 0.3932034413971238,
+   "mean_cost_frac_ref": 0.3929558307195984,
+   "n_cost_frac_equal_closed_form": 200,
+   "n_cost_within_1pct_of_ref_unit": 200,
+   "n_failed_files": 0,
+   "n_input_sha_match_e2e_r2": 200,
+   "n_json": 200,
+   "n_passed": 200,
+   "n_prereg_sha_as_registered": 200,
+   "n_source_sha_as_bound": 200,
+   "ok": true,
+   "prereg_expected": {
+    "docs/research_notes/17a_e2e_preregistration.md": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180",
+    "docs/research_notes/17b_baseline_addendum.md": "0c9f4f1b50d023e6c9a8494b9eff8ff61c224911905bf215024ff3f8d8ad8194",
+    "results/e2e_r3/prereg_binding_S60.json": "70fef7fc54d05aed1029c4931aea568a1503ac09bf1883ab261795ed73ff50f8"
+   },
+   "seq_ids_equal_e2e_r2": true,
+   "source_expected": {
+    "anchor_gate_r3b.py": "5d7fccb6c98b",
+    "fd_anchor_run_r3b.py": "014f76fe9c29",
+    "fulldepth.py": "2e52f0f13ea7",
+    "fulldepth_models.py": "dabbc95111c2"
+   },
+   "timing_total_s": {
+    "max": 16.2083,
+    "mean": 13.047138499999999,
+    "median": 16.0719,
+    "sum_h": 0.7248410277777777
+   }
+  }
+ }
+}

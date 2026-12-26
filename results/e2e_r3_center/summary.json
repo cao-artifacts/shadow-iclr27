@@ -1,0 +1,269 @@
+{
+ "note": "S34 per-arm summary (code/round1/S34/s34_analysis.py): task scores, equal-weight 5-task total, mean cost_frac, mean rel_question_mean, arm - exact E5 (fd_anchor_stats.paired_bootstrap); the S34 arm is fixed_mean_1/4_ctr@a4, the rest are reference arms",
+ "runs": {
+  "fd_llama3b_16k": {
+   "exact": {
+    "cost_frac": 1.0,
+    "n": 200,
+    "n_task": {
+     "fwe": 40,
+     "lb_2wikimqa": 40,
+     "lb_hotpotqa": 40,
+     "niah": 40,
+     "vt": 40
+    },
+    "per_task": {
+     "fwe": 0.65,
+     "lb_2wikimqa": 0.3141071428571428,
+     "lb_hotpotqa": 0.4159804894179894,
+     "niah": 0.975,
+     "vt": 0.025
+    },
+    "rel_q": null,
+    "total": 0.4760175264550265,
+    "vs_exact_E5": {
+     "diff": 0.0,
+     "hi": 0.0,
+     "lo": 0.0,
+     "n_pairs": 200
+    }
+   },
+   "fixed_drop_1/4@a4": {
+    "cost_frac": 0.37737688084899335,
+    "n": 200,
+    "n_task": {
+     "fwe": 40,
+     "lb_2wikimqa": 40,
+     "lb_hotpotqa": 40,
+     "niah": 40,
+     "vt": 40
+    },
+    "per_task": {
+     "fwe": 0.675,
+     "lb_2wikimqa": 0.3196596459096459,
+     "lb_hotpotqa": 0.37788525132275136,
+     "niah": 0.85,
+     "vt": 0.0
+    },
+    "rel_q": 0.09033347798205207,
+    "total": 0.4445089794464795,
+    "vs_exact_E5": {
+     "diff": -0.03150854700854701,
+     "hi": 0.016066071428571412,
+     "lo": -0.07890201465201467,
+     "n_pairs": 200
+    }
+   },
+   "fixed_drop_71/256@a4": {
+    "cost_frac": 0.40461680774317144,
+    "n": 200,
+    "n_task": {
+     "fwe": 40,
+     "lb_2wikimqa": 40,
+     "lb_hotpotqa": 40,
+     "niah": 40,
+     "vt": 40
+    },
+    "per_task": {
+     "fwe": 0.675,
+     "lb_2wikimqa": 0.29795634920634917,
+     "lb_hotpotqa": 0.382051917989418,
+     "niah": 0.85,
+     "vt": 0.025
+    },
+    "rel_q": 0.08019230701147934,
+    "total": 0.44600165343915343,
+    "vs_exact_E5": {
+     "diff": -0.030015873015873017,
+     "hi": 0.016477579365079358,
+     "lo": -0.07718690476190475,
+     "n_pairs": 200
+    }
+   },
+   "fixed_mean_1/4@a4": {
+    "cost_frac": 0.3930640649057276,
+    "n": 200,
+    "n_task": {
+     "fwe": 40,
+     "lb_2wikimqa": 40,
+     "lb_hotpotqa": 40,
+     "niah": 40,
+     "vt": 40
+    },
+    "per_task": {
+     "fwe": 0.625,
+     "lb_2wikimqa": 0.2946596459096459,
+     "lb_hotpotqa": 0.39465608465608465,
+     "niah": 0.95,
+     "vt": 0.025
+    },
+    "rel_q": 0.059202443573917414,
+    "total": 0.45786314611314605,
+    "vs_exact_E5": {
+     "diff": -0.018154380341880345,
+     "hi": 0.020196565934065925,
+     "lo": -0.05630273389804641,
+     "n_pairs": 200
+    }
+   },
+   "fixed_mean_1/4_ctr@a4": {
+    "cost_frac": 0.3930640649057276,
+    "n": 200,
+    "n_task": {
+     "fwe": 40,
+     "lb_2wikimqa": 40,
+     "lb_hotpotqa": 40,
+     "niah": 40,
+     "vt": 40
+    },
+    "per_task": {
+     "fwe": 0.6,
+     "lb_2wikimqa": 0.2946596459096459,
+     "lb_hotpotqa": 0.3871560846560847,
+     "niah": 0.925,
+     "vt": 0.05
+    },
+    "rel_q": 0.05266522910695535,
+    "total": 0.45136314611314604,
+    "vs_exact_E5": {
+     "diff": -0.02465438034188034,
+     "hi": 0.017795123626373623,
+     "lo": -0.06598334859584859,
+     "n_pairs": 200
+    }
+   }
+  },
+  "fd_qwen8b_16k": {
+   "exact": {
+    "cost_frac": 1.0,
+    "n": 200,
+    "n_task": {
+     "fwe": 40,
+     "lb_2wikimqa": 40,
+     "lb_hotpotqa": 40,
+     "niah": 40,
+     "vt": 40
+    },
+    "per_task": {
+     "fwe": 0.975,
+     "lb_2wikimqa": 0.4576190476190476,
+     "lb_hotpotqa": 0.44798035298035294,
+     "niah": 1.0,
+     "vt": 0.0
+    },
+    "rel_q": null,
+    "total": 0.5761198801198801,
+    "vs_exact_E5": {
+     "diff": 0.0,
+     "hi": 0.0,
+     "lo": 0.0,
+     "n_pairs": 200
+    }
+   },
+   "fixed_drop_1/4@a4": {
+    "cost_frac": 0.37726584918540246,
+    "n": 200,
+    "n_task": {
+     "fwe": 40,
+     "lb_2wikimqa": 40,
+     "lb_hotpotqa": 40,
+     "niah": 40,
+     "vt": 40
+    },
+    "per_task": {
+     "fwe": 1.0,
+     "lb_2wikimqa": 0.4210912698412699,
+     "lb_hotpotqa": 0.3735485347985348,
+     "niah": 0.8,
+     "vt": 0.05
+    },
+    "rel_q": 0.05053589957907986,
+    "total": 0.5289279609279609,
+    "vs_exact_E5": {
+     "diff": -0.047191919191919195,
+     "hi": -0.010991161616161618,
+     "lo": -0.08599469696969696,
+     "n_pairs": 200
+    }
+   },
+   "fixed_drop_71/256@a4": {
+    "cost_frac": 0.4045106301841636,
+    "n": 200,
+    "n_task": {
+     "fwe": 40,
+     "lb_2wikimqa": 40,
+     "lb_hotpotqa": 40,
+     "niah": 40,
+     "vt": 40
+    },
+    "per_task": {
+     "fwe": 1.0,
+     "lb_2wikimqa": 0.4380357142857143,
+     "lb_hotpotqa": 0.3902152014652014,
+     "niah": 0.875,
+     "vt": 0.05
+    },
+    "rel_q": 0.04500547549752604,
+    "total": 0.5506501831501831,
+    "vs_exact_E5": {
+     "diff": -0.025469696969696965,
+     "hi": 0.006253598484848465,
+     "lo": -0.0600875,
+     "n_pairs": 200
+    }
+   },
+   "fixed_mean_1/4@a4": {
+    "cost_frac": 0.3929558307195984,
+    "n": 200,
+    "n_task": {
+     "fwe": 40,
+     "lb_2wikimqa": 40,
+     "lb_hotpotqa": 40,
+     "niah": 40,
+     "vt": 40
+    },
+    "per_task": {
+     "fwe": 0.975,
+     "lb_2wikimqa": 0.43949404761904765,
+     "lb_hotpotqa": 0.4152152014652014,
+     "niah": 0.85,
+     "vt": 0.05
+    },
+    "rel_q": 0.04547148404357639,
+    "total": 0.5459418498168498,
+    "vs_exact_E5": {
+     "diff": -0.0301780303030303,
+     "hi": 0.002709090909090905,
+     "lo": -0.06391931818181817,
+     "n_pairs": 200
+    }
+   },
+   "fixed_mean_1/4_ctr@a4": {
+    "cost_frac": 0.3929558307195984,
+    "n": 200,
+    "n_task": {
+     "fwe": 40,
+     "lb_2wikimqa": 40,
+     "lb_hotpotqa": 40,
+     "niah": 40,
+     "vt": 40
+    },
+    "per_task": {
+     "fwe": 0.975,
+     "lb_2wikimqa": 0.4349107142857143,
+     "lb_hotpotqa": 0.3902152014652014,
+     "niah": 0.825,
+     "vt": 0.05
+    },
+    "rel_q": 0.04101226160112847,
+    "total": 0.5350251831501831,
+    "vs_exact_E5": {
+     "diff": -0.041094696969696975,
+     "hi": -0.008381439393939424,
+     "lo": -0.07557168560606062,
+     "n_pairs": 200
+    }
+   }
+  }
+ }
+}

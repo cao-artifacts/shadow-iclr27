@@ -1,0 +1,2 @@
+{"note": "S71 on-pod regression inputs (original Llama inputs; compared with e2e_r2 exact/fixed_mean_1/4@a4 and S33 fixed_mean_1/4@prog4)",
+ "runs": {"fd_llama3b_16k": {"seq_ids": ["niah_0", "niah_1", "niah_2", "niah_3", "fwe_0", "fwe_1", "fwe_2", "fwe_3"]}}}

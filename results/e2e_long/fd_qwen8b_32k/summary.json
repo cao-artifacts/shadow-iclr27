@@ -1,0 +1,79 @@
+[
+ {
+  "arm": "exact",
+  "selector": "exact",
+  "level": null,
+  "remainder": "exact",
+  "stub": false,
+  "per_task": {
+   "fwe": 1.0,
+   "niah": 1.0,
+   "vt": 0.025
+  },
+  "n_task": {
+   "fwe": 40,
+   "niah": 40,
+   "vt": 40
+  },
+  "total": 0.6749999999999999,
+  "n": 120,
+  "cost_frac": 1.0,
+  "fallback_frac": 1.0,
+  "rel_all": null,
+  "rel_q": null
+ },
+ {
+  "arm": "fixed_abs_4096@a4",
+  "selector": "fixed_abs",
+  "level": 4096.0,
+  "remainder": "mean",
+  "stub": false,
+  "per_task": {
+   "fwe": 0.975,
+   "niah": 0.025,
+   "vt": 0.0
+  },
+  "n_task": {
+   "fwe": 40,
+   "niah": 40,
+   "vt": 10
+  },
+  "total": 0.3333333333333333,
+  "n": 90,
+  "cost_frac": 0.3762873718548905,
+  "fallback_frac": 0.0009784700000000002,
+  "rel_all": 0.02651926845216049,
+  "rel_q": 0.08420537169077932,
+  "diff": -0.3333333333333333,
+  "lo": -0.35833333333333334,
+  "hi": -0.30833333333333335,
+  "n_pairs": 90
+ },
+ {
+  "arm": "fixed_mean_1/4@a4",
+  "selector": "fixed",
+  "level": 0.25,
+  "remainder": "mean",
+  "stub": false,
+  "per_task": {
+   "fwe": 1.0,
+   "niah": 0.0,
+   "vt": 0.0
+  },
+  "n_task": {
+   "fwe": 40,
+   "niah": 40,
+   "vt": 10
+  },
+  "total": 0.3333333333333333,
+  "n": 90,
+  "cost_frac": 0.39136181872037923,
+  "fallback_frac": 0.0009784700000000002,
+  "rel_all": 0.03901183101658951,
+  "rel_q": 0.04367382041020448,
+  "diff": -0.3333333333333333,
+  "lo": -0.3333333333333333,
+  "hi": -0.3333333333333333,
+  "n_pairs": 90
+ }
+]

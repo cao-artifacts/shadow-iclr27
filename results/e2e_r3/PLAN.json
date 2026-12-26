@@ -1,0 +1,376 @@
+{
+ "fresh_inputs": {
+  "manifest": "data/wl_fresh/MANIFEST.json",
+  "manifest_sha256": "65b1d59ed7a6cb578455b283560e2ca0cede7d72377f5dcc61c33c0e448eda54",
+  "new_family_scorer": "code/fresh/fresh_tasks.py",
+  "new_family_scorer_sha256": "867fa8d032ef043ebf29c0d9c28d4f2d4d8f8ade54e883ed81bc861e2df207ed",
+  "note": "fresh S56 inputs frozen before any S56 unit; S56 copies these hashes into its addendum (17a 6.5)",
+  "registered_utc": "2026-09-25T03:34:06Z",
+  "registration": "results/round1/S49/manifest_registration.json",
+  "step": "S49"
+ },
+ "prereg": {
+  "analysis_code": {
+   "fd_anchor_pertask.py": {
+    "path": "code/anchor/fd_anchor_pertask.py",
+    "sha256": "7710967316444147d5719fda06698f08c37bc2399da6578161ba73f991d90fcb"
+   },
+   "lb_fresh_counts.json": {
+    "path": "results/round1/S18/lb_fresh_counts.json",
+    "sha256": "6f71b82711c359faeabf415ef3b9199d0d5a99474ed11ae481724df837ece6c4"
+   },
+   "power_table.json": {
+    "path": "results/round1/S18/power_table.json",
+    "sha256": "c51735904fe49d0c68474cfc6819c35523b4b874b12331335e8375d6167fc653"
+   },
+   "power_table.py": {
+    "path": "code/round1/S18/power_table.py",
+    "sha256": "ceb75a611638f8ccc40b4e6860a97099f969fd604c07685e77ea472180296198"
+   },
+   "prereg_analysis.py": {
+    "path": "code/round1/S18/prereg_analysis.py",
+    "sha256": "714e38e8e65e3dfb540ffd994e3f44993bea02d36d263ebda41c4ae041d76356"
+   },
+   "tests_prereg_analysis.py": {
+    "path": "code/round1/S18/tests_prereg_analysis.py",
+    "sha256": "7b0ea70c888af6a31a5c29ba0454418f1fbf3f6f117ef852553efe5c103f6c08"
+   }
+  },
+  "authority": "confirmed by the author delegation of 2026-09-25",
+  "governs": {
+   "S32": [
+    "17a"
+   ],
+   "S33": [
+    "17a"
+   ],
+   "S34": [
+    "17a"
+   ],
+   "S35": [
+    "17a",
+    "17b"
+   ],
+   "S56": [
+    "17a"
+   ],
+   "S60": [
+    "17a",
+    "17b"
+   ],
+   "S71": [
+    "17a",
+    "17c"
+   ]
+  },
+  "notes": {
+   "17a": {
+    "path": "docs/research_notes/17a_e2e_preregistration.md",
+    "sha256": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180"
+   },
+   "17b": {
+    "path": "docs/research_notes/17b_baseline_addendum.md",
+    "sha256": "0c9f4f1b50d023e6c9a8494b9eff8ff61c224911905bf215024ff3f8d8ad8194"
+   },
+   "17c": {
+    "path": "docs/research_notes/17c_drift_addendum.md",
+    "sha256": "8bcaa57e8e7b4eb8fdca39f647248711ca537e90fd83c9366c497f68ddfb2031"
+   }
+  },
+  "registered_arms": {
+   "S32": {
+    "P0": [
+     "fixed_drop_1/4@a4",
+     "fixed_drop_71/256@a4"
+    ],
+    "P1": [
+     "fixed_drop_1/4"
+    ],
+    "P1_conditional": [
+     "fixed_drop_17/64@a4 (only if (1) and (2) judgments differ, or after submission)"
+    ],
+    "P2_optional": [
+     "fixed_drop_71/256"
+    ],
+    "primary_contrast": "fixed_mean_1/4@a4 - fixed_drop_71/256@a4, E4, per model (17a 5.1)",
+    "reference_units": [
+     "e2e_r2 fixed_mean_1/4@a4",
+     "e2e_r2 exact",
+     "e2e_r2 fixed_mean_1/4"
+    ]
+   },
+   "S33": {
+    "conditional_arm": "fixed_mean_13/64@b8 (only if the primary fails on a model and budget allows)",
+    "primary_arm": "fixed_mean_1/4@prog4",
+    "primary_comparison": "fixed_mean_1/4@prog4 vs exact, E4, delta=0.05, Holm across 2 models (17a 5.2)",
+    "reference_units": [
+     "e2e_r2 exact",
+     "e2e_r2 fixed_mean_1/4@a4",
+     "e2e_r2 fixed_mean_1/4"
+    ],
+    "secondary_arms": [
+     "fixed_mean_11/32",
+     "fixed_mean_1/4@prev4"
+    ]
+   },
+   "S34": {
+    "arm": "fixed_mean_1/4_ctr@a4",
+    "gate": "S24 at m=1/4 (17a 5.3)"
+   },
+   "S35": {
+    "arms": [
+     "exact (rerun)",
+     "flexprefill_g0.9",
+     "flexprefill_g0.95",
+     "flexprefill_g0.8 (conditional)",
+     "MInference (optional)"
+    ]
+   },
+   "S56": {
+    "addendum": "docs/research_notes/17a_S56_addendum.md (after S33, before the first S56 unit)",
+    "arms": [
+     "exact",
+     "fixed_mean_1/4@a4",
+     "best causal arm of S33",
+     "fixed_mean_1/4 (new model only)"
+    ],
+    "fresh_synthetic_seed": 20260925,
+    "models": {
+     "Llama-3.2-3B": "unsloth/Llama-3.2-3B@d4446454d87d51aa42e1fb174f25acc5f8762331",
+     "Qwen3-8B-Base": "Qwen/Qwen3-8B-Base@49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+     "new": "mistralai/Mistral-7B-v0.3@caa1feb0e54d415e2df31207e5f4e273e33509b1",
+     "new_fallback": "unsloth/Meta-Llama-3.1-8B@e9a141a2091ea561b96483212645a2a05e6f99fc"
+    },
+    "n_per_model": {
+     "Llama-3.2-3B": 1000,
+     "Qwen3-8B-Base": 1000,
+     "new": 480
+    }
+   },
+   "S60": {
+    "arms": [
+     "quoka_mean_1/4",
+     "quoka_drop_1/4",
+     "own_topk_drop_1/4 (conditional)",
+     "fixed_mean_1/4@a4 + best S47 remainder (conditional)"
+    ],
+    "primary_comparison": "fixed_mean_1/4@a4 - quoka_mean_1/4, E4, TOST delta=0.05 (17b 1.3)"
+   },
+   "S71": {
+    "arms": [
+     "exact",
+     "fixed_mean_1/4@a4",
+     "fixed_mean_1/4@prog4",
+     "fixed_mean_1/4 (off0 only)"
+    ],
+    "units": 1600,
+    "variants": [
+     "off0",
+     "off9",
+     "off25"
+    ]
+   }
+  },
+  "registered_utc": "2026-09-25T02:51:44Z",
+  "rule": "the notes above are frozen; GPU steps add their own entry under 'runs' (prereg_stamp.py stamp --step <S> --json results/e2e_r3/PLAN.json) before their first unit"
+ },
+ "round": "e2e_r3",
+ "runs": {
+  "S32": {
+   "prereg": {
+    "analysis_code": {
+     "fd_anchor_pertask.py": {
+      "path": "code/anchor/fd_anchor_pertask.py",
+      "sha256": "7710967316444147d5719fda06698f08c37bc2399da6578161ba73f991d90fcb"
+     },
+     "prereg_analysis.py": {
+      "path": "code/round1/S18/prereg_analysis.py",
+      "sha256": "714e38e8e65e3dfb540ffd994e3f44993bea02d36d263ebda41c4ae041d76356"
+     }
+    },
+    "authority": "confirmed by the author delegation of 2026-09-25",
+    "extra": {
+     "binding": "results/round1/S32/binding.json",
+     "code": "r2:fd_anchor_run.py=50d1b854,anchor_gate.py=80b25fcc",
+     "reference": "archived_e2e_r2_units_S19_smoke_passed"
+    },
+    "notes": {
+     "17a": {
+      "path": "docs/research_notes/17a_e2e_preregistration.md",
+      "sha256": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180"
+     }
+    },
+    "registered_utc": "2026-09-25T02:51:44Z",
+    "stamped_utc": "2026-09-25T03:47:46Z",
+    "step": "S32"
+   }
+  },
+  "S33": {
+   "prereg": {
+    "analysis_code": {
+     "fd_anchor_pertask.py": {
+      "path": "code/anchor/fd_anchor_pertask.py",
+      "sha256": "7710967316444147d5719fda06698f08c37bc2399da6578161ba73f991d90fcb"
+     },
+     "prereg_analysis.py": {
+      "path": "code/round1/S18/prereg_analysis.py",
+      "sha256": "714e38e8e65e3dfb540ffd994e3f44993bea02d36d263ebda41c4ae041d76356"
+     }
+    },
+    "authority": "confirmed by the author delegation of 2026-09-25",
+    "extra": {
+     "binding": "results/round1/S33/binding.json",
+     "code_anchor_gate_r3": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f",
+     "code_fd_anchor_run_r3": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd",
+     "reference_units": "e2e_r2"
+    },
+    "notes": {
+     "17a": {
+      "path": "docs/research_notes/17a_e2e_preregistration.md",
+      "sha256": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180"
+     }
+    },
+    "registered_utc": "2026-09-25T02:51:44Z",
+    "stamped_utc": "2026-09-25T04:23:08Z",
+    "step": "S33"
+   }
+  },
+  "S34": {
+   "prereg": {
+    "analysis_code": {
+     "fd_anchor_pertask.py": {
+      "path": "code/anchor/fd_anchor_pertask.py",
+      "sha256": "7710967316444147d5719fda06698f08c37bc2399da6578161ba73f991d90fcb"
+     },
+     "prereg_analysis.py": {
+      "path": "code/round1/S18/prereg_analysis.py",
+      "sha256": "714e38e8e65e3dfb540ffd994e3f44993bea02d36d263ebda41c4ae041d76356"
+     }
+    },
+    "authority": "confirmed by the author delegation of 2026-09-25",
+    "extra": {
+     "arm": "fixed_mean_1/4_ctr@a4",
+     "binding": "results/round1/S34/binding.json",
+     "code_anchor_gate_r3": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f",
+     "code_fd_anchor_run_r3": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd",
+     "reference_units": "e2e_r2"
+    },
+    "notes": {
+     "17a": {
+      "path": "docs/research_notes/17a_e2e_preregistration.md",
+      "sha256": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180"
+     }
+    },
+    "registered_utc": "2026-09-25T02:51:44Z",
+    "stamped_utc": "2026-09-25T05:58:14Z",
+    "step": "S34"
+   }
+  },
+  "S56": {
+   "prereg": {
+    "analysis_code": {
+     "fd_anchor_pertask.py": {
+      "path": "code/anchor/fd_anchor_pertask.py",
+      "sha256": "7710967316444147d5719fda06698f08c37bc2399da6578161ba73f991d90fcb"
+     },
+     "prereg_analysis.py": {
+      "path": "code/round1/S18/prereg_analysis.py",
+      "sha256": "714e38e8e65e3dfb540ffd994e3f44993bea02d36d263ebda41c4ae041d76356"
+     }
+    },
+    "authority": "confirmed by the author delegation of 2026-09-25",
+    "extra": {
+     "addendum": "docs/research_notes/17a_S56_addendum.md",
+     "addendum_sha256": "d71ba0446a8c5f6c9a4e2aacf8d2694b4ff709d1d0d04b1b5f3f298e33bc3191",
+     "binding": "results/round1/S56/binding.json",
+     "binding_sha256_prestamp": "8a53411cf49e7fe7eabbb5a4ec26288c5984b4c039217b24b1f99bb5b2acc1ac",
+     "code_anchor_gate_r3f": "fd5246aa86743b4ec148eb5272ac1b9d4e0be70ce79bac840f1d4a4e1add9643",
+     "code_fd_anchor_run_r3f": "65ef8c35349a28db8c4e21a972132b497c6b003b7ad9322da7736230e4914110",
+     "parts_sha256": "bc3107f580bf8e40d81280cba2494bb1d738190dd7199c2a495288b543675b02"
+    },
+    "notes": {
+     "17a": {
+      "path": "docs/research_notes/17a_e2e_preregistration.md",
+      "sha256": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180"
+     }
+    },
+    "registered_utc": "2026-09-25T02:51:44Z",
+    "stamped_utc": "2026-09-25T08:20:16Z",
+    "step": "S56"
+   }
+  },
+  "S60": {
+   "prereg": {
+    "analysis_code": {
+     "fd_anchor_pertask.py": {
+      "path": "code/anchor/fd_anchor_pertask.py",
+      "sha256": "7710967316444147d5719fda06698f08c37bc2399da6578161ba73f991d90fcb"
+     },
+     "prereg_analysis.py": {
+      "path": "code/round1/S18/prereg_analysis.py",
+      "sha256": "714e38e8e65e3dfb540ffd994e3f44993bea02d36d263ebda41c4ae041d76356"
+     }
+    },
+    "authority": "confirmed by the author delegation of 2026-09-25",
+    "extra": {
+     "arms": "quoka_mean_1/4,quoka_drop_1/4 (registered P1); fixed_rk16off_1/4@a4 (descriptive, decisions 6.2); own_topk and arm (3) not triggered",
+     "binding": "results/e2e_r3/prereg_binding_S60.json",
+     "binding_sha256": "70fef7fc54d05aed1029c4931aea568a1503ac09bf1883ab261795ed73ff50f8",
+     "code_anchor_gate_r3b": "5d7fccb6c98b753f47cd11d65feccb5cd77d87156b7954bd8711039ab3cab056",
+     "code_fd_anchor_run_r3b": "014f76fe9c29ee6126e621f3f71fe91a2db34781b0abce87784ade75b042ebf6",
+     "reference_units": "e2e_r2 if the S60 pod smoke passes (17b 1.2), else r3b rerun; see binding"
+    },
+    "notes": {
+     "17a": {
+      "path": "docs/research_notes/17a_e2e_preregistration.md",
+      "sha256": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180"
+     },
+     "17b": {
+      "path": "docs/research_notes/17b_baseline_addendum.md",
+      "sha256": "0c9f4f1b50d023e6c9a8494b9eff8ff61c224911905bf215024ff3f8d8ad8194"
+     }
+    },
+    "registered_utc": "2026-09-25T02:51:44Z",
+    "stamped_utc": "2026-09-25T07:45:07Z",
+    "step": "S60"
+   }
+  },
+  "S71": {
+   "prereg": {
+    "analysis_code": {
+     "fd_anchor_pertask.py": {
+      "path": "code/anchor/fd_anchor_pertask.py",
+      "sha256": "7710967316444147d5719fda06698f08c37bc2399da6578161ba73f991d90fcb"
+     },
+     "prereg_analysis.py": {
+      "path": "code/round1/S18/prereg_analysis.py",
+      "sha256": "714e38e8e65e3dfb540ffd994e3f44993bea02d36d263ebda41c4ae041d76356"
+     }
+    },
+    "authority": "confirmed by the author delegation of 2026-09-25",
+    "extra": {
+     "addendum_17c_S71_sha256": "9c4775d5eb2b7865b13d71fca0ed7b220437cddfb07dffaa5b9a74742122514d",
+     "anchor_gate_r3_sha256": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f",
+     "build_offset_variants_sha256": "e064c927385a5ccfbd1332a1297a3aa074af7bb7dfa74bbda97c05dfe67303b7",
+     "fd_anchor_run_r3_sha256": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd",
+     "scope": "Llama-3.2-3B; rows 0,25; NIAH+FWE; 560 units (decisions_round1.md 6.2)",
+     "variant_manifest_off0_sha256": "3d788514e5a4deae6d0f073c531e1e7c13113a49a6da7b40ce4f321083e5d5fa",
+     "variant_manifest_off25_sha256": "48d12ffd4419cccbb6be3a7d913b111710754caa0ff18f59e1fa5546d14b64d2"
+    },
+    "notes": {
+     "17a": {
+      "path": "docs/research_notes/17a_e2e_preregistration.md",
+      "sha256": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180"
+     },
+     "17c": {
+      "path": "docs/research_notes/17c_drift_addendum.md",
+      "sha256": "8bcaa57e8e7b4eb8fdca39f647248711ca537e90fd83c9366c497f68ddfb2031"
+     }
+    },
+    "registered_utc": "2026-09-25T02:51:44Z",
+    "stamped_utc": "2026-09-25T07:49:19Z",
+    "step": "S71"
+   }
+  }
+ }
+}

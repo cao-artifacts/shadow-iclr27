@@ -1,0 +1,73 @@
+{
+ "analysis_source": {
+  "file": "results/round1/S33/s33_analysis.json",
+  "sha256": "9fdaf756058075f7dec98a3469222f991d943a2224d57d3995ab8e5cd684d760"
+ },
+ "arm": "fixed_mean_13/64@b8",
+ "code_sha256": {
+  "anchor_gate_r3.py": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f",
+  "fd_anchor_run_r3.py": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd",
+  "fulldepth.py": "2e52f0f13ea7a893353c6d15f7f6c9d07edffa31c5a6ced7e5da99d2178a0992",
+  "fulldepth_models.py": "dabbc95111c2f3c9c906734d14f5c2517083d2aaf1981dcd8d6b7cdfdbb37be7",
+  "predictor_e2e.json": "1ddad469406c848676a3a8278ce2f71c6d811f044cde183270f0c390c0294d46",
+  "prefix_invariance_real.py": "a0c70ae31a8e079be97a762603ccb2accdaf497a0e589fc93e19082200387646",
+  "worker.sh": "6b0314e73753bb44f60b4a6dc21673d4e092237a18a17f9cf648a220337766ff"
+ },
+ "models": [
+  "fd_llama3b_16k",
+  "fd_qwen8b_16k"
+ ],
+ "n_inputs_per_model": 200,
+ "part": "conditional arm (d)",
+ "prereg": {
+  "analysis_code": {
+   "fd_anchor_pertask.py": {
+    "path": "code/anchor/fd_anchor_pertask.py",
+    "sha256": "7710967316444147d5719fda06698f08c37bc2399da6578161ba73f991d90fcb"
+   },
+   "prereg_analysis.py": {
+    "path": "code/round1/S18/prereg_analysis.py",
+    "sha256": "714e38e8e65e3dfb540ffd994e3f44993bea02d36d263ebda41c4ae041d76356"
+   }
+  },
+  "authority": "confirmed by the author delegation of 2026-09-25",
+  "extra": {
+   "part": "conditional_arm_d"
+  },
+  "notes": {
+   "17a": {
+    "path": "docs/research_notes/17a_e2e_preregistration.md",
+    "sha256": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180"
+   }
+  },
+  "registered_utc": "2026-09-25T02:51:44Z",
+  "stamped_utc": "2026-09-25T06:29:34Z",
+  "step": "S33"
+ },
+ "role": "exploratory, descriptive only (E4 interval and lower bound vs exact); not in any correction family; cannot replace the primary (17a 5.2)",
+ "runner": "same pods, same worker.sh, --arms fixed_mean_13/64@b8 --nshards 3; cost_frac .3917 (key-pair ledger, L=8)",
+ "step": "S33",
+ "trigger": {
+  "arm_d_triggered_if_budget_allows": true,
+  "d_estimate_gpu_h": 3.6,
+  "primary_ni_vs_exact_holm": {
+   "Llama-3.2-3B": {
+    "holm_threshold": 0.0125,
+    "lb97_5": -0.11430754058710685,
+    "p_ni": 0.5147426286856571,
+    "passes": false
+   },
+   "Qwen3-8B-Base": {
+    "holm_threshold": 0.025,
+    "lb97_5": -0.12461642992424243,
+    "p_ni": 0.9070464767616192,
+    "passes": false
+   }
+  },
+  "rule": "17a 5.2: primary comparison fails on at least one model AND s04_budget_schedule.py --spent shows enough balance (~5 GPU-h)",
+  "s04_spent_before_d": "spent since 2026-09-25: 20.00 GPU-h; ceiling 129.5; remaining 109.50 GPU-h",
+  "step_cap_gpu_h": 12.45,
+  "step_gpu_h_held_before_d": 7.41
+ },
+ "written_utc": "2026-09-25T06:29:34Z"
+}

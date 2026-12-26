@@ -1,0 +1,7 @@
+{
+ "written_utc": "2026-09-25T02:17:07+00:00",
+ "sha256": "04309500e6b626d0a5fbbd6b941ccb4683795d6d7518ec9d955ac910516693e7",
+ "file": "results/round1/S22/prereg.json",
+ "results_S22_contents_at_registration": [],
+ "note": "Written before the full dev/test sweeps. Seen before writing: the review audit probes quoted in the spec (dk_probe, shuffle_probe, rankm_pilot, dk_pilot), and a timing/correctness pilot of the analyzer on 5 test windows whose statistics were not tabulated."
+}

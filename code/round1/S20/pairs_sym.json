@@ -1,0 +1,18 @@
+[
+ {"id": "sym_zero_128", "set": "paper", "a": "gate.anchor_mass.f0.007812.anchor_only", "b": "gate.query_own_topk.f0.007812.anchor_only",
+  "label": "1/128 + zero-order remainder: anchor gate vs per-query own top-k", "source": "S20 (b): symmetric table-1 row, gated.tex tab:operator (S43)"},
+ {"id": "sym_drop_128", "set": "paper", "a": "gate.anchor_mass.f0.007812.drop", "b": "gate.query_own_topk.f0.007812.drop",
+  "label": "1/128 + drop: anchor gate vs per-query own top-k", "source": "S20 (b); same as S14 anchorset_vs_ownset_drop_128 on b0-format rows"},
+ {"id": "sym_zero_16", "set": "paper", "a": "gate.anchor_mass.f0.062500.anchor_only", "b": "gate.query_own_topk.f0.062500.anchor_only",
+  "label": "1/16 + zero-order remainder: anchor gate vs per-query own top-k", "source": "S20 (b)"},
+ {"id": "sym_drop_16", "set": "paper", "a": "gate.anchor_mass.f0.062500.drop", "b": "gate.query_own_topk.f0.062500.drop",
+  "label": "1/16 + drop: anchor gate vs per-query own top-k", "source": "S20 (b)"},
+ {"id": "match_zero_16_vs_ownzero_128", "set": "text", "a": "gate.anchor_mass.f0.062500.anchor_only", "b": "gate.query_own_topk.f0.007812.anchor_only",
+  "label": "anchor gate 1/16 + zero-order vs per-query own top-k 1/128 + zero-order", "source": "S20 (c) budget matching"},
+ {"id": "match_zero_8_vs_ownzero_128", "set": "text", "a": "gate.anchor_mass.f0.125000.anchor_only", "b": "gate.query_own_topk.f0.007812.anchor_only",
+  "label": "anchor gate 1/8 + zero-order vs per-query own top-k 1/128 + zero-order", "source": "S20 (c) budget matching"},
+ {"id": "own_zero_vs_drop_128", "set": "supplementary", "a": "gate.query_own_topk.f0.007812.anchor_only", "b": "gate.query_own_topk.f0.007812.drop",
+  "label": "per-query own top-k 1/128: zero-order remainder vs drop", "source": "S20: the remainder also helps the per-query set"},
+ {"id": "own_zero_vs_drop_16", "set": "supplementary", "a": "gate.query_own_topk.f0.062500.anchor_only", "b": "gate.query_own_topk.f0.062500.drop",
+  "label": "per-query own top-k 1/16: zero-order remainder vs drop", "source": "S20: the remainder also helps the per-query set"}
+]

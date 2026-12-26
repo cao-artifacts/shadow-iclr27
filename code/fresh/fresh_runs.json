@@ -1,0 +1,50 @@
+{
+ "schema": "wl-fresh-runs-v1",
+ "step": "S49",
+ "note": "Single source of the fresh-input run names (data/wl_fresh/<run>/). Parameters fixed by the S18 preregistration (docs/research_notes/17a_e2e_preregistration.md sec. 6.2-6.4, confirmed by the author delegation of 2026-09-25).",
+ "seq_len": 16384,
+ "seed": 20260925,
+ "dev_seed": 20260726,
+ "filler_book_ids": [1399, 996, 28054],
+ "pilot_n": 20,
+ "new_family_candidates": ["trec", "passage_retrieval_en"],
+ "primary_models_for_shared_pilot": ["fd_llama3b_16k_fresh", "fd_qwen8b_16k_fresh", "fd_mistral7b_16k_fresh"],
+ "runs": {
+  "fd_llama3b_16k_fresh": {
+   "model": "unsloth/Llama-3.2-3B",
+   "revision": "d4446454d87d51aa42e1fb174f25acc5f8762331",
+   "role": "dev_model",
+   "dev_run": "fd_llama3b_16k",
+   "n_synthetic": 400,
+   "n_total_s56": 1000,
+   "old_family_pilot": false
+  },
+  "fd_qwen8b_16k_fresh": {
+   "model": "Qwen/Qwen3-8B-Base",
+   "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+   "role": "dev_model",
+   "dev_run": "fd_qwen8b_16k",
+   "n_synthetic": 400,
+   "n_total_s56": 1000,
+   "old_family_pilot": false
+  },
+  "fd_mistral7b_16k_fresh": {
+   "model": "mistralai/Mistral-7B-v0.3",
+   "revision": "caa1feb0e54d415e2df31207e5f4e273e33509b1",
+   "role": "new_model",
+   "dev_run": null,
+   "n_synthetic": 240,
+   "n_total_s56": 480,
+   "old_family_pilot": true
+  },
+  "fd_llama31_8b_16k_fresh": {
+   "model": "unsloth/Meta-Llama-3.1-8B",
+   "revision": "e9a141a2091ea561b96483212645a2a05e6f99fc",
+   "role": "new_model_fallback",
+   "dev_run": null,
+   "n_synthetic": 240,
+   "n_total_s56": 480,
+   "old_family_pilot": true
+  }
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "binding": {
+  "analysis": "prereg_analysis.endpoint(arm, exact, ['niah'|'fwe']) within each variant; s71_judgment with the Llama model only (addendum sec. 3)",
+  "arms": {
+   "fd_llama3b_16k_off0": [
+    "exact",
+    "fixed_mean_1/4@a4",
+    "fixed_mean_1/4@prog4",
+    "fixed_mean_1/4"
+   ],
+   "fd_llama3b_16k_off25": [
+    "exact",
+    "fixed_mean_1/4@a4",
+    "fixed_mean_1/4@prog4"
+   ]
+  },
+  "authority": "17c (S18) + docs/research_notes/17c_S71_addendum.md; scope per docs/planning/decisions_round1.md sec. 6.2 (Llama only, rows 0 and 25, NIAH+FWE, <=4 GPU-h); confirmed by the author delegation of 2026-09-25",
+  "model": "unsloth/Llama-3.2-3B@d4446454d87d51aa42e1fb174f25acc5f8762331",
+  "row9_replacement": "not applicable (row 9 not run; addendum sec. 1)",
+  "sha256": {
+   "addendum_17c_S71": {
+    "path": "docs/research_notes/17c_S71_addendum.md",
+    "sha256": "9c4775d5eb2b7865b13d71fca0ed7b220437cddfb07dffaa5b9a74742122514d"
+   },
+   "anchor_gate_r3.py": {
+    "path": "code/anchor/anchor_gate_r3.py",
+    "sha256": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f"
+   },
+   "build_offset_variants.py": {
+    "path": "code/tools/build_offset_variants.py",
+    "sha256": "e064c927385a5ccfbd1332a1297a3aa074af7bb7dfa74bbda97c05dfe67303b7"
+   },
+   "fd_anchor_pertask.py": {
+    "path": "code/anchor/fd_anchor_pertask.py",
+    "sha256": "7710967316444147d5719fda06698f08c37bc2399da6578161ba73f991d90fcb"
+   },
+   "fd_anchor_run_r3.py": {
+    "path": "code/anchor/fd_anchor_run_r3.py",
+    "sha256": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd"
+   },
+   "fulldepth.py": {
+    "path": "code/main_campaign/code/fulldepth.py",
+    "sha256": "2e52f0f13ea7a893353c6d15f7f6c9d07edffa31c5a6ced7e5da99d2178a0992"
+   },
+   "fulldepth_models.py": {
+    "path": "code/main_campaign/code/fulldepth_models.py",
+    "sha256": "dabbc95111c2f3c9c906734d14f5c2517083d2aaf1981dcd8d6b7cdfdbb37be7"
+   },
+   "note_17a": {
+    "path": "docs/research_notes/17a_e2e_preregistration.md",
+    "sha256": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180"
+   },
+   "note_17c": {
+    "path": "docs/research_notes/17c_drift_addendum.md",
+    "sha256": "8bcaa57e8e7b4eb8fdca39f647248711ca537e90fd83c9366c497f68ddfb2031"
+   },
+   "off0/meta.json": {
+    "path": "data/wl/fd_llama3b_16k_off0/meta.json",
+    "sha256": "02e413c5bc2ad70e7b0d201fa45e9622925b05f9117f5b052fec11f818dba6c6"
+   },
+   "off0/variant_manifest.json": {
+    "path": "data/wl/fd_llama3b_16k_off0/variant_manifest.json",
+    "sha256": "3d788514e5a4deae6d0f073c531e1e7c13113a49a6da7b40ce4f321083e5d5fa"
+   },
+   "off0/workload_manifest.json": {
+    "path": "data/wl/fd_llama3b_16k_off0/workload_manifest.json",
+    "sha256": "4179a38d82a11b2738d8735fff4d1bd72448551271735b2c07c225988a7c8493"
+   },
+   "off25/meta.json": {
+    "path": "data/wl/fd_llama3b_16k_off25/meta.json",
+    "sha256": "d7249bbf6c520035036a27283cc3da7b579241507595f59e737e6d62ed683da2"
+   },
+   "off25/variant_manifest.json": {
+    "path": "data/wl/fd_llama3b_16k_off25/variant_manifest.json",
+    "sha256": "48d12ffd4419cccbb6be3a7d913b111710754caa0ff18f59e1fa5546d14b64d2"
+   },
+   "off25/workload_manifest.json": {
+    "path": "data/wl/fd_llama3b_16k_off25/workload_manifest.json",
+    "sha256": "f56eb9c26a87c344ca4e5dd37fa4020dd46f0bab7b497ef20b4836ecaa202903"
+   },
+   "prereg_analysis.py": {
+    "path": "code/round1/S18/prereg_analysis.py",
+    "sha256": "714e38e8e65e3dfb540ffd994e3f44993bea02d36d263ebda41c4ae041d76356"
+   },
+   "s74_decision.json": {
+    "path": "results/round1/S74/b7_offset/decision.json",
+    "sha256": "f4e2f8d61cc888795f6898957915916adfd219bd1ff9cc57755a6c89fb506cb0"
+   }
+  },
+  "step": "S71",
+  "target_rows": [
+   0,
+   25
+  ],
+  "units_expected": {
+   "fd_llama3b_16k_off0": 320,
+   "fd_llama3b_16k_off25": 240
+  },
+  "written_utc": "2026-09-25T07:49:19Z"
+ },
+ "prereg": {
+  "analysis_code": {
+   "fd_anchor_pertask.py": {
+    "path": "code/anchor/fd_anchor_pertask.py",
+    "sha256": "7710967316444147d5719fda06698f08c37bc2399da6578161ba73f991d90fcb"
+   },
+   "prereg_analysis.py": {
+    "path": "code/round1/S18/prereg_analysis.py",
+    "sha256": "714e38e8e65e3dfb540ffd994e3f44993bea02d36d263ebda41c4ae041d76356"
+   }
+  },
+  "authority": "confirmed by the author delegation of 2026-09-25",
+  "extra": {
+   "addendum_17c_S71_sha256": "9c4775d5eb2b7865b13d71fca0ed7b220437cddfb07dffaa5b9a74742122514d",
+   "anchor_gate_r3_sha256": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f",
+   "build_offset_variants_sha256": "e064c927385a5ccfbd1332a1297a3aa074af7bb7dfa74bbda97c05dfe67303b7",
+   "fd_anchor_run_r3_sha256": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd",
+   "scope": "Llama-3.2-3B; rows 0,25; NIAH+FWE; 560 units (decisions_round1.md 6.2)",
+   "variant_manifest_off0_sha256": "3d788514e5a4deae6d0f073c531e1e7c13113a49a6da7b40ce4f321083e5d5fa",
+   "variant_manifest_off25_sha256": "48d12ffd4419cccbb6be3a7d913b111710754caa0ff18f59e1fa5546d14b64d2"
+  },
+  "notes": {
+   "17a": {
+    "path": "docs/research_notes/17a_e2e_preregistration.md",
+    "sha256": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180"
+   },
+   "17c": {
+    "path": "docs/research_notes/17c_drift_addendum.md",
+    "sha256": "8bcaa57e8e7b4eb8fdca39f647248711ca537e90fd83c9366c497f68ddfb2031"
+   }
+  },
+  "registered_utc": "2026-09-25T02:51:44Z",
+  "stamped_utc": "2026-09-25T07:49:19Z",
+  "step": "S71"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "schema": "iclr-rank-longctx-runs-v1",
+ "purpose": "Single source of the long-context input run names (plan step S16). code/tools/build_longctx_wl.py registers these runs in fulldepth.FD_RUNS at run time; fulldepth.py itself is not edited.",
+ "builder": "fulldepth.stage_build(--no-lb) -> fulldepth_workloads.build_synthetic (schema fulldepth-synthetic-v1)",
+ "seed": 20260726,
+ "tasks": ["niah", "fwe", "vt"],
+ "longbench": false,
+ "note_longest": "The longest length of each model leaves 64 tokens below max_position_embeddings (Llama 131072 -> 131008, Qwen 32768 -> 32704), so prompt + MAX_NEW (<= 24) + 32 fits.",
+ "note_items": "Items differ across lengths (the per-item sub-seed hashes seq_len), so scaling curves over N are not paired.",
+ "control_runs": {
+  "fd_llama3b_16k": {"model": "unsloth/Llama-3.2-3B", "seq_len": 16384, "n": 40},
+  "fd_qwen8b_16k": {"model": "Qwen/Qwen3-8B-Base", "seq_len": 16384, "n": 40}
+ },
+ "runs": {
+  "fd_llama3b_4k": {"model": "unsloth/Llama-3.2-3B", "seq_len": 4096, "n": 40},
+  "fd_llama3b_8k": {"model": "unsloth/Llama-3.2-3B", "seq_len": 8192, "n": 40},
+  "fd_llama3b_32k": {"model": "unsloth/Llama-3.2-3B", "seq_len": 32768, "n": 40},
+  "fd_llama3b_64k": {"model": "unsloth/Llama-3.2-3B", "seq_len": 65536, "n": 40},
+  "fd_llama3b_128k": {"model": "unsloth/Llama-3.2-3B", "seq_len": 131008, "n": 40},
+  "fd_qwen8b_4k": {"model": "Qwen/Qwen3-8B-Base", "seq_len": 4096, "n": 40},
+  "fd_qwen8b_8k": {"model": "Qwen/Qwen3-8B-Base", "seq_len": 8192, "n": 40},
+  "fd_qwen8b_32k": {"model": "Qwen/Qwen3-8B-Base", "seq_len": 32704, "n": 40}
+ }
+}

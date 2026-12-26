@@ -1,0 +1,117 @@
+{
+ "fd_llama3b_16k": {
+  "N_max": 16384,
+  "N_min": 4310,
+  "keypair": {
+   "fixed_drop_1/4": {
+    "max": 0.29620868508431175,
+    "mean_cost_frac": 0.2839834129763423,
+    "min": 0.2826975892584681,
+    "n_inputs": 200
+   },
+   "fixed_drop_1/4@a4": {
+    "max": 0.3880075522472276,
+    "mean_cost_frac": 0.37737688084899335,
+    "min": 0.37625877326823315,
+    "n_inputs": 200
+   },
+   "fixed_drop_17/64@a4": {
+    "max": 0.4033073634410469,
+    "mean_cost_frac": 0.3929423635211829,
+    "min": 0.3918523039365273,
+    "n_inputs": 200
+   },
+   "fixed_drop_71/256": {
+    "max": 0.3229856798727651,
+    "mean_cost_frac": 0.3112233398705205,
+    "min": 0.3099862679279829,
+    "n_inputs": 200
+   },
+   "fixed_drop_71/256@a4": {
+    "max": 0.41478454703568096,
+    "mean_cost_frac": 0.40461680774317155,
+    "min": 0.40354745193774794,
+    "n_inputs": 200
+   },
+   "fixed_mean_1/4": {
+    "max": 0.31162802605308276,
+    "mean_cost_frac": 0.29967059703307664,
+    "min": 0.29841294438510835,
+    "n_inputs": 200
+   },
+   "fixed_mean_1/4@a4": {
+    "max": 0.4034268932159986,
+    "mean_cost_frac": 0.3930640649057276,
+    "min": 0.39197412839487333,
+    "n_inputs": 200
+   }
+  },
+  "tight_mac_ratio_gated_block_s8192": {
+   "fixed_drop_1/4": 0.2671011756106475,
+   "fixed_drop_1/4@a4": 0.3138819516354998,
+   "fixed_drop_17/64@a4": 0.3294755436437839,
+   "fixed_drop_71/256": 0.2943899616251447,
+   "fixed_drop_71/256@a4": 0.34117073764999695,
+   "fixed_mean_1/4": 0.2946036311445453,
+   "fixed_mean_1/4@a4": 0.34138440716939755
+  }
+ },
+ "fd_qwen8b_16k": {
+  "N_max": 16384,
+  "N_min": 4194,
+  "keypair": {
+   "fixed_drop_1/4": {
+    "max": 0.2936855051761319,
+    "mean_cost_frac": 0.28385572656321284,
+    "min": 0.2826975892584681,
+    "n_inputs": 200
+   },
+   "fixed_drop_1/4@a4": {
+    "max": 0.3858134827618538,
+    "mean_cost_frac": 0.37726584918540246,
+    "min": 0.37625877326823315,
+    "n_inputs": 200
+   },
+   "fixed_drop_17/64@a4": {
+    "max": 0.40116814569280745,
+    "mean_cost_frac": 0.39283411006981567,
+    "min": 0.3918523039365273,
+    "n_inputs": 200
+   },
+   "fixed_drop_71/256": {
+    "max": 0.3205561653053008,
+    "mean_cost_frac": 0.31110050756197394,
+    "min": 0.3099862679279829,
+    "n_inputs": 200
+   },
+   "fixed_drop_71/256@a4": {
+    "max": 0.41268414289102273,
+    "mean_cost_frac": 0.4045106301841636,
+    "min": 0.40354745193774794,
+    "n_inputs": 200
+   },
+   "fixed_mean_1/4": {
+    "max": 0.30916012641123364,
+    "mean_cost_frac": 0.29954570809740877,
+    "min": 0.29841294438510835,
+    "n_inputs": 200
+   },
+   "fixed_mean_1/4@a4": {
+    "max": 0.4012881039969555,
+    "mean_cost_frac": 0.3929558307195984,
+    "min": 0.39197412839487333,
+    "n_inputs": 200
+   }
+  },
+  "tight_mac_ratio_gated_block_s8192": {
+   "fixed_drop_1/4": 0.2671011756106475,
+   "fixed_drop_1/4@a4": 0.3138819516354998,
+   "fixed_drop_17/64@a4": 0.3294755436437839,
+   "fixed_drop_71/256": 0.2943899616251447,
+   "fixed_drop_71/256@a4": 0.34117073764999695,
+   "fixed_mean_1/4": 0.2946036311445453,
+   "fixed_mean_1/4@a4": 0.34138440716939755
+  }
+ },
+ "note": "key-pair ledger (anchor_gate account) averaged over the 200 inputs of each run; tight MAC ratio = gate_block_macs / dense_block_macs for one gated block with 8192 history keys"
+}

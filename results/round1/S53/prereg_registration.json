@@ -1,0 +1,8 @@
+{
+ "prereg": "results/round1/S53/prereg.json",
+ "prereg_sha256": "e26c84b1e790ddb2e2dc4c3af04a5ab74916cfc032cc2a4d396a71ba828b81d1",
+ "written_utc": "2026-09-25T08:34:58Z",
+ "verdict_json_existed": false,
+ "plan_sha256": "4233d43667072040639697b79b0e48a9dfc627daed7fc217d775cd8fda375fe7",
+ "plan_sha256_registered_by_S02": "4233d43667072040639697b79b0e48a9dfc627daed7fc217d775cd8fda375fe7"
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "rebuttal-longctx-config-v1",
+ "written_utc": "2026-11-12",
+ "purpose": "Experiment 2 (rebuttal, YQb5 W3): operator error at the configuration that ran faster than dense attention (app:timing: N = 128K, blocks of L = 128 queries, one anchor row, fixed m = 1024), on long synthetic inputs; S37 adapted. Paths relative to the repo root (S locally, the unpacked bundle on the pod).",
+ "block_length": 128,
+ "paired_block_length": 32,
+ "budgets": {
+  "fixed_m": [256, 512, 1024, 2048, 4096, 8192, 16384],
+  "fractions": {"N/128": 0.0078125, "N/32": 0.03125, "N/8": 0.125, "N/4": 0.25},
+  "rule": "m = max(1, round(f N)) for a fraction (N = history length of the block); a budget m >= N makes the block exact (error 0, as end to end: min(s_b, m) exact keys) and is flagged in `exact`",
+  "headline": "m = 1024, selector first (one anchor row), remainder zero, L = 128, relative L2 (rel), Llama-3.2-3B at the 128K filler windows"
+ },
+ "selectors": {"first": "one anchor row (block-first)", "max4": "four anchor rows round(k (L-1)/3): (0, 42, 85, 127) at L = 128, (0, 10, 21, 31) at L = 32"},
+ "remainders": ["zero", "drop"],
+ "metrics": {"l2v": "||o_hat_i - o_i|| / Vmax_i", "rel": "||o_hat_i - o_i|| / ||o_i||", "statistics": "mean and median over the L rows of a block (blk.*), over the same rows gated as consecutive 32-query blocks (t32.*), per 32-block means (t32.sb<b>.*), and over the question rows when the block holds some (blk.q.*, t32.q.*)"},
+ "windows": {
+  "rule": "for every S37 window of 32 queries at history N: the 128-query block [N, N+128) when N + 128 <= question_start (start-anchored: its sub-block 0 is the S37 window), otherwise [N+32-128, N+32) (end-anchored: its sub-block 3 is the S37 window); the question block is [n-128, n) (its sub-block 3 is the S37 question block [n-32, n))",
+  "assert": "every filler block ends at or before question_start; the question block holds every question row; n % 32 == 0"
+ },
+ "heads": "query heads 0 and Hq/2 (Llama 0/12, Qwen 0/16), every layer (28 / 36)",
+ "precision": "float64 analysis from the bf16 captured tensors (on the GPU in the sink, as S37); dense reference = capsweep.Ctx.dense()",
+ "runs": {
+  "llama_128k": {"wl": "iclr.rank/data/wl/fd_llama3b_128k", "model": "llama", "tasks": ["niah", "vt", "fwe"],
+                 "items": [0, 1, 2, 3, 4, 5, 6, 7], "s37_filler": [1024, 2048, 4096, 8192, 16384, 32768, 65536, 130944],
+                 "role": "primary"},
+  "qwen_32k": {"wl": "iclr.rank/data/wl/fd_qwen8b_32k", "model": "qwen", "tasks": ["niah", "vt", "fwe"],
+               "items": [0, 1, 2, 3, 4, 5, 6, 7], "s37_filler": [1024, 2048, 4096, 8192, 16384, 32640],
+               "role": "primary (Qwen3-8B-Base maximum without YaRN: 32,768 positions)"},
+  "llama_16k_ctrl": {"wl": "iclr.rank/data/wl/fd_llama3b_16k", "model": "llama", "tasks": ["niah", "vt", "fwe"],
+                     "items": [4, 5, 6, 7], "s37_filler": [1024, 2048, 4096, 8192, 12288, 16320],
+                     "role": "control: same items/windows as the S37 16K control and the CPU validation on the archived captures"},
+  "qwen_16k_ctrl": {"wl": "iclr.rank/data/wl/fd_qwen8b_16k", "model": "qwen", "tasks": ["niah", "vt", "fwe"],
+                    "items": [4, 5, 6, 7], "s37_filler": [1024, 2048, 4096, 8192, 12288, 16320], "role": "control"}
+ },
+ "reference_rows": {
+  "llama_128k": "results/round1/S37/pod_out/llama_128k/rows",
+  "qwen_32k": "results/round1/S37/pod_out/qwen_32k/rows",
+  "llama_16k_ctrl": "results/round1/S37/pod_out/llama_16k_ctrl/rows",
+  "qwen_16k_ctrl": "results/round1/S37/pod_out/qwen_16k_ctrl/rows",
+  "s27_per_window": "results/round1/S27/per_window.jsonl"
+ }
+}

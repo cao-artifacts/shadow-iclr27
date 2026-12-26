@@ -1,0 +1,18 @@
+[
+ {"id": "sym_zo_128", "set": "paper", "a": "gate.anchor_mass.f0.007812.anchor_only", "b": "gate.query_own_topk.f0.007812.anchor_only",
+  "label": "1/128, both with zero-order remainder: anchor gate vs per-query own top-k (S20 symmetric row)", "source": "S20 (b); gated.tex tab:operator symmetric row (S43)"},
+ {"id": "sym_zo_16", "set": "paper", "a": "gate.anchor_mass.f0.062500.anchor_only", "b": "gate.query_own_topk.f0.062500.anchor_only",
+  "label": "1/16, both with zero-order remainder: anchor gate vs per-query own top-k", "source": "S20 (b)"},
+ {"id": "sym_drop_128", "set": "paper", "a": "gate.anchor_mass.f0.007812.drop", "b": "gate.query_own_topk.f0.007812.drop",
+  "label": "1/128, both with drop: anchor gate vs per-query own top-k", "source": "S20 (b); same pair as anchorset_vs_ownset_drop_128 on b4_test"},
+ {"id": "sym_drop_16", "set": "paper", "a": "gate.anchor_mass.f0.062500.drop", "b": "gate.query_own_topk.f0.062500.drop",
+  "label": "1/16, both with drop: anchor gate vs per-query own top-k", "source": "S20 (b)"},
+ {"id": "sym_exactrem_128", "set": "text", "a": "gate.anchor_mass.f0.007812.local8_exactexp", "b": "gate.query_own_topk.f0.007812.local8_exactexp",
+  "label": "1/128, both with local r8 exact-exp remainder: anchor gate vs per-query own top-k (diagnostic)", "source": "S20 (a)"},
+ {"id": "ownk_zo_vs_drop_128", "set": "text", "a": "gate.query_own_topk.f0.007812.anchor_only", "b": "gate.query_own_topk.f0.007812.drop",
+  "label": "per-query own top-k 1/128: zero-order remainder vs drop", "source": "S20 (a): does the remainder also help the per-query set"},
+ {"id": "ownk_zo_vs_drop_16", "set": "text", "a": "gate.query_own_topk.f0.062500.anchor_only", "b": "gate.query_own_topk.f0.062500.drop",
+  "label": "per-query own top-k 1/16: zero-order remainder vs drop", "source": "S20 (a)"},
+ {"id": "gate_vs_ownk", "set": "supplementary", "a": "gate.anchor_mass.f0.007812.anchor_only", "b": "gate.query_own_topk.f0.007812.drop",
+  "label": "1/128: anchor gate + zero-order vs per-query own top-k + drop (asymmetric; cross-check with the b4_test run)", "source": "b4_aggregate T2 pair 4 recomputed on the S20 rows"}
+]

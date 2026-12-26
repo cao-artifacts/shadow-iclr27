@@ -1,0 +1,9 @@
+{
+ "file": "results/round1/S36/prereg.json",
+ "sha256": "0abe4915d77ba08fa327f54508394205a5470c195c33a6fde7e87b86d9f9d094",
+ "written_utc": "2026-09-25T04:59:55Z",
+ "s36_dir_contents_at_registration": [
+  "archive_fingerprints.jsonl"
+ ],
+ "note": "written before any S36 pod was acquired; no all-head capture or analysis output existed"
+}

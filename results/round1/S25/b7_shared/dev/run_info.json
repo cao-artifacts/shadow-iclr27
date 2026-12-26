@@ -1,0 +1,73 @@
+{
+ "args": {
+  "captures": "<archive>/data/captures",
+  "geometry": "<archive>/data/geometry_compact.npz",
+  "geometry_builder": null,
+  "models": "llama,qwen",
+  "split": "dev",
+  "seqs": "",
+  "tasks": "",
+  "layers": "",
+  "heads": "0,1",
+  "windows": "quarter:32,quarter:64,quarter:128,quarter:256,late:32,late:64,late:128,late:256,start=16288:32,start=16256:64,start=16192:128,start=16064:256",
+  "analyzer": [
+   "b7=b7_shared_set:analyze"
+  ],
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 4,
+  "workers": 4,
+  "limit_files": 0,
+  "sample_windows": 0,
+  "sample_seed": 20260925,
+  "f64_spotcheck": 0,
+  "save_npz": true,
+  "resume": true,
+  "progress": 10,
+  "out": "results/round1/S25/b7_shared/dev"
+ },
+ "analyzers": [
+  "b7"
+ ],
+ "windows": [
+  "quarter",
+  "quarter.L64",
+  "quarter.L128",
+  "quarter.L256",
+  "late",
+  "late.L64",
+  "late.L128",
+  "late.L256",
+  "s16288.L32",
+  "s16256.L64",
+  "s16192.L128",
+  "s16064.L256"
+ ],
+ "files": 1280,
+ "jobs": 30720,
+ "rows_written": {
+  "b7.llama": 11648,
+  "b7.qwen": 14976
+ },
+ "skipped": {
+  "s16288.L32:out_of_bounds": 1024,
+  "s16256.L64:out_of_bounds": 1024,
+  "s16192.L128:out_of_bounds": 1024,
+  "s16064.L256:out_of_bounds": 1024
+ },
+ "duplicates_skipped": 0,
+ "f64_spotcheck_windows": 0,
+ "elapsed_s": 7183.1,
+ "threads": 4,
+ "workers": 4,
+ "torch": "2.13.0+cu130",
+ "numpy": "2.4.2",
+ "python": "3.12.3",
+ "host_cpu": "x86_64",
+ "code_sha256": {
+  "capsweep.py": "af0ba86783a352b27f0767d860e591fae92fe6c97e31ca61c80e854a9a2a5421",
+  "h2lab.py": "83ce578f0762c27fb53d37fd27ef462b9f09305d24951f615e105592021eef03",
+  "b0_sweep.py": "daecb63ac097eeb20b963ccdec984096f743742145da429888c9c773ba19d8f8",
+  "b4_confirm.py": "2383e4b8d02cba43a86f2b08281c0c71f29d0a964b7e0550779a1eaf13c69320"
+ }
+}

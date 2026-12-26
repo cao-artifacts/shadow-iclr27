@@ -1,0 +1,848 @@
+#!/usr/bin/env python3
+"""S51: every number of the rewritten end-to-end conclusions, the three generated tables, and text checks.
+
+Plan step S51 (reviews/round1_steps.md, "### S51" with its review2 amendments) rewrites the end-to-end
+claims after the registered drop control (S32) and the strictly causal selector (S33), and adds the
+causality evidence of S15/S33 to App F.  This script is the single source of the numbers it writes:
+
+  1. loads the unit JSONs of the arms it uses (results/e2e_r2 for exact, 1 anchor and 4 anchors;
+     results/e2e_r3 for the S32 drop arms and the S33 causal arms), requiring validation.passed;
+  2. recomputes every paired statistic with the S08 tool (code/anchor/fd_anchor_pertask.py: pair,
+     interaction_2x2) and the registered S18 functions (code/round1/S18/prereg_analysis.py: endpoint,
+     recovered_fraction), and asserts bit equality with the archived S32/S33 outputs
+     (results/round1/S32/s32_stats.json, results/round1/S33/s33_analysis.json);
+  3. reads the causality evidence (results/e2e_r3/causality_tests.json from S15/S33, and
+     results/round1/S51/row0_tolerance.json from code/round1/S51/row0_tolerance.py);
+  4. writes results/round1/S51/{s51_numbers.json, s51_numbers.md, claims.json, tab_e2e.tex,
+     tab_app_e2e_r3.tex} into --out;
+  5. --apply-tex writes the generated tables between the S51 markers of tex/e2e.tex and
+     tex/appendix.tex; --check-tex checks that every claimed text snippet (number + wording) is in
+     the tex, that the marker blocks equal the generated tables, that the placeholder sentences of
+     the plan are gone, and that no sentence calls the look-ahead arm strictly causal.
+
+Run (repo root):  source code/env.sh
+                  python3 code/round1/S51/s51_numbers.py --out results/round1/S51 [--apply-tex] [--check-tex]
+"""
+import argparse
+import glob
+import hashlib
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO_DEFAULT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
+
+RUNS = [("fd_llama3b_16k", "Llama-3.2-3B"), ("fd_qwen8b_16k", "Qwen3-8B-Base")]
+E5 = ["fwe", "lb_2wikimqa", "lb_hotpotqa", "niah", "vt"]
+TASK_COLS = [("niah", "NIAH"), ("fwe", "FWE"), ("lb_hotpotqa", "HotpotQA"), ("lb_2wikimqa", "2WikiMQA"),
+             ("vt", "VT")]
+# arm -> results subdirectory holding its unit JSONs
+ARM_ROOT = {
+    "exact": "e2e_r2", "fixed_mean_1/4": "e2e_r2", "fixed_mean_1/4@a4": "e2e_r2",
+    "fixed_drop_1/4@a4": "e2e_r3", "fixed_drop_71/256@a4": "e2e_r3",
+    "fixed_drop_1/4": "e2e_r3", "fixed_drop_71/256": "e2e_r3",
+    "fixed_mean_1/4@prog4": "e2e_r3", "fixed_mean_11/32": "e2e_r3",
+    "fixed_mean_1/4@prev4": "e2e_r3", "fixed_mean_13/64@b8": "e2e_r3",
+}
+# arms of tab:e2e (layout rule of the S51 review2 amendment, block A (1))
+TAB_E2E = [
+    ("exact", "Exact attention"),
+    ("fixed_mean_1/4", "1 anchor"),
+    ("fixed_mean_1/4@a4", "4 anchors$^{\\dagger}$"),
+    ("fixed_drop_1/4@a4", "4 anchors$^{\\dagger}$, drop"),
+    ("fixed_drop_71/256@a4", "4 anchors$^{\\dagger}$, drop, $m = \\tfrac{71}{256}N$"),
+    ("fixed_mean_1/4@prog4", "4 anchors, causal"),
+]
+# App F table of the arms added by the registered runs, with the three reference arms
+TAB_R3 = [
+    ("exact", "Exact attention", "--", "second"),
+    ("fixed_mean_1/4", "1 anchor", "$N/4$", "second"),
+    ("fixed_mean_1/4@a4", "4 anchors$^{\\dagger}$", "$N/4$", "second"),
+    ("fixed_drop_1/4@a4", "4 anchors$^{\\dagger}$, drop", "$N/4$", "S32"),
+    ("fixed_drop_71/256@a4", "4 anchors$^{\\dagger}$, drop", "$71N/256$", "S32"),
+    ("fixed_drop_1/4", "1 anchor, drop", "$N/4$", "S32"),
+    ("fixed_drop_71/256", "1 anchor, drop", "$71N/256$", "S32"),
+    ("fixed_mean_1/4@prog4", "4 anchors, progressive (causal)", "$N/4$", "S33"),
+    ("fixed_mean_1/4@prev4", "4 rows, previous block (causal)", "$N/4$", "S33"),
+    ("fixed_mean_11/32", "1 anchor (causal)", "$11N/32$", "S33"),
+    ("fixed_mean_13/64@b8", "8-query blocks (causal)", "$13N/64$", "S33"),
+]
+# remainder-minus-drop pairs at m = N/4 (S32): key, label, mean arm, drop arm, s32_stats name
+RVD = [
+    ("a4_same_m", "4 anchors$^{\\dagger}$, same $m$", "fixed_mean_1/4@a4", "fixed_drop_1/4@a4", "same_m_a4"),
+    ("a4_same_mac", "4 anchors$^{\\dagger}$, equal MACs", "fixed_mean_1/4@a4", "fixed_drop_71/256@a4",
+     "primary_same_mac_a4"),
+    ("a1_same_m", "1 anchor, same $m$", "fixed_mean_1/4", "fixed_drop_1/4", "same_m_a1"),
+    ("a1_same_mac", "1 anchor, equal MACs", "fixed_mean_1/4", "fixed_drop_71/256", None),
+]
+CAUSAL = [("fixed_mean_1/4@prog4", "progressive, 4 rows (primary)"),
+          ("fixed_mean_1/4@prev4", "4 rows of the previous block"),
+          ("fixed_mean_11/32", "1 anchor, $m = 11N/32$"),
+          ("fixed_mean_13/64@b8", "8-query blocks, $m = 13N/64$")]
+
+MARK = {
+    "tab_e2e": ("tex/e2e.tex",
+                "% S51:BEGIN tab_e2e (generated by code/round1/S51/s51_numbers.py --apply-tex; edit the script, not this block)",
+                "% S51:END tab_e2e"),
+    "tab_app_e2e_r3": ("tex/appendix.tex",
+                       "% S51:TABLES:BEGIN (generated by code/round1/S51/s51_numbers.py --apply-tex; edit the script, not this block)",
+                       "% S51:TABLES:END"),
+}
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+# ----------------------------------------------------------------------------- formatting
+def pts(x, nd=1):
+    """points (x100) with an explicit sign, LaTeX math: $+1.5$ / $-3.1$ / $0.0$."""
+    s = f"{100 * x:+.{nd}f}"
+    if float(s) == 0.0:
+        s = f"{0:.{nd}f}"
+    return f"${s}$"
+
+
+def pts_ci(d, lo, hi):
+    return f"{pts(d)} [{pts(lo)}, {pts(hi)}]"
+
+
+def pabs(x, nd=1):
+    """unsigned points: 8.7"""
+    return f"{100 * x:.{nd}f}" if abs(x) < 10 else f"{100 * x:.{nd}f}"
+
+
+def sc3(x):
+    """score units, table style: $-.123$ / $+.020$ / $.000$."""
+    s = f"{x:+.3f}"
+    if float(s) == 0.0:
+        return "$.000$"
+    return "$" + s.replace("0.", ".", 1) + "$"
+
+
+def sc3_ci(d, lo, hi):
+    return f"{sc3(d)} [{sc3(lo)}, {sc3(hi)}]"
+
+
+def u3(x):
+    """unsigned 3 decimals without leading zero: .458 (tables)"""
+    s = f"{x:.3f}"
+    return s[1:] if s.startswith("0.") else s
+
+
+def z3(x):
+    """3 decimals with leading zero: 0.458 (e2e prose)"""
+    return f"{x:.3f}"
+
+
+# ----------------------------------------------------------------------------- loading
+def load_units(repo, run, P):
+    """arm -> seq_id -> record (fd_anchor_pertask.load_units via prereg_analysis.load_arm, which also
+    requires validation.passed for every unit); only the arm's own files are parsed (symlink dirs)."""
+    import fd_anchor_pertask as T
+    tmp = tempfile.mkdtemp(prefix="s51_units_")
+    units, sources = {}, {}
+    try:
+        for arm, root in ARM_ROOT.items():
+            tag = T.arm_file_tag(arm)
+            d = os.path.join(tmp, tag)
+            os.makedirs(d)
+            files = sorted(glob.glob(os.path.join(repo, "results", root, run, f"*.{tag}.json")))
+            for f in files:
+                os.symlink(f, os.path.join(d, os.path.basename(f)))
+            units[arm] = P.load_arm(d, arm)
+            if len(units[arm]) != 200:
+                raise ValueError(f"{run} {arm}: {len(units[arm])} units, expected 200")
+            h = hashlib.sha256()
+            for f in files:
+                h.update(os.path.basename(f).encode())
+                h.update(sha256(f).encode())
+            sources[arm] = dict(dir=f"results/{root}/{run}", n_files=len(files), files_sha256=h.hexdigest())
+    finally:
+        shutil.rmtree(tmp)
+    return units, sources
+
+
+def arm_summary(u):
+    by = {}
+    for r in u.values():
+        by.setdefault(r["workload"], []).append(r["score"])
+    task = {t: float(np.mean(by[t])) for t in sorted(by)}
+    rq = [r["rel_q"] for r in u.values()]
+    return dict(n=len(u), task=task, total=float(np.mean([task[t] for t in E5])),
+                total_E4=None, cost=float(np.mean([r["cost_frac"] for r in u.values()])),
+                rel_q=(float(np.mean(rq)) if all(x is not None for x in rq) else None))
+
+
+def ep(res):
+    return dict(diff=res["diff"], lo=res["ci95"][0], hi=res["ci95"][1], lb97_5=res["lb97_5"],
+                p_ni=res["p_ni"], per_task={t: dict(diff=v["diff"], lo=v["ci95"][0], hi=v["ci95"][1])
+                                            for t, v in res["per_task"].items()})
+
+
+def tp(res):
+    t = res["total"]
+    return dict(diff=t["diff"], lo=t["lo"], hi=t["hi"], same_gen=res["same_gen_text_count"], n=res["n"],
+                rel_q=res["rel_q"])
+
+
+def same(a, b, what):
+    if not (a == b or (isinstance(a, float) and isinstance(b, float) and abs(a - b) <= 1e-12)):
+        raise AssertionError(f"cross-check failed: {what}: {a!r} != {b!r}")
+
+
+# ----------------------------------------------------------------------------- statistics
+def compute(repo):
+    sys.path.insert(0, os.path.join(repo, "code", "anchor"))
+    sys.path.insert(0, os.path.join(repo, "code", "round1", "S18"))
+    import fd_anchor_pertask as T
+    import prereg_analysis as P
+    s32 = json.load(open(os.path.join(repo, "results", "round1", "S32", "s32_stats.json")))
+    s32j = json.load(open(os.path.join(repo, "results", "round1", "S32", "judgment.json")))
+    s33 = json.load(open(os.path.join(repo, "results", "round1", "S33", "s33_analysis.json")))
+    s19 = json.load(open(os.path.join(repo, "results", "round1", "S19", "acceptance.json")))
+    out = dict(models={}, checks=[])
+    for run, model in RUNS:
+        units, sources = load_units(repo, run, P)
+        e4 = P.PRIMARY_TASKS_DEV[run]
+        m = dict(sources=sources, E4_tasks=e4, arms={}, rvd={}, interaction={}, causal={})
+        ex = units["exact"]
+        for arm in ARM_ROOT:
+            s = arm_summary(units[arm])
+            s["total_E4"] = float(np.mean([s["task"][t] for t in e4]))
+            if arm != "exact":
+                s["vs_exact_E5"] = tp(T.pair(units[arm], ex, arm, "exact"))
+                s["vs_exact_E4"] = ep(P.endpoint(units[arm], ex, e4))
+            m["arms"][arm] = s
+        # --- S32: remainder minus drop at m = N/4
+        for key, _, a, b, s32name in RVD:
+            r5 = T.pair(units[a], units[b], a, b)
+            r4 = P.endpoint(units[a], units[b], e4)
+            lower = sum(units[a][i]["rel_q"] < units[b][i]["rel_q"] for i in units[a])
+            m["rvd"][key] = dict(a=a, b=b, E5=tp(r5), E4=ep(r4), rel_q_a=r5["rel_q"]["a_mean"],
+                                 rel_q_b=r5["rel_q"]["b_mean"], rel_q_lower_count=int(lower),
+                                 cost_a=r5["cost_frac_a"], cost_b=r5["cost_frac_b"])
+            if s32name:
+                c = s32[run]["comparisons"][s32name]
+                same(r4["diff"], c["E4"]["diff"], f"{run} {key} E4 diff")
+                same(r4["ci95"], c["E4"]["ci95"], f"{run} {key} E4 ci95")
+                same(r5["total"]["diff"], c["E5"]["diff"], f"{run} {key} E5 diff")
+                same([r5["total"]["lo"], r5["total"]["hi"]], c["E5"]["ci95"], f"{run} {key} E5 ci95")
+                out["checks"].append(f"{run} {key}: E4/E5 equal to s32_stats.json ({s32name})")
+        r = T.pair(units["fixed_drop_71/256@a4"], units["fixed_drop_1/4@a4"], "drop71", "drop64")
+        c = s32[run]["comparisons"]["drop_1_4_a4_vs_71_256_a4"]
+        same(r["total"]["diff"], c["E5"]["diff"], f"{run} drop 71/256 - drop 1/4 E5")
+        same([r["total"]["lo"], r["total"]["hi"]], c["E5"]["ci95"], f"{run} drop 71/256 - drop 1/4 E5 ci")
+        m["drop_more_keys_E5"] = tp(r)
+        out["checks"].append(f"{run} drop 71/256@a4 - drop 1/4@a4: E5 equal to s32_stats.json (descriptive, not registered)")
+        for key, drop_a4, drop_a1, s32name in (("same_m", "fixed_drop_1/4@a4", "fixed_drop_1/4", "interaction_same_m"),
+                                               ("same_mac", "fixed_drop_71/256@a4", "fixed_drop_71/256",
+                                                "interaction_same_mac")):
+            r = T.interaction_2x2(units["fixed_mean_1/4@a4"], units["fixed_mean_1/4"], units[drop_a4], units[drop_a1])
+            c = s32[run]["contrasts"][s32name]
+            e5 = dict(diff=r["total"]["diff"], lo=r["total"]["lo"], hi=r["total"]["hi"])
+            if abs(e5["diff"] - c["E5"]["endpoint"]["diff"]) > 1e-9 or \
+                    max(abs(e5["lo"] - c["E5"]["endpoint"]["ci95"][0]), abs(e5["hi"] - c["E5"]["endpoint"]["ci95"][1])) > 1e-9:
+                raise AssertionError(f"{run} interaction {key}: interaction_2x2 != s32_stats E5")
+            m["interaction"][key] = dict(E5=e5, E4=dict(diff=c["E4"]["endpoint"]["diff"], lo=c["E4"]["endpoint"]["ci95"][0],
+                                                         hi=c["E4"]["endpoint"]["ci95"][1]),
+                                         source_E4="results/round1/S32/s32_stats.json (contrast.py, S32)")
+            out["checks"].append(f"{run} interaction {key}: E5 from interaction_2x2 equals s32_stats.json within 1e-9")
+        # rel_q per-input counts cross-check with S32
+        rq = json.load(open(os.path.join(repo, "results", "round1", "S32", "relq_per_input.json")))[run]
+        for key, _, a, b, _ in RVD:
+            same(m["rvd"][key]["rel_q_lower_count"], rq[f"{a} vs {b}"]["mean_lower"], f"{run} {key} rel_q lower count")
+        # --- S33: causal selectors
+        a4, a1 = units["fixed_mean_1/4@a4"], units["fixed_mean_1/4"]
+        for arm, _ in CAUSAL:
+            u = units[arm]
+            vs_a4_5 = T.pair(u, a4, arm, "a4")
+            vs_a4_4 = P.endpoint(u, a4, e4)
+            vs_a1_5 = T.pair(u, a1, arm, "a1")
+            rf5 = P.recovered_fraction(m["arms"][arm]["total"], m["arms"]["fixed_mean_1/4"]["total"],
+                                       m["arms"]["exact"]["total"])
+            rf4 = P.recovered_fraction(m["arms"][arm]["total_E4"], m["arms"]["fixed_mean_1/4"]["total_E4"],
+                                       m["arms"]["exact"]["total_E4"])
+            m["causal"][arm] = dict(vs_a4_E5=tp(vs_a4_5), vs_a4_E4=ep(vs_a4_4), vs_a1_E5=tp(vs_a1_5),
+                                    recovered_E5=rf5, recovered_E4=rf4)
+            d5 = s33["descriptive_E5"][model][arm]
+            same(vs_a4_5["total"]["diff"], d5["vs_a4"]["diff"], f"{model} {arm} vs a4 E5")
+            same([vs_a4_5["total"]["lo"], vs_a4_5["total"]["hi"]], d5["vs_a4"]["ci95"], f"{model} {arm} vs a4 E5 ci")
+            same(m["arms"][arm]["vs_exact_E5"]["diff"], d5["vs_exact"]["diff"], f"{model} {arm} vs exact E5")
+            same(rf5["X_points"], s33["recovered_fraction"][model][arm]["E5"]["X_points"], f"{model} {arm} X E5")
+            same(rf4["X_points"], s33["recovered_fraction"][model][arm]["E4"]["X_points"], f"{model} {arm} X E4")
+            ref = (s33["prog_vs_exact_E4"][model] if arm == "fixed_mean_1/4@prog4"
+                   else s33["secondary_vs_exact_E4"][model].get(arm) or s33["descriptive_E4"][model][arm]["vs_exact"])
+            same(m["arms"][arm]["vs_exact_E4"]["diff"], ref["diff"], f"{model} {arm} vs exact E4")
+            same(m["arms"][arm]["vs_exact_E4"]["lb97_5"], ref["lb97_5"], f"{model} {arm} vs exact E4 lb")
+            out["checks"].append(f"{model} {arm}: vs exact E4/E5, vs a4 E5 and recovered X equal to s33_analysis.json")
+        same(m["causal"]["fixed_mean_1/4@prog4"]["vs_a4_E4"]["lb97_5"],
+             s33["s33_judgment"]["key_secondary_ni_vs_a4"][model]["lb97_5"], f"{model} key secondary lb")
+        m["s33_primary_holm"] = s33["s33_judgment"]["primary_ni_vs_exact_holm"][model]
+        m["s33_key_secondary"] = s33["s33_judgment"]["key_secondary_ni_vs_a4"][model]
+        m["niah"] = s33["niah_accuracy"][model]
+        m["s32_judgment_sign"] = s32j["judgment"]["E4"]["signs"][model]
+        out["models"][model] = m
+    pc = json.load(open(os.path.join(repo, "results", "round1", "S32", "podcheck.json")))
+    rg = json.load(open(os.path.join(repo, "results", "round1", "S33", "r3_regress.json")))
+    pcs = [pc[r]["summary"] for r, _ in RUNS]
+    out["reruns"] = dict(
+        n_units=sum(s["n"] for s in pcs) + rg["n"],
+        same_gen=sum(s["gen_ids_same"] for s in pcs) + rg["gen_ids_equal"],
+        cost_relq_identical=bool(all(s["cost_same"] == s["n"] and s["max_d_rel_q"] == 0.0 for s in pcs)
+                                 and rg["max_d_rel_question_mean"] == 0.0 and rg["all_pass_S19_d"]),
+        sources=["results/round1/S32/podcheck.json (second GPU pod of S32, archived fixed_mean_1/4@a4)",
+                 "results/round1/S33/r3_regress.json (S33 pods, archived fixed_mean_1/4@a4 and fixed_mean_1/4 with r3)"])
+    out["s33_judgment"] = dict(causal_arm_is_headline=s33["s33_judgment"]["causal_arm_is_headline"],
+                               wording=s33["s33_judgment"]["wording"])
+    out["s32_judgment"] = s32j
+    out["s19_cross_pod"] = dict(
+        c_exact={k: v["n_pred_same"] for k, v in s19["c_exact"]["per_model"].items()},
+        d_a4={k: v["n_pred_same"] for k, v in s19["d_fixed_mean_1/4@a4"]["per_model"].items()},
+        a1={k: v["n_pred_same"] for k, v in s19["review2_fixed_mean_1/4"]["per_model"].items()},
+        passed=bool(s19["c_exact"]["pass_"] and s19["d_fixed_mean_1/4@a4"]["pass_"]
+                    and s19["review2_fixed_mean_1/4"]["pass_"]))
+    # --- causality evidence (S15 single layer and tiny models; S33 real models; S51 row-0 tolerance)
+    ct = json.load(open(os.path.join(repo, "results", "e2e_r3", "causality_tests.json")))
+    sl = ct["single_layer"]["matrix"]
+    causal_cfg = [k for k, v in sl.items() if v["kind"] == "causal"]
+    look_cfg = [k for k, v in sl.items() if v["kind"] == "lookahead"]
+    ml = ct["model_level"]["by_arm"]
+    rm = ct["real_model"]
+    r0 = json.load(open(os.path.join(repo, "results", "round1", "S51", "row0_tolerance.json")))
+    real = {}
+    for model, md in rm["models"].items():
+        rows = {}
+        for inp, x in md["inputs"].items():
+            a = x["arms"]["fixed_mean_1/4@a4"]
+            causal_ok = all(v["passed"] and all(v["rows_0_21_and_previous_block_bit_identical_all_layers"].values())
+                            for k, v in x["arms"].items() if v["kind"] == "causal")
+            rows[inp] = dict(block=x["perturbed_block"], causal_bit_identical=causal_ok,
+                             l0_attn_max=a["layer0_attn_rows_1_21_rel_max"],
+                             l0_attn_median=a["layer0_attn_rows_1_21_rel_median"],
+                             kv_from1_max=a["kv_rows_1_21_rel_max_from_layer1"],
+                             kv_from1_median=a["kv_rows_1_21_rel_median_from_layer1"],
+                             l0_kv_bit_identical=a["layer0_kv_rows_1_21_bit_identical"],
+                             row0_l0_ulps=a["row0_layer0_attn_max_bf16_ulps"],
+                             row0_attn_later_max=max(a["row0_attn_rel_per_layer"]),
+                             row0_kv_later_max=max(a["row0_kv_rel_per_layer"]),
+                             set_change_l0=a["set_change_layer0_mean"])
+        real[model] = dict(inputs=rows, n_layers=len(md["inputs"]["niah_0"]["arms"]["fixed_mean_1/4@a4"]["attn_rows_1_21_rel_max_per_layer"]),
+                           causal_arms=sorted(k for k, v in md["inputs"]["niah_0"]["arms"].items() if v["kind"] == "causal"))
+    allr = [r for md in real.values() for r in md["inputs"].values()]
+    out["causality"] = dict(
+        single_layer=dict(n_causal_configs=len(causal_cfg), causal_all_equal=all(sl[k]["all_rows_before_t_torch_equal"] for k in causal_cfg),
+                          cases_per_causal_config=sorted({sl[k]["cases"] for k in causal_cfg}),
+                          n_lookahead_configs=len(look_cfg),
+                          lookahead_detected=all(sl[k]["detected"] == sl[k]["cases"] for k in look_cfg),
+                          lookahead_configs=look_cfg, causal_configs=causal_cfg),
+        row0=dict(zero_order_rel_max=max(v["row0_rel_max"] for v in r0["configs"].values() if v["remainder"] == "zero-order"),
+                  drop_rel_max=max(v["row0_rel_max"] for v in r0["configs"].values() if v["remainder"] == "drop"),
+                  tol_rel=r0["tol_rel"], reproduces_archived=all(v["reproduces_archived_abs"] for v in r0["configs"].values()),
+                  passed=r0["passed"]),
+        tiny_models=dict(causal_arms=sorted(k for k, v in ml.items() if v["kind"] == "causal"),
+                         lookahead_arms=sorted(k for k, v in ml.items() if v["kind"] == "lookahead"),
+                         causal_all_equal=all(v["all_logits_torch_equal"] and v["all_kv_torch_equal"]
+                                              for v in ml.values() if v["kind"] in ("causal", "exact")),
+                         lookahead_min_changed=min(v["min_changed"] for v in ml.values() if v["kind"] == "lookahead"),
+                         lookahead_layer0_kv_zero=all(v["max_layer0_kv"] == 0.0 for v in ml.values() if v["kind"] == "lookahead"),
+                         mean_block_first_max=max(max(v["block_first_kv_max_layers_ge1"], v["block_first_logit_max"])
+                                                  for k, v in ml.items() if v["kind"] == "lookahead" and "drop" not in k),
+                         drop_block_first_max=max(max(v["block_first_kv_max_layers_ge1"], v["block_first_logit_max"])
+                                                  for k, v in ml.items() if v["kind"] == "lookahead" and "drop" in k),
+                         verdicts=ct["verdicts"]),
+        real_models=real,
+        real_summary=dict(
+            causal_bit_identical=all(r["causal_bit_identical"] for r in allr),
+            l0_attn_median_min=min(r["l0_attn_median"] for r in allr), l0_attn_median_max=max(r["l0_attn_median"] for r in allr),
+            kv_median_min=min(r["kv_from1_median"] for r in allr), kv_median_max=max(r["kv_from1_median"] for r in allr),
+            l0_attn_max={mo: max(r["l0_attn_max"] for r in real[mo]["inputs"].values()) for mo in real},
+            kv_max={mo: max(r["kv_from1_max"] for r in real[mo]["inputs"].values()) for mo in real},
+            l0_kv_bit_identical=all(r["l0_kv_bit_identical"] for r in allr),
+            row0_l0_ulps_max=max(r["row0_l0_ulps"] for r in allr),
+            row0_attn_later_max=max(r["row0_attn_later_max"] for r in allr),
+            row0_kv_later_max=max(r["row0_kv_later_max"] for r in allr)),
+        sources=dict(causality_tests_sha256=sha256(os.path.join(repo, "results", "e2e_r3", "causality_tests.json")),
+                     row0_tolerance_sha256=sha256(os.path.join(repo, "results", "round1", "S51", "row0_tolerance.json"))))
+    out["inputs_sha256"] = {p: sha256(os.path.join(repo, p)) for p in (
+        "results/round1/S32/s32_stats.json", "results/round1/S32/judgment.json", "results/round1/S32/relq_per_input.json",
+        "results/round1/S33/s33_analysis.json", "results/round1/S19/acceptance.json",
+        "code/anchor/fd_anchor_pertask.py", "code/round1/S18/prereg_analysis.py")}
+    return out
+
+
+# ----------------------------------------------------------------------------- tables
+def tab_e2e(res):
+    L = []
+    L.append("\\begin{table}[t]")
+    L.append("\\caption{End-to-end task scores in the full model. Total is the equal-weight mean over the five "
+             "tasks, $\\Delta$ the paired difference against exact attention on the same inputs with a 95\\% "
+             "interval from 2000 bootstrap resamples of the inputs within each task, Cost the key-pair account of "
+             "\\cref{sec:setup}, and $\\mathrm{rel}_q$ the relative error on the question rows. Every gated arm "
+             "keeps $m = N/4$ keys, a quarter of the history, exactly and replaces the rest by the zero-order "
+             "remainder, except the arms marked drop, which discard it; the second drop arm keeps "
+             "$m = 71N/256$ instead, spending on exact keys the multiply-accumulates of the remainder. Arms "
+             "marked $\\dagger$ read queries later in the block to choose the exact set, so within a block they "
+             "are not strictly causal; the causal arm scores the same four rows progressively and uses at each "
+             "position only rows already seen. The last three arms come from runs registered before they "
+             "started (\\cref{app:e2e_details}), whose primary endpoint leaves out VT.}")
+    L.append("\\label{tab:e2e}")
+    L.append("\\centering")
+    L.append("\\small")
+    L.append("\\setlength{\\tabcolsep}{3pt}")
+    L.append("\\resizebox{\\linewidth}{!}{%")
+    L.append("\\begin{tabular}{lcccc cccc}")
+    L.append("\\toprule")
+    L.append("& \\multicolumn{4}{c}{Llama-3.2-3B} & \\multicolumn{4}{c}{Qwen3-8B-Base} \\\\")
+    L.append("\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}")
+    L.append("Arm & Total & $\\Delta$ [95\\% CI] & Cost & $\\mathrm{rel}_q$")
+    L.append("    & Total & $\\Delta$ [95\\% CI] & Cost & $\\mathrm{rel}_q$ \\\\")
+    L.append("\\midrule")
+    for i, (arm, lab) in enumerate(TAB_E2E):
+        if i == 3:
+            L.append("\\addlinespace")
+        cells = []
+        for _, model in RUNS:
+            a = res["models"][model]["arms"][arm]
+            if arm == "exact":
+                cells.append(f"{u3(a['total'])} & & 1.00 & ")
+            else:
+                d = a["vs_exact_E5"]
+                cells.append(f"{u3(a['total'])} & {sc3_ci(d['diff'], d['lo'], d['hi'])} & {u3(a['cost'])} & {u3(a['rel_q'])}")
+        L.append(f"{lab} & {cells[0]}")
+        L.append(f"    & {cells[1]} \\\\")
+    L.append("\\bottomrule")
+    L.append("\\end{tabular}%")
+    L.append("}")
+    L.append("\\end{table}")
+    return "\n".join(L) + "\n"
+
+
+def tab_app(res):
+    L = []
+    # ---- table A: all arms of the registered runs with the three reference arms
+    L.append("\\begin{table}[p]")
+    L.append("\\centering")
+    L.append("\\caption{\\textbf{Arms of the registered runs} (drop control and strictly causal selectors; the "
+             "first three rows are the reference arms of \\cref{tab:app_e2e_breakdown}), on the same 200 inputs per "
+             "model. (a) Cost, $\\mathrm{rel}_q$ and Total as in \\cref{tab:app_e2e_breakdown}; $\\Delta$ E5 is the "
+             "paired difference of the five-task total against exact attention, $\\Delta$ E4 that of the registered "
+             "endpoint, the mean over NIAH, FWE, HotpotQA and 2WikiMQA, which leaves out VT because exact attention "
+             "scores below .10 on it; both with 95\\% intervals from 2000 bootstrap resamples within each task, whose "
+             "lower end is the one-sided 97.5\\% lower bound. Arms marked $\\dagger$ look ahead within the block; the "
+             "arms marked causal use at each position only rows already seen. (b) Per-task scores of the added arms; those "
+             "of the reference arms are in \\cref{tab:app_e2e_breakdown}.}")
+    L.append("\\label{tab:app_e2e_r3}")
+    L.append("\\vspace{1mm}")
+    L.append("\\resizebox{\\linewidth}{!}{%")
+    L.append("\\begin{tabular}{llccccc}")
+    L.append("\\multicolumn{7}{@{}l}{(a) Cost, question-row error, total score and paired differences against exact attention} \\\\")
+    L.append("\\toprule")
+    L.append("Arm & $m$ & Cost & $\\mathrm{rel}_q$ & Total & $\\Delta$ E5 [95\\% CI] & $\\Delta$ E4 [95\\% CI] \\\\")
+    L.append("\\midrule")
+    for ri, (run, model) in enumerate(RUNS):
+        if ri:
+            L.append("\\midrule")
+        L.append(f"\\multicolumn{{7}}{{@{{}}l}}{{\\textit{{{model}}}}} \\\\")
+        for arm, lab, mm, _ in TAB_R3:
+            a = res["models"][model]["arms"][arm]
+            if arm == "exact":
+                L.append(f"{lab} & {mm} & $1.000$ & -- & ${u3(a['total'])}$ & -- & -- \\\\")
+                continue
+            d5, d4 = a["vs_exact_E5"], a["vs_exact_E4"]
+            L.append(f"{lab} & {mm} & ${u3(a['cost'])}$ & ${u3(a['rel_q'])}$ & ${u3(a['total'])}$ & "
+                     f"{sc3_ci(d5['diff'], d5['lo'], d5['hi'])} & {sc3_ci(d4['diff'], d4['lo'], d4['hi'])} \\\\")
+            if arm in ("fixed_mean_1/4@a4", "fixed_drop_71/256"):
+                L.append("\\addlinespace")
+    L.append("\\bottomrule")
+    L.append("\\end{tabular}%")
+    L.append("}")
+    L.append("")
+    L.append("\\vspace{3mm}")
+    L.append("{\\small")
+    L.append("\\begin{tabular}{llccccc}")
+    L.append("\\multicolumn{7}{@{}l}{(b) Per-task scores} \\\\")
+    L.append("\\toprule")
+    L.append("Arm & $m$ & " + " & ".join(c for _, c in TASK_COLS) + " \\\\")
+    L.append("\\midrule")
+    for ri, (run, model) in enumerate(RUNS):
+        if ri:
+            L.append("\\midrule")
+        L.append(f"\\multicolumn{{7}}{{@{{}}l}}{{\\textit{{{model}}}}} \\\\")
+        for arm, lab, mm, run_of in TAB_R3:
+            if run_of == "second":        # reference arms: per-task scores in tab:app_e2e_breakdown (b)
+                continue
+            a = res["models"][model]["arms"][arm]
+            L.append(f"{lab} & {mm} & " + " & ".join(f"${u3(a['task'][t])}$" for t, _ in TASK_COLS) + " \\\\")
+            if arm == "fixed_drop_71/256":
+                L.append("\\addlinespace")
+    L.append("\\bottomrule")
+    L.append("\\end{tabular}}")
+    L.append("\\end{table}")
+    L.append("")
+    # ---- table B: remainder minus drop at m = N/4
+    L.append("\\begin{table}[t]")
+    L.append("\\centering")
+    L.append("\\caption{\\textbf{Zero-order remainder minus drop at $m = N/4$} (registered runs). Each row pairs the "
+             "arm that keeps the remainder with an arm that drops the keys outside the exact set, either at the same "
+             "$m$ or at $m = 71N/256$, which spends on exact keys the multiply-accumulates of the remainder (equal "
+             "MACs). $\\Delta$ E4 is the registered endpoint and $\\Delta$ E5 the five-task total, both with 95\\% "
+             "intervals (2000 bootstrap resamples within task); Same counts the inputs, of 200, on which both arms "
+             "generate the same text; $\\mathrm{rel}_q$ gives both arms (remainder / drop), and Lower counts the "
+             "inputs on which the remainder arm has the lower question-row error. The interaction is "
+             "$(\\text{4 anchors} - \\text{1 anchor}) \\times (\\text{remainder} - \\text{drop})$.}")
+    L.append("\\label{tab:app_e2e_drop_n4}")
+    L.append("\\vspace{1mm}")
+    L.append("\\resizebox{\\linewidth}{!}{%")
+    L.append("\\begin{tabular}{llccccc}")
+    L.append("\\toprule")
+    L.append("Model & Comparison & $\\Delta$ E4 [95\\% CI] & $\\Delta$ E5 [95\\% CI] & Same & $\\mathrm{rel}_q$ & Lower \\\\")
+    L.append("\\midrule")
+    for ri, (run, model) in enumerate(RUNS):
+        if ri:
+            L.append("\\midrule")
+        m = res["models"][model]
+        first = True
+        for key, lab, a, b, _ in RVD:
+            r = m["rvd"][key]
+            d4, d5 = r["E4"], r["E5"]
+            L.append(f"{model if first else ''} & {lab} & {sc3_ci(d4['diff'], d4['lo'], d4['hi'])} & "
+                     f"{sc3_ci(d5['diff'], d5['lo'], d5['hi'])} & {d5['same_gen']} & "
+                     f"${u3(r['rel_q_a'])}$ / ${u3(r['rel_q_b'])}$ & {r['rel_q_lower_count']} \\\\")
+            first = False
+        for key, lab in (("same_m", "interaction, same $m$"), ("same_mac", "interaction, equal MACs")):
+            it = m["interaction"][key]
+            L.append(f" & {lab} & {sc3_ci(it['E4']['diff'], it['E4']['lo'], it['E4']['hi'])} & "
+                     f"{sc3_ci(it['E5']['diff'], it['E5']['lo'], it['E5']['hi'])} & -- & -- & -- \\\\")
+    L.append("\\bottomrule")
+    L.append("\\end{tabular}%")
+    L.append("}")
+    L.append("\\end{table}")
+    L.append("")
+    # ---- table C: causal selectors
+    L.append("\\begin{table}[t]")
+    L.append("\\centering")
+    L.append("\\caption{\\textbf{Strictly causal selectors} (registered run; all at the key-pair cost of the four-anchor "
+             "arm, .393, except the 8-query blocks at .392). Against exact attention on the registered endpoint E4 with its 95\\% interval, whose lower end is "
+             "the one-sided 97.5\\% lower bound compared with the margin of $-.050$, and the non-inferiority $p$ value; "
+             "against the look-ahead four-anchor arm on the five-task total (E5); and the part of the single-anchor "
+             "loss that the arm recovers, arm minus one anchor over exact minus one anchor, in points (E5; E4). "
+             "The primary comparison is the progressive arm against exact attention, with Holm's correction across "
+             "the two models; the previous-block and $11N/32$ arms form a secondary family per model, also with Holm's "
+             "correction; the 8-query-block arm ran only because the primary comparison failed and is descriptive.}")
+    L.append("\\label{tab:app_e2e_causal}")
+    L.append("\\vspace{1mm}")
+    L.append("\\resizebox{\\linewidth}{!}{%")
+    L.append("\\begin{tabular}{llcccc}")
+    L.append("\\toprule")
+    L.append("Model & Arm & $-$ exact, E4 [95\\% CI] & $p_{\\mathrm{ni}}$ & $-$ 4 anchors$^{\\dagger}$, E5 [95\\% CI] & Recovered (E5; E4) \\\\")
+    L.append("\\midrule")
+    for ri, (run, model) in enumerate(RUNS):
+        if ri:
+            L.append("\\midrule")
+        m = res["models"][model]
+        for i, (arm, lab) in enumerate(CAUSAL):
+            a = m["arms"][arm]
+            c = m["causal"][arm]
+            d4 = a["vs_exact_E4"]
+            v = c["vs_a4_E5"]
+            r5, r4 = c["recovered_E5"], c["recovered_E4"]
+            L.append(f"{model if i == 0 else ''} & {lab} & {sc3_ci(d4['diff'], d4['lo'], d4['hi'])} & "
+                     f"${d4['p_ni']:.3f}$".replace("$0.", "$.") + f" & {sc3_ci(v['diff'], v['lo'], v['hi'])} & "
+                     f"${r5['X_points']:.1f}/{r5['Y_points']:.1f}$; ${r4['X_points']:.1f}/{r4['Y_points']:.1f}$ \\\\")
+    L.append("\\bottomrule")
+    L.append("\\end{tabular}%")
+    L.append("}")
+    L.append("\\end{table}")
+    return "\n".join(L) + "\n"
+
+
+# ----------------------------------------------------------------------------- numbers and claims
+def numbers_and_claims(res):
+    """key -> dict(value, text); claims: file + exact snippet that must be in the tex."""
+    N, C = {}, []
+
+    def add(key, value, text, files, source):
+        N[key] = dict(value=value, text=text, source=source)
+        for f in files:
+            C.append(dict(id=key, file=f, snippet=text))
+
+    Ll, Qw = res["models"]["Llama-3.2-3B"], res["models"]["Qwen3-8B-Base"]
+    S33 = "results/round1/S33/s33_analysis.json (recomputed from unit JSONs by s51_numbers.py)"
+    S32 = "results/round1/S32/s32_stats.json (recomputed from unit JSONs by s51_numbers.py)"
+    E4 = lambda m, arm: m["arms"][arm]["vs_exact_E4"]
+    # ---- S33 primary comparison (E4) and fallback sentence (E5)
+    pl, pq = E4(Ll, "fixed_mean_1/4@prog4"), E4(Qw, "fixed_mean_1/4@prog4")
+    add("s33.primary.llama", [pl["diff"], pl["lo"], pl["hi"]], pts_ci(pl["diff"], pl["lo"], pl["hi"]) + " points",
+        ["tex/e2e.tex", "tex/appendix.tex"], S33)
+    add("s33.primary.qwen", [pq["diff"], pq["lo"], pq["hi"]], pts_ci(pq["diff"], pq["lo"], pq["hi"]) + " points",
+        ["tex/e2e.tex", "tex/appendix.tex"], S33)
+    add("s33.min_margin", [-pl["lb97_5"], -pq["lb97_5"]],
+        f"would pass only margins above {-100 * pl['lb97_5']:.1f} and {-100 * pq['lb97_5']:.1f} points", ["tex/e2e.tex"], S33)
+    rl = Ll["causal"]["fixed_mean_1/4@prog4"]["recovered_E5"]
+    rq = Qw["causal"]["fixed_mean_1/4@prog4"]["recovered_E5"]
+    add("s33.recovered.E5", [rl, rq],
+        f"recovers {rl['X_points']:.1f} of the {rl['Y_points']:.1f}-point single-anchor loss on Llama-3.2-3B and "
+        f"{rq['X_points']:.1f} of the {rq['Y_points']:.1f}-point loss on Qwen3-8B-Base", ["tex/e2e.tex"], S33)
+    add("s33.recovered.short", [rl["X_points"], rq["X_points"]],
+        f"recovers {rl['X_points']:.1f} and {rq['X_points']:.1f} of", ["tex/abstract.tex", "tex/intro.tex", "tex/conclusion.tex"], S33)
+    r4l = Ll["causal"]["fixed_mean_1/4@prog4"]["recovered_E4"]
+    r4q = Qw["causal"]["fixed_mean_1/4@prog4"]["recovered_E4"]
+    add("s33.recovered.E4", [r4l, r4q],
+        f"{r4l['X_points']:.1f} of {r4l['Y_points']:.1f} and {r4q['X_points']:.1f} of {r4q['Y_points']:.1f} points",
+        ["tex/appendix.tex"], S33)
+    vl, vq = Ll["causal"]["fixed_mean_1/4@prog4"]["vs_a4_E5"], Qw["causal"]["fixed_mean_1/4@prog4"]["vs_a4_E5"]
+    add("s33.vs_a4.E5", [vl, vq],
+        f"by {-100 * vl['diff']:.1f} and {-100 * vq['diff']:.1f} points on the five-task total (95\\% intervals "
+        f"[{pts(vl['lo'])}, {pts(vl['hi'])}] and [{pts(vq['lo'])}, {pts(vq['hi'])}])", ["tex/e2e.tex"], S33)
+    kl, kq = Ll["causal"]["fixed_mean_1/4@prog4"]["vs_a4_E4"], Qw["causal"]["fixed_mean_1/4@prog4"]["vs_a4_E4"]
+    add("s33.vs_a4.E4", [kl, kq],
+        f"{pts_ci(kl['diff'], kl['lo'], kl['hi'])} and {pts_ci(kq['diff'], kq['lo'], kq['hi'])} points",
+        ["tex/appendix.tex"], S33)
+    nl, nq = Ll["niah"], Qw["niah"]
+    add("s33.niah", [nl, nq], f"{z3(nl['prog'])} against {z3(nl['a4'])} and {z3(nq['prog'])} against {z3(nq['a4'])}",
+        ["tex/e2e.tex"], S33)
+    ql = Ll["arms"]["fixed_mean_1/4@prog4"]["rel_q"]
+    qq = Qw["arms"]["fixed_mean_1/4@prog4"]["rel_q"]
+    add("s33.relq", [ql, qq], f"{z3(ql)} and {z3(qq)}", ["tex/e2e.tex"], "unit JSONs, mean rel_question_mean")
+    pv = [Ll["arms"]["fixed_mean_1/4@prev4"]["vs_exact_E5"]["diff"] - Ll["arms"]["fixed_mean_1/4"]["vs_exact_E5"]["diff"],
+          Qw["arms"]["fixed_mean_1/4@prev4"]["vs_exact_E5"]["diff"] - Qw["arms"]["fixed_mean_1/4"]["vs_exact_E5"]["diff"]]
+    xl = Ll["causal"]["fixed_mean_1/4@prev4"]["recovered_E5"]["X_points"]
+    xq = Qw["causal"]["fixed_mean_1/4@prev4"]["recovered_E5"]["X_points"]
+    add("s33.prev4.recovered", [xl, xq], f"${xl:+.1f}$ and ${xq:+.1f}$ points", ["tex/appendix.tex"], S33)
+    xl = Ll["causal"]["fixed_mean_11/32"]["recovered_E5"]["X_points"]
+    xq = Qw["causal"]["fixed_mean_11/32"]["recovered_E5"]["X_points"]
+    add("s33.1132.recovered", [xl, xq], f"{xl:.1f} and {xq:.1f} points", ["tex/appendix.tex"], S33)
+    xl = Ll["causal"]["fixed_mean_13/64@b8"]["recovered_E5"]["X_points"]
+    xq = Qw["causal"]["fixed_mean_13/64@b8"]["recovered_E5"]["X_points"]
+    add("s33.b8.recovered", [xl, xq], f"{xl:.1f} and {xq:.1f} points", ["tex/appendix.tex"], S33)
+    add("s33.1132.niah", [Ll["arms"]["fixed_mean_11/32"]["task"]["niah"], Qw["arms"]["fixed_mean_11/32"]["task"]["niah"]],
+        f"${u3(Ll['arms']['fixed_mean_11/32']['task']['niah'])}$ and ${u3(Qw['arms']['fixed_mean_11/32']['task']['niah'])}$",
+        ["tex/appendix.tex"], "unit JSONs")
+    add("s33.b8.niah", [Ll["arms"]["fixed_mean_13/64@b8"]["task"]["niah"], Qw["arms"]["fixed_mean_13/64@b8"]["task"]["niah"]],
+        f"${u3(Ll['arms']['fixed_mean_13/64@b8']['task']['niah'])}$ and ${u3(Qw['arms']['fixed_mean_13/64@b8']['task']['niah'])}$",
+        ["tex/appendix.tex"], "unit JSONs")
+    hl, hq = Ll["s33_primary_holm"]["p_ni"], Qw["s33_primary_holm"]["p_ni"]
+    add("s33.p_ni", [hl, hq], f"$p_{{\\mathrm{{ni}}}} = {hl:.2f}$ and ${hq:.2f}$".replace("0.", "."), ["tex/appendix.tex"], S33)
+    # ---- S32 remainder minus drop at N/4 (E4, registered)
+    for key in ("a4_same_m", "a4_same_mac"):
+        a, b = Ll["rvd"][key]["E4"], Qw["rvd"][key]["E4"]
+        add(f"s32.{key}.E4", [a, b], f"{pts_ci(a['diff'], a['lo'], a['hi'])} and {pts_ci(b['diff'], b['lo'], b['hi'])} points",
+            ["tex/e2e.tex"], S32)
+    a, b = Ll["rvd"]["a4_same_m"], Qw["rvd"]["a4_same_m"]
+    add("s32.relq.same_m", [a["rel_q_a"], a["rel_q_b"], b["rel_q_a"], b["rel_q_b"]],
+        f"from {z3(a['rel_q_b'])} to {z3(a['rel_q_a'])} and from {z3(b['rel_q_b'])} to {z3(b['rel_q_a'])}",
+        ["tex/e2e.tex"], S32)
+    if not (a["rel_q_lower_count"] == 200 and b["rel_q_lower_count"] == 200):
+        raise AssertionError("same-m rel_q not lower on every input")
+    c = Qw["rvd"]["a4_same_mac"]
+    add("s32.relq.same_mac.qwen", [c["rel_q_b"], c["rel_q_a"]], f"{c['rel_q_b']:.4f} against {c['rel_q_a']:.4f}",
+        ["tex/e2e.tex"], S32)
+    add("s32.relq.same_mac.qwen.count", c["rel_q_lower_count"], f"{c['rel_q_lower_count']} of the 200 inputs",
+        ["tex/appendix.tex"], S32)
+    for key in ("a1_same_m", "a1_same_mac"):
+        a, b = Ll["rvd"][key]["E4"], Qw["rvd"][key]["E4"]
+        add(f"s32.{key}.E4", [a, b], f"{pts_ci(a['diff'], a['lo'], a['hi'])} and {pts_ci(b['diff'], b['lo'], b['hi'])} points",
+            ["tex/appendix.tex"], S32)
+    a, b = Ll["interaction"]["same_m"]["E4"], Qw["interaction"]["same_m"]["E4"]
+    add("s32.interaction.same_m.E4", [a, b], f"{pts_ci(a['diff'], a['lo'], a['hi'])} and {pts_ci(b['diff'], b['lo'], b['hi'])} points",
+        ["tex/appendix.tex"], S32)
+    for key in ("a4_same_m", "a4_same_mac"):
+        a, b = Ll["rvd"][key]["E5"], Qw["rvd"][key]["E5"]
+        add(f"s32.{key}.E5", [a, b], f"{pts_ci(a['diff'], a['lo'], a['hi'])} and {pts_ci(b['diff'], b['lo'], b['hi'])} points",
+            ["tex/appendix.tex"], S32)
+    # ---- causality: real models (S33 0b) and S15 tests
+    cs = res["causality"]
+    rs = cs["real_summary"]
+    add("leak.l0.median", [rs["l0_attn_median_min"], rs["l0_attn_median_max"]],
+        f"median of {100 * rs['l0_attn_median_min']:.0f} to {100 * rs['l0_attn_median_max']:.0f}\\% of their norm",
+        ["tex/e2e.tex"], "results/e2e_r3/causality_tests.json real_model")
+    add("leak.kv.median", [rs["kv_median_min"], rs["kv_median_max"]],
+        f"median of {100 * rs['kv_median_min']:.0f} to {100 * rs['kv_median_max']:.0f}\\%",
+        ["tex/e2e.tex"], "results/e2e_r3/causality_tests.json real_model")
+    lm = rs["l0_attn_max"]
+    add("leak.l0.max", lm, f"up to {100 * lm['Llama-3.2-3B']:.0f}\\% and {100 * lm['Qwen3-8B-Base']:.0f}\\%",
+        ["tex/e2e.tex", "tex/appendix.tex"], "results/e2e_r3/causality_tests.json real_model")
+    km = rs["kv_max"]
+    add("leak.kv.max", km, f"up to {100 * km['Llama-3.2-3B']:.0f}\\% and {100 * km['Qwen3-8B-Base']:.0f}\\%",
+        ["tex/appendix.tex"], "results/e2e_r3/causality_tests.json real_model")
+    add("leak.row0.later", [rs["row0_attn_later_max"], rs["row0_kv_later_max"]],
+        f"{100 * rs['row0_attn_later_max']:.0f}\\% for the attention output and {100 * rs['row0_kv_later_max']:.0f}\\% for the keys and values",
+        ["tex/appendix.tex"], "results/e2e_r3/causality_tests.json real_model")
+    r0 = cs["row0"]
+    add("row0.rel", r0["zero_order_rel_max"], f"${r0['zero_order_rel_max'] * 1e7:.0f} \\times 10^{{-7}}$",
+        ["tex/appendix.tex"], "results/round1/S51/row0_tolerance.json")
+    add("row0.drop", r0["drop_rel_max"], f"{100 * r0['drop_rel_max']:.0f}\\%", ["tex/appendix.tex"],
+        "results/round1/S51/row0_tolerance.json")
+    sl = cs["single_layer"]
+    add("sl.counts", [sl["n_causal_configs"], sl["cases_per_causal_config"]],
+        f"{sl['n_causal_configs']} causal configurations", ["tex/appendix.tex"], "results/e2e_r3/causality_tests.json single_layer")
+    add("sl.cases", sl["cases_per_causal_config"], f"{sl['cases_per_causal_config'][0]} perturbations each",
+        ["tex/appendix.tex"], "results/e2e_r3/causality_tests.json single_layer")
+    tm = cs["tiny_models"]
+    add("tiny.min_changed", tm["lookahead_min_changed"], f"at least {tm['lookahead_min_changed']} of",
+        ["tex/appendix.tex"], "results/e2e_r3/causality_tests.json model_level")
+    s19 = res["s19_cross_pod"]
+    if not (s19["passed"] and set(s19["c_exact"].values()) == {20} and set(s19["d_a4"].values()) == {20}):
+        raise AssertionError("S19 cross-pod smoke did not pass as assumed")
+    add("s19.exact_a4", [s19["c_exact"], s19["d_a4"]], "20 of 20", ["tex/appendix.tex"], "results/round1/S19/acceptance.json")
+    n1 = sum(s19["a1"].values())
+    add("s19.a1", s19["a1"], f"{n1} of 40", ["tex/appendix.tex"], "results/round1/S19/acceptance.json")
+    rr = res["reruns"]
+    add("rerun.units", rr, f"{rr['n_units']} rerun archived units", ["tex/appendix.tex"],
+        "results/round1/S32/podcheck.json, results/round1/S33/r3_regress.json")
+    if rr["n_units"] - rr["same_gen"] != 1 or not rr["cost_relq_identical"]:
+        raise AssertionError("rerun summary changed: 'all but one' no longer holds")
+    add("vt.exact", [Ll["arms"]["exact"]["task"]["vt"], Qw["arms"]["exact"]["task"]["vt"]],
+        f"${u3(Ll['arms']['exact']['task']['vt'])}$ and ${u3(Qw['arms']['exact']['task']['vt'])}$ on it",
+        ["tex/appendix.tex"], "unit JSONs (exact arm)")
+    ncs = {mo: len(md["causal_arms"]) - 1 for mo, md in cs["real_models"].items()}
+    if set(ncs.values()) != {3} or not rs["causal_bit_identical"]:
+        raise AssertionError(f"real-model causal selectors: {ncs}")
+    add("leak.causal3", ncs, "exact attention and three strictly causal selectors", ["tex/e2e.tex"],
+        "results/e2e_r3/causality_tests.json real_model (exact + fixed_mean_1/4, @prev4, @prog4)")
+    dq = Qw["drop_more_keys_E5"]
+    add("s32.drop_more_keys.qwen", dq, pts_ci(dq["diff"], dq["lo"], dq["hi"]) + " points", ["tex/appendix.tex"],
+        "results/round1/S32/s32_stats.json drop_1_4_a4_vs_71_256_a4 (descriptive, not registered)")
+    return N, C
+
+
+# ----------------------------------------------------------------------------- tex helpers
+PLACEHOLDERS = [  # sentences the plan says must be replaced (S51 review2 amendment, block A (3) and B (6))
+    ("tex/e2e.tex", "does not show how much the remainder adds to the task score"),
+    ("tex/intro.tex", "does not isolate what the zero-order remainder adds"),
+    ("tex/e2e.tex", "we have not tested a strictly causal multi-row selector end to end"),
+    ("tex/e2e.tex", "separates the two selectors but not the contribution of the remainder."),
+]
+BANNED = [  # wording that would call the look-ahead arm strictly causal or a drop-in replacement
+    r"four-anchor (selector|arm)[^.]{0,80}\bis (strictly )?causal",
+    r"look-?ahead[^.]{0,60}\bstrictly causal\b(?! replacement for)",
+    r"drop-in replacement", r"plug-and-play", r"plug-in replacement",
+    r"near-exact", r"within a few points",
+]
+
+
+def block_of(text, begin, end):
+    i, j = text.find(begin), text.find(end)
+    if i < 0 or j < 0 or j < i:
+        return None
+    return text[i + len(begin) + 1:j]
+
+
+def apply_tex(repo, tables):
+    for key, (rel, begin, end) in MARK.items():
+        path = os.path.join(repo, rel)
+        text = open(path, encoding="utf-8").read()
+        i, j = text.find(begin), text.find(end)
+        if i < 0 or j < 0:
+            raise SystemExit(f"markers for {key} missing in {rel}; insert '{begin}' ... '{end}' first")
+        text = text[:i + len(begin)] + "\n" + tables[key] + text[j:]
+        open(path, "w", encoding="utf-8").write(text)
+        print(f"applied {key} -> {rel}")
+
+
+def check_tex(repo, tables, claims):
+    ok = True
+    tex = {}
+    for p in sorted(glob.glob(os.path.join(repo, "tex", "*.tex"))):
+        tex[os.path.relpath(p, repo)] = open(p, encoding="utf-8").read()
+    norm = {k: re.sub(r"\s+", " ", v) for k, v in tex.items()}
+    n_ok = 0
+    for c in claims:
+        if c["snippet"] in norm.get(c["file"], ""):
+            n_ok += 1
+        else:
+            ok = False
+            print(f"MISSING claim {c['id']} in {c['file']}: {c['snippet']}")
+    print(f"claims: {n_ok}/{len(claims)} found")
+    for key, (rel, begin, end) in MARK.items():
+        b = block_of(tex[rel], begin, end)
+        if b != tables[key]:
+            ok = False
+            print(f"block {key} in {rel} differs from the generated table (run --apply-tex)")
+        else:
+            print(f"block {key} in {rel}: identical to the generated table")
+    for rel, s in PLACEHOLDERS:
+        if s in norm[rel]:
+            ok = False
+            print(f"placeholder still present in {rel}: {s}")
+    print(f"placeholders: {len(PLACEHOLDERS)} checked")
+    for rel, t in norm.items():
+        for pat in BANNED:
+            for mm in re.finditer(pat, t, flags=re.I):
+                ok = False
+                print(f"banned wording in {rel}: ...{t[max(0, mm.start() - 60):mm.end() + 40]}...")
+    print("banned wording: checked")
+    return ok
+
+
+def write_md(res, N, path):
+    L = ["# S51 numbers (generated by code/round1/S51/s51_numbers.py)", "",
+         "Every number S51 writes into the paper, with the exact value and its source. Points = 0.01 of the task score. "
+         "E4 = registered endpoint (FWE, NIAH, HotpotQA, 2WikiMQA; VT left out); E5 = five-task total. Intervals: "
+         "stratified paired bootstrap, seed 20260726, B = 2000 (fd_anchor_pertask / prereg_analysis).", "",
+         "| key | text in the paper | exact value | source |", "|---|---|---|---|"]
+    for k, v in N.items():
+        val = json.dumps(v["value"], default=float)
+        if len(val) > 300:
+            val = val[:300] + "..."
+        L.append(f"| {k} | {v['text'].replace('|', '/')} | {val.replace('|', '/')} | {v['source']} |")
+    L += ["", "## Arms (E5 total, cost, rel_q; paired difference against exact, E5 and E4)", "",
+          "| model | arm | total | E4 total | cost | rel_q | vs exact E5 [95% CI] | vs exact E4 [95% CI] | lb97.5 E4 |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for model, m in res["models"].items():
+        for arm, a in m["arms"].items():
+            if arm == "exact":
+                L.append(f"| {model} | {arm} | {a['total']:.4f} | {a['total_E4']:.4f} | {a['cost']:.4f} | - | - | - | - |")
+                continue
+            d5, d4 = a["vs_exact_E5"], a["vs_exact_E4"]
+            L.append(f"| {model} | {arm} | {a['total']:.4f} | {a['total_E4']:.4f} | {a['cost']:.4f} | {a['rel_q']:.4f} | "
+                     f"{d5['diff']:+.4f} [{d5['lo']:+.4f}, {d5['hi']:+.4f}] | {d4['diff']:+.4f} [{d4['lo']:+.4f}, {d4['hi']:+.4f}] | {d4['lb97_5']:+.4f} |")
+    L += ["", "## Cross-checks against the archived S32/S33 outputs", ""] + [f"- {c}" for c in res["checks"]]
+    open(path, "w", encoding="utf-8").write("\n".join(L) + "\n")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo", default=REPO_DEFAULT)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--apply-tex", action="store_true")
+    ap.add_argument("--check-tex", action="store_true")
+    args = ap.parse_args(argv)
+    repo = os.path.abspath(args.repo)
+    os.makedirs(args.out, exist_ok=True)
+    res = compute(repo)
+    tables = dict(tab_e2e=tab_e2e(res), tab_app_e2e_r3=tab_app(res))
+    N, C = numbers_and_claims(res)
+    res_out = dict(step="S51", generated_by="code/round1/S51/s51_numbers.py", numbers=N, results=res)
+    with open(os.path.join(args.out, "s51_numbers.json"), "w", encoding="utf-8") as fh:
+        json.dump(res_out, fh, indent=1, sort_keys=True, default=float)
+        fh.write("\n")
+    with open(os.path.join(args.out, "claims.json"), "w", encoding="utf-8") as fh:
+        json.dump(C, fh, indent=1)
+        fh.write("\n")
+    write_md(res, N, os.path.join(args.out, "s51_numbers.md"))
+    for k, t in tables.items():
+        open(os.path.join(args.out, f"{k}.tex"), "w", encoding="utf-8").write(t)
+    print(f"numbers: {len(N)}; claims: {len(C)}; cross-checks: {len(res['checks'])}")
+    rc = 0
+    if args.apply_tex:
+        apply_tex(repo, tables)
+    if args.check_tex:
+        rc = 0 if check_tex(repo, tables, C) else 1
+        print("check-tex:", "PASS" if rc == 0 else "FAIL")
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

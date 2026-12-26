@@ -1,0 +1,18 @@
+# Fallback environment for the fresh_struct pod when the pinned image
+#   runpod/pytorch:1.2.0-rc.162-cu1281-torch2130-ubuntu2204-cluster
+# is no longer offered. Versions = the `versions` recorded on the archived pods (S36 gpu_ledger: python 3.12.13,
+# torch 2.13.0+cu129, transformers 4.57.6, huggingface-hub 0.36.2, numpy 2.5.2). Needs Python 3.12 and an NVIDIA
+# driver that runs CUDA 12.9 wheels (the archived pods had 570.124.06 and 580.126.20).
+# Checked from this server on 2026-11-11: torch 2.13.0+cu129 is listed on download.pytorch.org/whl/cu129;
+# numpy 2.5.2, transformers 4.57.6, huggingface-hub 0.36.2 are on PyPI; the non-torch pins were installed into a
+# Python 3.12 venv here and the fresh_struct CPU tests pass with them (results/rebuttal/fresh_struct/tests/).
+--extra-index-url https://download.pytorch.org/whl/cu129
+torch==2.13.0+cu129
+transformers==4.57.6
+huggingface-hub==0.36.2
+tokenizers==0.22.2
+numpy==2.5.2
+scipy
+scikit-learn
+sentencepiece
+protobuf

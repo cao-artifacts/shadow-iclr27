@@ -1,0 +1,168 @@
+{
+ "analysis": {
+  "descriptive": [
+   "each arm - exact and each arm - fixed_mean_1/4@a4: E4 and E5 (ci95, lb97.5), per task",
+   "quoka_drop_1/4 - fixed_drop_1/4@a4 (S32 units), same selector contrast without remainder",
+   "remainder effect quoka_mean_1/4 - quoka_drop_1/4 next to S32's fixed_mean_1/4@a4 - fixed_drop_1/4@a4",
+   "fixed_rk16off_1/4@a4 - fixed_mean_1/4@a4 (ResKV-style remainder vs zero-order, same selector)",
+   "rel_q paired differences (S08 pair), same generated text counts",
+   "cost_frac per unit vs the S09/S72 closed form (code/round1/S57/cost_table.py prefill)"
+  ],
+  "missing": "17a sec. 4.4 (validation.passed per unit; <= 2 reruns on the same pod; dropped inputs leave every arm of the comparison; > 2% dropped -> descriptive only)",
+  "primary": "per model: endpoint(fixed_mean_1/4@a4 - quoka_mean_1/4, E4 = PRIMARY_TASKS_DEV, delta = .05, seed 20260726, B = 2000) -> tost_branch; two models judged separately, no cross-model correction (17b 1.3); branch order (c) lo95 > 0, (d) hi95 < 0, (a) TOST 90% CI within (-delta, +delta), (b) otherwise; 'on par' / 'matches' only when TOST holds",
+  "tools": "code/round1/S18/prereg_analysis.py (endpoint, tost_branch); code/anchor/fd_anchor_pertask.py (pair, pertask)"
+ },
+ "analysis_code": {
+  "fd_anchor_pertask.py": {
+   "path": "code/anchor/fd_anchor_pertask.py",
+   "sha256": "7710967316444147d5719fda06698f08c37bc2399da6578161ba73f991d90fcb"
+  },
+  "prereg_analysis.py": {
+   "path": "code/round1/S18/prereg_analysis.py",
+   "sha256": "714e38e8e65e3dfb540ffd994e3f44993bea02d36d263ebda41c4ae041d76356"
+  }
+ },
+ "arms": {
+  "conditional_best_remainder_arm3": {
+   "recomputed_with": "prereg_analysis.s60_best_remainder_trigger (sha in analysis_code)",
+   "registered_trigger": {
+    "per_remainder": {
+     "moment1_tilted": false,
+     "moment1_untilted": false,
+     "reskv_r16": false,
+     "reskv_r16_gate_off": false,
+     "reskv_r4": false,
+     "reskv_r4_gate_off": false
+    },
+    "remainder": null,
+    "run_arm_3": false
+   },
+   "registered_trigger_input": {
+    "key": "judgments.s60_trigger (S47 per-block rows; ResKV r=16 cost 1.127 > 1.10 x .392)",
+    "path": "results/round1/S47/aggregate.json",
+    "sha256": "830149fbc30c772a7e43e2ec6363b2b5ee020a57bfa29177af6848ce14085c84"
+   },
+   "run_as_registered_arm3": false,
+   "whatif_prefix_port": {
+    "key": "s60_trigger_whatif_prefix_port",
+    "note": "what-if only (S57 sec. 4.3): the same registered rule applied to the prefix-fit port that the end-to-end arm actually runs satisfies all three conditions for rkp16off (19.4% / 20.3%, cost .3949 <= 1.10 x .3920).  This is NOT the registered trigger result, which stays false.",
+    "path": "results/round1/S57/prefix_rk_aggregate.json",
+    "result": {
+     "per_remainder": {
+      "rkp16": false,
+      "rkp16off": true,
+      "rkp4off": true
+     },
+     "remainder": "rkp16off",
+     "run_arm_3": true
+    },
+    "sha256": "e18928f3b6b314b5d88eb2032c3b48571aeff64e82b5313d801c76d222f5fc3f"
+   }
+  },
+  "conditional_own_topk_drop_1_4": {
+   "inputs_sha256": {
+    "docs/planning/decisions_round1.md": "563c8ea2d664ed72a8fd8962544635e613210946e8d0337df055a13e79e5ae6f",
+    "results/round1/S48/oracle_check.json": "1ad127646e61747ffdae9f63d826554ee3d77ecb16d3f11e0daaa92343257dfe"
+   },
+   "reason": "17b 1.4: runs only if S48 decides to show the oracle row; S48 decided not to show it (docs/planning/decisions_round1.md sec. 7, 'superseded by S60'); S57 did not implement it.",
+   "run": false
+  },
+  "descriptive_reskv_style": {
+   "arm": "fixed_rk16off_1/4@a4",
+   "basis": "docs/planning/decisions_round1.md sec. 6.2 (main-agent execution decision under the user's instruction of 2026-09-25 05:00 UTC, written before this step): S57/S60 keep the QuoKA-style and the ResKV-style arm.  Run as a descriptive external baseline only: it is not the registered conditional arm (3) (whose registered trigger is false), enters no judgment branch, and is reported with the 17b sec. 1.5 descriptives (vs exact and vs fixed_mean_1/4@a4, E4 and E5).",
+   "decisions_sha256": "563c8ea2d664ed72a8fd8962544635e613210946e8d0337df055a13e79e5ae6f",
+   "definition": "ResKV-style remainder, our reimplementation adapted to prefill blocks (S57, baseline_specs 11.5): r = 16 k-means cluster entries of the unselected history, prefix fit on the first 2048 keys (earlier blocks refit on their own history), new keys assigned to the nearest centre, per-cluster running sums minus the exact set H; gate off; selector @a4 at m = s_b/4. Key-pair cost .39493 at N = 16384 (e2e mean .4143 / .4128).",
+   "run": true
+  },
+  "inputs": "data/wl/<run> (frozen; the e2e_r2 inputs, input_sha256 checked per unit)",
+  "models": [
+   "fd_llama3b_16k",
+   "fd_qwen8b_16k"
+  ],
+  "n_inputs_per_model": 200,
+  "not_run": [
+   "fixed_m1u_1/4@a4 (MomentKV-style; not required by decisions 6.2; key-pair cost .891)",
+   "own_topk_drop_1/4 (see above)"
+  ],
+  "registered_P1": [
+   "quoka_mean_1/4",
+   "quoka_drop_1/4"
+  ],
+  "registered_P1_note": "17b 1.1: per (query head, block) representative rows = q_0 + the 3 rows least similar (cosine) to the block-mean query; cosine key scores, max over the 4 rows, top m_b = max(1, round(s_b/4)); remainder as fixed_mean_1/4@a4 (tilted at q_0).  Cost within 1% of the @a4 arm of the same remainder (closed form +0.049% / +0.051% at N=16384; <= +0.20% on each of the 400 inputs, results/round1/S57/cost_table.json)."
+ },
+ "authority": "confirmed by the author delegation of 2026-09-25 (17b; decisions_round1.md sec. 1.2, 6.2, 7)",
+ "code_note": "S57 files: every r2 / S15 / S73 arm is torch.equal to the frozen r3 (S73) version (code/round1/S57/frozen_r3_s73/, results/round1/S57/golden_r3_s73.json); the r3 files bound by S33/S34/S55 are not used or modified.",
+ "code_sha256": {
+  "anchor_gate_r3b.py": "5d7fccb6c98b753f47cd11d65feccb5cd77d87156b7954bd8711039ab3cab056",
+  "fd_anchor_run_r3b.py": "014f76fe9c29ee6126e621f3f71fe91a2db34781b0abce87784ade75b042ebf6",
+  "fetch.sh": "83f68d99e5ffc9fb98f2b3fd191029a41c077e1bf0227879484f0035db796183",
+  "fulldepth.py": "2e52f0f13ea7a893353c6d15f7f6c9d07edffa31c5a6ced7e5da99d2178a0992",
+  "fulldepth_models.py": "dabbc95111c2f3c9c906734d14f5c2517083d2aaf1981dcd8d6b7cdfdbb37be7",
+  "make_upload.sh": "2f5b4493c3a5ae8f2d3a21026617ccfd61015d55ee003aab1c11e7f3d1facba7",
+  "pod_prep.sh": "cff51049f767931e5edfbe87cd90fcd60b37859b40d59f68442718e3a99c912d",
+  "predictor_e2e.json": "1ddad469406c848676a3a8278ce2f71c6d811f044cde183270f0c390c0294d46",
+  "run_s60.sh": "621e2d772609bcd24accb87a17fe1d2c2d1f18804d7c605a6112cf596bfe7347",
+  "write_binding.py": "0774c18ddf49681fcad792daa320c9bf835b550ad1e02d258199015a7c6e8c13"
+ },
+ "first_gpu_gate": {
+  "on_failure": "stop before the main phase for that arm and report",
+  "what": "S57 hand-off: every new arm on 2 inputs of 16K tokens per model (niah_0, niah_1; --tasks niah --limit 2) before the main phase; gpu_memory.peak_allocated_bytes must be < 70 GB (70e9 bytes); timing.total_s recorded.  Gate units are kept apart (results/round1/S60/podcheck_units/gate/) and never enter the analysis."
+ },
+ "gpu": {
+  "cap_gpu_h": 12.75,
+  "cap_rule": "1.5 x plan estimate 8.5 GPU-h, pod-hours x GPUs while held",
+  "never_stop_or_terminate": true,
+  "pool": "code/round1/podpool.py acquire --step S60 (H100 only; S19 note: new arms preferably on H100)"
+ },
+ "kind": "17b sec. 5 binding record (S60)",
+ "notes": {
+  "17a": {
+   "path": "docs/research_notes/17a_e2e_preregistration.md",
+   "sha256": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180"
+  },
+  "17b": {
+   "path": "docs/research_notes/17b_baseline_addendum.md",
+   "sha256": "0c9f4f1b50d023e6c9a8494b9eff8ff61c224911905bf215024ff3f8d8ad8194"
+  }
+ },
+ "outputs": {
+  "pod_checks": "results/round1/S60/podcheck_units/{gate,regress}/<run>/",
+  "stats": "results/round1/S60/",
+  "units": "results/e2e_r3/<run>/<seq>.{quoka_mean_1-4,quoka_drop_1-4,fixed_rk16off_1-4_a4}.json"
+ },
+ "prereg": {
+  "analysis_code": {
+   "fd_anchor_pertask.py": {
+    "path": "code/anchor/fd_anchor_pertask.py",
+    "sha256": "7710967316444147d5719fda06698f08c37bc2399da6578161ba73f991d90fcb"
+   },
+   "prereg_analysis.py": {
+    "path": "code/round1/S18/prereg_analysis.py",
+    "sha256": "714e38e8e65e3dfb540ffd994e3f44993bea02d36d263ebda41c4ae041d76356"
+   }
+  },
+  "authority": "confirmed by the author delegation of 2026-09-25",
+  "notes": {
+   "17a": {
+    "path": "docs/research_notes/17a_e2e_preregistration.md",
+    "sha256": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180"
+   },
+   "17b": {
+    "path": "docs/research_notes/17b_baseline_addendum.md",
+    "sha256": "0c9f4f1b50d023e6c9a8494b9eff8ff61c224911905bf215024ff3f8d8ad8194"
+   }
+  },
+  "registered_utc": "2026-09-25T02:51:44Z",
+  "stamped_utc": "2026-09-25T07:45:02Z",
+  "step": "S60"
+ },
+ "reference_units": {
+  "a4": "results/e2e_r2/<run>/*.fixed_mean_1-4_a4.json",
+  "exact": "results/e2e_r2/<run>/*.exact.json",
+  "fixed_drop_1_4_a4": "results/e2e_r3/<run>/*.fixed_drop_1-4_a4.json (S32 units; r3 setup, H100)",
+  "rule": "17b 1.2: the arms of the paper (fixed_mean_1/4@a4) and exact are the e2e_r2 units, provided that on every pod used by S60 the archived arm fixed_mean_1/4@a4, run with the r3b runner on the 40 S19 smoke inputs (20 per model), meets the S19 standard: >= 19/20 identical pred per model, cost_frac identical, |d rel_question_mean| <= .002 (and input_sha256 equal, validation.passed).  If a pod fails, exact, fixed_mean_1/4@a4 and fixed_drop_1/4@a4 are rerun in r3b on that pod (phase 'ours', 200 per model) and the rerun units are the reference.  The choice depends only on this smoke and is recorded in results/round1/S60/reference_choice.json before any new-arm unit is analysed."
+ },
+ "rule": "Instantiates 17b; changes none of its rules.  Frozen before the first S60 unit (gate, regress, main); its sha256 is written into results/e2e_r3/PLAN.json runs.S60, code/runpod/ledger_r3_S60.json and, through --prereg, into provenance.prereg of every S60 unit.",
+ "step": "S60",
+ "written_utc": "2026-09-25T07:45:02Z"
+}

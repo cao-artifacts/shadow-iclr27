@@ -1,0 +1,1080 @@
+{
+ "schema": "cost_ledger/1",
+ "generated_by": "code/tools/cost_ledger.py",
+ "constants": {
+  "d": 128,
+  "d_v": 128,
+  "L": 32,
+  "r": 8,
+  "M_r": 45,
+  "dense_equiv_macs_per_key_pair": 256
+ },
+ "ledgers": {
+  "tight_mac": "multiply-accumulates of the matrix products per block (App. G list, eq:app_cost_ours); keys *_macs",
+  "key_pair": "anchor_gate.py account in key pairs (QK+AV of one query-key pair); times 2d = 256 it is 'dense-equivalent MACs' (keys *_dense_equiv_macs), never 'MACs'; keys *_key_pairs / *_frac"
+ },
+ "tab_app_cost": {
+  "caption_convention": "Mega-MACs per block of L=32 queries with N history keys (d=d_v=128, m=N/4), eq:app_cost_ours for 1 and 4 anchor rows; MAC ratio = gate/dense (tight ledger); key-pair ratio = anchor_gate.py account for a whole prefill of N tokens (frac=1/4)",
+  "rows": [
+   {
+    "N": 4096,
+    "m": 1024,
+    "dense_macs": 33689600,
+    "gate_macs_1_anchor_row": 9976864,
+    "gate_macs_4_anchor_rows": 11549728,
+    "mac_ratio_1_anchor_row": 0.29614076747720364,
+    "mac_ratio_4_anchor_rows": 0.34282769756838904,
+    "keypair_prefill_frac_1_anchor_row": 0.30265952983890654,
+    "keypair_prefill_frac_4_anchor_rows": 0.39565440413717357,
+    "latex": "4,096   &   33.7 M &  10.0 M &  11.5 M & .296 / .343 & .303 / .396 \\\\"
+   },
+   {
+    "N": 16384,
+    "m": 4096,
+    "dense_macs": 134352896,
+    "gate_macs_1_anchor_row": 39477280,
+    "gate_macs_4_anchor_rows": 45768736,
+    "mac_ratio_1_anchor_row": 0.2938327432852657,
+    "mac_ratio_4_anchor_rows": 0.3406605838998811,
+    "keypair_prefill_frac_1_anchor_row": 0.29841294438510835,
+    "keypair_prefill_frac_4_anchor_rows": 0.39197412839487333,
+    "latex": "16,384  &  134.4 M &  39.5 M &  45.8 M & .294 / .341 & .298 / .392 \\\\"
+   },
+   {
+    "N": 32768,
+    "m": 8192,
+    "dense_macs": 268570624,
+    "gate_macs_1_anchor_row": 78811168,
+    "gate_macs_4_anchor_rows": 91394080,
+    "mac_ratio_1_anchor_row": 0.29344671738931505,
+    "mac_ratio_4_anchor_rows": 0.3402981258292791,
+    "keypair_prefill_frac_1_anchor_row": 0.2977050289526687,
+    "keypair_prefill_frac_4_anchor_rows": 0.39136061807653577,
+    "latex": "32,768  &  268.6 M &  78.8 M &  91.4 M & .293 / .340 & .298 / .391 \\\\"
+   },
+   {
+    "N": 65536,
+    "m": 16384,
+    "dense_macs": 537006080,
+    "gate_macs_1_anchor_row": 157478944,
+    "gate_macs_4_anchor_rows": 182644768,
+    "mac_ratio_1_anchor_row": 0.2932535586934137,
+    "mac_ratio_4_anchor_rows": 0.34011675994431945,
+    "keypair_prefill_frac_1_anchor_row": 0.2973510550337977,
+    "keypair_prefill_frac_4_anchor_rows": 0.3910538488754444,
+    "latex": "65,536  &  537.0 M & 157.5 M & 182.6 M & .293 / .340 & .297 / .391 \\\\"
+   },
+   {
+    "N": 131072,
+    "m": 32768,
+    "dense_macs": 1073876992,
+    "gate_macs_1_anchor_row": 314814496,
+    "gate_macs_4_anchor_rows": 365146144,
+    "mac_ratio_1_anchor_row": 0.2931569428763774,
+    "mac_ratio_4_anchor_rows": 0.34002604275928094,
+    "keypair_prefill_frac_1_anchor_row": 0.2971740640234831,
+    "keypair_prefill_frac_4_anchor_rows": 0.39090046076423063,
+    "latex": "131,072 & 1073.9 M & 314.8 M & 365.1 M & .293 / .340 & .297 / .391 \\\\"
+   }
+  ],
+  "latex_rows": [
+   "4,096   &   33.7 M &  10.0 M &  11.5 M & .296 / .343 & .303 / .396 \\\\",
+   "16,384  &  134.4 M &  39.5 M &  45.8 M & .294 / .341 & .298 / .392 \\\\",
+   "32,768  &  268.6 M &  78.8 M &  91.4 M & .293 / .340 & .298 / .391 \\\\",
+   "65,536  &  537.0 M & 157.5 M & 182.6 M & .293 / .340 & .297 / .391 \\\\",
+   "131,072 & 1073.9 M & 314.8 M & 365.1 M & .293 / .340 & .297 / .391 \\\\"
+  ],
+  "eq_app_cost_ours_check": {
+   "N": 16384,
+   "m": 4096,
+   "n_a": 4,
+   "macs": 45768736,
+   "macs_without_tilt_and_merge": 45760512,
+   "terms_macs": {
+    "anchor_qk": 8388608,
+    "kbar": 2097152,
+    "remainder_states": 1585152,
+    "exact_set": 33554432,
+    "per_query_tilt": 4096,
+    "remainder_merge": 4128,
+    "causal_triangle": 135168
+   },
+   "display": "45.8 M"
+  }
+ },
+ "keypair_account": {
+  "n_a=1": {
+   "per_query_key_pairs_coef_N": 0.0469970703125,
+   "per_query_key_pairs_coef_m": 1.0,
+   "per_query_dense_equiv_macs_coef_N": 12.03125,
+   "per_query_dense_equiv_macs_coef_m": 256.0,
+   "asymptotic_block_frac_m_N_over_4": 0.2969970703125
+  },
+  "n_a=4": {
+   "per_query_key_pairs_coef_N": 0.1407470703125,
+   "per_query_key_pairs_coef_m": 1.0,
+   "per_query_dense_equiv_macs_coef_N": 36.03125,
+   "per_query_dense_equiv_macs_coef_m": 256.0,
+   "asymptotic_block_frac_m_N_over_4": 0.3907470703125
+  },
+  "dense_equiv_macs_per_key_pair": 256,
+  "summary_key_pairs_per_history_key": 0.50390625,
+  "scope": "anchor_gate.py cost_pairs: causal key pairs and summary construction only; the top-m selection (sort / prefix sums of the anchor rows) is not charged; not a measured speedup"
+ },
+ "e2e_fixed_arms": {
+  "fd_llama3b_16k": {
+   "model": "Llama-3.2-3B",
+   "Hq": 24,
+   "n_layers": 28,
+   "arms": {
+    "fixed_mean_1/4": {
+     "n_units": 200,
+     "mean_cost_frac_closed_form": 0.29967059703307564,
+     "mean_cost_frac_unit_json": 0.29967059703307564,
+     "max_abs_diff": 0.0,
+     "n_cost_pairs_bit_exact": 200,
+     "N_min": 4310,
+     "N_max": 16384
+    },
+    "fixed_mean_1/4@a4": {
+     "n_units": 200,
+     "mean_cost_frac_closed_form": 0.3930640649057281,
+     "mean_cost_frac_unit_json": 0.3930640649057281,
+     "max_abs_diff": 0.0,
+     "n_cost_pairs_bit_exact": 200,
+     "N_min": 4310,
+     "N_max": 16384
+    },
+    "fixed_mean_1/8@a4": {
+     "n_units": 200,
+     "mean_cost_frac_closed_form": 0.26853944107552535,
+     "mean_cost_frac_unit_json": 0.26853944107552535,
+     "max_abs_diff": 0.0,
+     "n_cost_pairs_bit_exact": 200,
+     "N_min": 4310,
+     "N_max": 16384
+    },
+    "fixed_mean_1/32@a4": {
+     "n_units": 200,
+     "mean_cost_frac_closed_form": 0.17514597320287562,
+     "mean_cost_frac_unit_json": 0.17514597320287562,
+     "max_abs_diff": 0.0,
+     "n_cost_pairs_bit_exact": 200,
+     "N_min": 4310,
+     "N_max": 16384
+    },
+    "fixed_drop_1/8@a4": {
+     "n_units": 200,
+     "mean_cost_frac_closed_form": 0.252852257018792,
+     "mean_cost_frac_unit_json": 0.252852257018792,
+     "max_abs_diff": 0.0,
+     "n_cost_pairs_bit_exact": 200,
+     "N_min": 4310,
+     "N_max": 16384
+    }
+   }
+  },
+  "fd_qwen8b_16k": {
+   "model": "Qwen3-8B-Base",
+   "Hq": 32,
+   "n_layers": 36,
+   "arms": {
+    "fixed_mean_1/4": {
+     "n_units": 200,
+     "mean_cost_frac_closed_form": 0.2995457080974076,
+     "mean_cost_frac_unit_json": 0.2995457080974076,
+     "max_abs_diff": 0.0,
+     "n_cost_pairs_bit_exact": 200,
+     "N_min": 4194,
+     "N_max": 16384
+    },
+    "fixed_mean_1/4@a4": {
+     "n_units": 200,
+     "mean_cost_frac_closed_form": 0.39295583071959883,
+     "mean_cost_frac_unit_json": 0.39295583071959883,
+     "max_abs_diff": 0.0,
+     "n_cost_pairs_bit_exact": 200,
+     "N_min": 4194,
+     "N_max": 16384
+    },
+    "fixed_mean_1/8@a4": {
+     "n_units": 200,
+     "mean_cost_frac_closed_form": 0.26840900055667805,
+     "mean_cost_frac_unit_json": 0.26840900055667805,
+     "max_abs_diff": 0.0,
+     "n_cost_pairs_bit_exact": 200,
+     "N_min": 4194,
+     "N_max": 16384
+    },
+    "fixed_mean_1/32@a4": {
+     "n_units": 200,
+     "mean_cost_frac_closed_form": 0.17499887793448957,
+     "mean_cost_frac_unit_json": 0.17499887793448957,
+     "max_abs_diff": 0.0,
+     "n_cost_pairs_bit_exact": 200,
+     "N_min": 4194,
+     "N_max": 16384
+    },
+    "fixed_drop_1/8@a4": {
+     "n_units": 200,
+     "mean_cost_frac_closed_form": 0.252719019022483,
+     "mean_cost_frac_unit_json": 0.252719019022483,
+     "max_abs_diff": 0.0,
+     "n_cost_pairs_bit_exact": 200,
+     "N_min": 4194,
+     "N_max": 16384
+    }
+   }
+  },
+  "note": "fixed-selector arms only; tail arms fall back to dense per block depending on the data, so their cost cannot be rebuilt in closed form. cost_frac = cost_pairs/exact_pairs summed over layers and query heads (identical per head for a fixed selector)."
+ },
+ "operator_rows": {
+  "N=4096": {
+   "N": 4096,
+   "n_anchor_rows": 1,
+   "dense_macs": 33689600,
+   "rows": [
+    {
+     "id": "anchor_only_r0",
+     "label": "anchor only ($r=0$)",
+     "kind": "operator",
+     "state_numbers_per_block": 257,
+     "exact_history_kv_per_block": 0,
+     "index_entries_per_block": 0,
+     "terms_macs": {
+      "anchor_qk": 524288,
+      "kbar": 524288,
+      "remainder_states": 528384,
+      "per_query_tilt": 4096,
+      "remainder_merge": 4128,
+      "causal_triangle": 135168
+     },
+     "total_macs": 1720352,
+     "ratio_to_dense": 0.05106477963525836,
+     "reads_whole_history": true,
+     "not_counted": [
+      "exponentials and normalizations",
+      "memory traffic"
+     ]
+    },
+    {
+     "id": "local_r8_p2",
+     "label": "local $r=8$, $P_2$ summary",
+     "kind": "operator",
+     "state_numbers_per_block": 6957,
+     "exact_history_kv_per_block": 0,
+     "index_entries_per_block": 0,
+     "terms_macs": {
+      "anchor_qk": 524288,
+      "kbar": 524288,
+      "tilted_covariance": 33816576,
+      "basis_projection": 4194304,
+      "feature_states": 23777280,
+      "query_contraction": 218528,
+      "causal_triangle": 135168
+     },
+     "total_macs": 63190432,
+     "ratio_to_dense": 1.8756658434650455,
+     "reads_whole_history": true,
+     "not_counted": [
+      "exponentials and normalizations",
+      "memory traffic",
+      "eigendecomposition (see not_counted_O_d3)"
+     ],
+     "build_terms": [
+      "tilted_covariance",
+      "basis_projection",
+      "feature_states"
+     ],
+     "not_counted_O_d3": {
+      "form_J_RCR_macs": 4194304,
+      "eigensolver_macs_at_unit_constant": 2097152,
+      "convention": "O(d^3) per block, independent of N, listed separately and NOT included in total_macs: forming J = beta*R*C*R is two dense d x d products (2 d^3 MACs); the dense symmetric eigensolver is reported as c*d^3 with the constant c set to 1 (the true constant depends on the LAPACK routine and is not modeled)"
+     },
+     "M_r": 45,
+     "r": 8
+    },
+    {
+     "id": "local_r8_exactexp",
+     "label": "local $r=8$, exact exponential (diagnostic)",
+     "kind": "diagnostic",
+     "note": "diagnostic, not an operator: no cost is given"
+    },
+    {
+     "id": "gate_1_128_drop",
+     "label": "gate $1/128$ $+$ drop",
+     "kind": "operator",
+     "frac": 0.0078125,
+     "m": 32,
+     "state_numbers_per_block": 0,
+     "exact_history_kv_per_block": 32,
+     "index_entries_per_block": 32,
+     "terms_macs": {
+      "anchor_qk": 524288,
+      "exact_set": 262144,
+      "causal_triangle": 135168
+     },
+     "total_macs": 921600,
+     "ratio_to_dense": 0.02735562310030395,
+     "reads_whole_history": true,
+     "not_counted": [
+      "top-m selection over the N anchor scores",
+      "exponentials and normalizations",
+      "memory traffic"
+     ]
+    },
+    {
+     "id": "gate_1_128_zero_order",
+     "label": "gate $1/128$ $+$ zero-order remainder",
+     "kind": "operator",
+     "frac": 0.0078125,
+     "m": 32,
+     "state_numbers_per_block": 257,
+     "exact_history_kv_per_block": 32,
+     "index_entries_per_block": 32,
+     "terms_macs": {
+      "anchor_qk": 524288,
+      "kbar": 524288,
+      "remainder_states": 524256,
+      "exact_set": 262144,
+      "per_query_tilt": 4096,
+      "remainder_merge": 4128,
+      "causal_triangle": 135168
+     },
+     "total_macs": 1978368,
+     "ratio_to_dense": 0.05872340425531915,
+     "reads_whole_history": true,
+     "not_counted": [
+      "top-m selection over the N anchor scores",
+      "exponentials and normalizations",
+      "memory traffic"
+     ]
+    },
+    {
+     "id": "gate_1_128_local_r8_exact",
+     "label": "gate $1/128$ $+$ local $r=8$ exact remainder (diagnostic)",
+     "kind": "diagnostic",
+     "frac": 0.0078125,
+     "m": 32,
+     "note": "diagnostic, not an operator: no cost is given"
+    },
+    {
+     "id": "gate_1_16_zero_order",
+     "label": "gate $1/16$ $+$ zero-order remainder",
+     "kind": "operator",
+     "frac": 0.0625,
+     "m": 256,
+     "state_numbers_per_block": 257,
+     "exact_history_kv_per_block": 256,
+     "index_entries_per_block": 256,
+     "terms_macs": {
+      "anchor_qk": 524288,
+      "kbar": 524288,
+      "remainder_states": 495360,
+      "exact_set": 2097152,
+      "per_query_tilt": 4096,
+      "remainder_merge": 4128,
+      "causal_triangle": 135168
+     },
+     "total_macs": 3784480,
+     "ratio_to_dense": 0.11233377659574469,
+     "reads_whole_history": true,
+     "not_counted": [
+      "top-m selection over the N anchor scores",
+      "exponentials and normalizations",
+      "memory traffic"
+     ]
+    },
+    {
+     "id": "per_query_topk_1_128_drop",
+     "label": "per-query own top-$k$ at $1/128$ $+$ drop (needs full scoring)",
+     "kind": "operator",
+     "frac": 0.0078125,
+     "m": 32,
+     "state_numbers_per_block": 0,
+     "exact_history_kv_per_block": 1024,
+     "index_entries_per_block": 1024,
+     "terms_macs": {
+      "full_scoring": 16777216,
+      "exact_set_av": 131072,
+      "causal_triangle": 135168
+     },
+     "total_macs": 17043456,
+     "ratio_to_dense": 0.5058966565349544,
+     "reads_whole_history": true,
+     "not_counted": [
+      "per-query top-k selection (L selections over N scores per block)",
+      "exponentials and normalizations",
+      "memory traffic"
+     ],
+     "note": "QK of the exact keys is reused from the full scoring pass; each query reads its own m keys and values, so the block reads L*m exact entries (at most min(L*m, N) distinct keys)"
+    }
+   ]
+  },
+  "N=16352": {
+   "N": 16352,
+   "n_anchor_rows": 1,
+   "dense_macs": 134090752,
+   "rows": [
+    {
+     "id": "anchor_only_r0",
+     "label": "anchor only ($r=0$)",
+     "kind": "operator",
+     "state_numbers_per_block": 257,
+     "exact_history_kv_per_block": 0,
+     "index_entries_per_block": 0,
+     "terms_macs": {
+      "anchor_qk": 2093056,
+      "kbar": 2093056,
+      "remainder_states": 2109408,
+      "per_query_tilt": 4096,
+      "remainder_merge": 4128,
+      "causal_triangle": 135168
+     },
+     "total_macs": 6438912,
+     "ratio_to_dense": 0.0480190610013135,
+     "reads_whole_history": true,
+     "not_counted": [
+      "exponentials and normalizations",
+      "memory traffic"
+     ]
+    },
+    {
+     "id": "local_r8_p2",
+     "label": "local $r=8$, $P_2$ summary",
+     "kind": "operator",
+     "state_numbers_per_block": 6957,
+     "exact_history_kv_per_block": 0,
+     "index_entries_per_block": 0,
+     "terms_macs": {
+      "anchor_qk": 2093056,
+      "kbar": 2093056,
+      "tilted_covariance": 135002112,
+      "basis_projection": 16744448,
+      "feature_states": 94923360,
+      "query_contraction": 218528,
+      "causal_triangle": 135168
+     },
+     "total_macs": 251209728,
+     "ratio_to_dense": 1.8734306747716651,
+     "reads_whole_history": true,
+     "not_counted": [
+      "exponentials and normalizations",
+      "memory traffic",
+      "eigendecomposition (see not_counted_O_d3)"
+     ],
+     "build_terms": [
+      "tilted_covariance",
+      "basis_projection",
+      "feature_states"
+     ],
+     "not_counted_O_d3": {
+      "form_J_RCR_macs": 4194304,
+      "eigensolver_macs_at_unit_constant": 2097152,
+      "convention": "O(d^3) per block, independent of N, listed separately and NOT included in total_macs: forming J = beta*R*C*R is two dense d x d products (2 d^3 MACs); the dense symmetric eigensolver is reported as c*d^3 with the constant c set to 1 (the true constant depends on the LAPACK routine and is not modeled)"
+     },
+     "M_r": 45,
+     "r": 8
+    },
+    {
+     "id": "local_r8_exactexp",
+     "label": "local $r=8$, exact exponential (diagnostic)",
+     "kind": "diagnostic",
+     "note": "diagnostic, not an operator: no cost is given"
+    },
+    {
+     "id": "gate_1_128_drop",
+     "label": "gate $1/128$ $+$ drop",
+     "kind": "operator",
+     "frac": 0.0078125,
+     "m": 128,
+     "state_numbers_per_block": 0,
+     "exact_history_kv_per_block": 128,
+     "index_entries_per_block": 128,
+     "terms_macs": {
+      "anchor_qk": 2093056,
+      "exact_set": 1048576,
+      "causal_triangle": 135168
+     },
+     "total_macs": 3276800,
+     "ratio_to_dense": 0.024437181171151907,
+     "reads_whole_history": true,
+     "not_counted": [
+      "top-m selection over the N anchor scores",
+      "exponentials and normalizations",
+      "memory traffic"
+     ]
+    },
+    {
+     "id": "gate_1_128_zero_order",
+     "label": "gate $1/128$ $+$ zero-order remainder",
+     "kind": "operator",
+     "frac": 0.0078125,
+     "m": 128,
+     "state_numbers_per_block": 257,
+     "exact_history_kv_per_block": 128,
+     "index_entries_per_block": 128,
+     "terms_macs": {
+      "anchor_qk": 2093056,
+      "kbar": 2093056,
+      "remainder_states": 2092896,
+      "exact_set": 1048576,
+      "per_query_tilt": 4096,
+      "remainder_merge": 4128,
+      "causal_triangle": 135168
+     },
+     "total_macs": 7470976,
+     "ratio_to_dense": 0.05571581849283685,
+     "reads_whole_history": true,
+     "not_counted": [
+      "top-m selection over the N anchor scores",
+      "exponentials and normalizations",
+      "memory traffic"
+     ]
+    },
+    {
+     "id": "gate_1_128_local_r8_exact",
+     "label": "gate $1/128$ $+$ local $r=8$ exact remainder (diagnostic)",
+     "kind": "diagnostic",
+     "frac": 0.0078125,
+     "m": 128,
+     "note": "diagnostic, not an operator: no cost is given"
+    },
+    {
+     "id": "gate_1_16_zero_order",
+     "label": "gate $1/16$ $+$ zero-order remainder",
+     "kind": "operator",
+     "frac": 0.0625,
+     "m": 1022,
+     "state_numbers_per_block": 257,
+     "exact_history_kv_per_block": 1022,
+     "index_entries_per_block": 1022,
+     "terms_macs": {
+      "anchor_qk": 2093056,
+      "kbar": 2093056,
+      "remainder_states": 1977570,
+      "exact_set": 8372224,
+      "per_query_tilt": 4096,
+      "remainder_merge": 4128,
+      "causal_triangle": 135168
+     },
+     "total_macs": 14679298,
+     "ratio_to_dense": 0.10947285909769527,
+     "reads_whole_history": true,
+     "not_counted": [
+      "top-m selection over the N anchor scores",
+      "exponentials and normalizations",
+      "memory traffic"
+     ]
+    },
+    {
+     "id": "per_query_topk_1_128_drop",
+     "label": "per-query own top-$k$ at $1/128$ $+$ drop (needs full scoring)",
+     "kind": "operator",
+     "frac": 0.0078125,
+     "m": 128,
+     "state_numbers_per_block": 0,
+     "exact_history_kv_per_block": 4096,
+     "index_entries_per_block": 4096,
+     "terms_macs": {
+      "full_scoring": 66977792,
+      "exact_set_av": 524288,
+      "causal_triangle": 135168
+     },
+     "total_macs": 67637248,
+     "ratio_to_dense": 0.5044139658490393,
+     "reads_whole_history": true,
+     "not_counted": [
+      "per-query top-k selection (L selections over N scores per block)",
+      "exponentials and normalizations",
+      "memory traffic"
+     ],
+     "note": "QK of the exact keys is reused from the full scoring pass; each query reads its own m keys and values, so the block reads L*m exact entries (at most min(L*m, N) distinct keys)"
+    }
+   ]
+  }
+ },
+ "operator_rows_budget_sweep": {
+  "N=4096": {
+   "m=N/128": {
+    "m": 32,
+    "rows": {
+     "gate_drop": {
+      "terms_macs": {
+       "anchor_qk": 524288,
+       "exact_set": 262144,
+       "causal_triangle": 135168
+      },
+      "total_macs": 921600
+     },
+     "gate_zero_order": {
+      "terms_macs": {
+       "anchor_qk": 524288,
+       "kbar": 524288,
+       "remainder_states": 524256,
+       "exact_set": 262144,
+       "per_query_tilt": 4096,
+       "remainder_merge": 4128,
+       "causal_triangle": 135168
+      },
+      "total_macs": 1978368
+     },
+     "per_query_topk_drop": {
+      "terms_macs": {
+       "full_scoring": 16777216,
+       "exact_set_av": 131072,
+       "causal_triangle": 135168
+      },
+      "total_macs": 17043456
+     }
+    }
+   },
+   "m=N/16": {
+    "m": 256,
+    "rows": {
+     "gate_drop": {
+      "terms_macs": {
+       "anchor_qk": 524288,
+       "exact_set": 2097152,
+       "causal_triangle": 135168
+      },
+      "total_macs": 2756608
+     },
+     "gate_zero_order": {
+      "terms_macs": {
+       "anchor_qk": 524288,
+       "kbar": 524288,
+       "remainder_states": 495360,
+       "exact_set": 2097152,
+       "per_query_tilt": 4096,
+       "remainder_merge": 4128,
+       "causal_triangle": 135168
+      },
+      "total_macs": 3784480
+     },
+     "per_query_topk_drop": {
+      "terms_macs": {
+       "full_scoring": 16777216,
+       "exact_set_av": 1048576,
+       "causal_triangle": 135168
+      },
+      "total_macs": 17960960
+     }
+    }
+   }
+  },
+  "N=16352": {
+   "m=N/128": {
+    "m": 128,
+    "rows": {
+     "gate_drop": {
+      "terms_macs": {
+       "anchor_qk": 2093056,
+       "exact_set": 1048576,
+       "causal_triangle": 135168
+      },
+      "total_macs": 3276800
+     },
+     "gate_zero_order": {
+      "terms_macs": {
+       "anchor_qk": 2093056,
+       "kbar": 2093056,
+       "remainder_states": 2092896,
+       "exact_set": 1048576,
+       "per_query_tilt": 4096,
+       "remainder_merge": 4128,
+       "causal_triangle": 135168
+      },
+      "total_macs": 7470976
+     },
+     "per_query_topk_drop": {
+      "terms_macs": {
+       "full_scoring": 66977792,
+       "exact_set_av": 524288,
+       "causal_triangle": 135168
+      },
+      "total_macs": 67637248
+     }
+    }
+   },
+   "m=N/16": {
+    "m": 1022,
+    "rows": {
+     "gate_drop": {
+      "terms_macs": {
+       "anchor_qk": 2093056,
+       "exact_set": 8372224,
+       "causal_triangle": 135168
+      },
+      "total_macs": 10600448
+     },
+     "gate_zero_order": {
+      "terms_macs": {
+       "anchor_qk": 2093056,
+       "kbar": 2093056,
+       "remainder_states": 1977570,
+       "exact_set": 8372224,
+       "per_query_tilt": 4096,
+       "remainder_merge": 4128,
+       "causal_triangle": 135168
+      },
+      "total_macs": 14679298
+     },
+     "per_query_topk_drop": {
+      "terms_macs": {
+       "full_scoring": 66977792,
+       "exact_set_av": 4186112,
+       "causal_triangle": 135168
+      },
+      "total_macs": 71299072
+     }
+    }
+   }
+  }
+ },
+ "fixed_m_share": {
+  "n_a=1": {
+   "numerator": 385,
+   "denominator": 8192,
+   "value": 0.0469970703125,
+   "formula": "((n_a+1)d + d_v + 1)/(64d)"
+  },
+  "n_a=4": {
+   "numerator": 769,
+   "denominator": 8192,
+   "value": 0.0938720703125,
+   "formula": "((n_a+1)d + d_v + 1)/(64d)"
+  },
+  "whole_prefill_mac_ratio": {
+   "n_a=1,m=256": {
+    "4096": 0.1736688257747666,
+    "8192": 0.11146482274192718,
+    "16384": 0.07951396701173663,
+    "32768": 0.06332628026087621,
+    "65536": 0.05517936649616745,
+    "131072": 0.0510926413079327
+   },
+   "n_a=1,m=1024": {
+    "4096": 0.4816069059439453,
+    "8192": 0.2807211888137644,
+    "16384": 0.16796468130000525,
+    "32768": 0.10850735770622519,
+    "65536": 0.07800884623132957,
+    "131072": 0.06256711779585669
+   },
+   "n_a=4,m=256": {
+    "4096": 0.2199603195507002,
+    "8192": 0.1580995261472732,
+    "16384": 0.12628168519910313,
+    "32768": 0.1101508562702143,
+    "65536": 0.10202995876656433,
+    "131072": 0.09795563851416511
+   },
+   "n_a=4,m=1024": {
+    "4096": 0.5250838402861469,
+    "8192": 0.3266521664776238,
+    "16384": 0.21455645731465278,
+    "32768": 0.15528794683009225,
+    "65536": 0.1248484416125646,
+    "131072": 0.10942736575882389
+   }
+  },
+  "whole_prefill_convention": "tight MAC ledger summed over all blocks of an n-token prompt (per head): first block dense; a block whose history s_b <= m is computed densely; every other block pays eq:app_cost_ours with the fixed m"
+ },
+ "prefill_share": {
+  "fd_llama3b_16k": {
+   "model": "Llama-3.2-3B",
+   "config": {
+    "hidden_size": 3072,
+    "num_attention_heads": 24,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "intermediate_size": 8192,
+    "num_hidden_layers": 28
+   },
+   "linear_macs_per_token_per_layer": 100663296,
+   "per_n": {
+    "4096": {
+     "attention_macs": 1443109011456,
+     "linear_macs": 11544872091648,
+     "share": 0.1111111111111111
+    },
+    "8192": {
+     "attention_macs": 5772436045824,
+     "linear_macs": 23089744183296,
+     "share": 0.2
+    },
+    "16384": {
+     "attention_macs": 23089744183296,
+     "linear_macs": 46179488366592,
+     "share": 0.3333333333333333
+    },
+    "32768": {
+     "attention_macs": 92358976733184,
+     "linear_macs": 92358976733184,
+     "share": 0.5
+    },
+    "65536": {
+     "attention_macs": 369435906932736,
+     "linear_macs": 184717953466368,
+     "share": 0.6666666666666666
+    },
+    "131072": {
+     "attention_macs": 1477743627730944,
+     "linear_macs": 369435906932736,
+     "share": 0.8
+    }
+   }
+  },
+  "fd_qwen8b_16k": {
+   "model": "Qwen3-8B-Base",
+   "config": {
+    "hidden_size": 4096,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "intermediate_size": 12288,
+    "num_hidden_layers": 36
+   },
+   "linear_macs_per_token_per_layer": 192937984,
+   "per_n": {
+    "4096": {
+     "attention_macs": 2473901162496,
+     "linear_macs": 28449863368704,
+     "share": 0.08
+    },
+    "8192": {
+     "attention_macs": 9895604649984,
+     "linear_macs": 56899726737408,
+     "share": 0.14814814814814814
+    },
+    "16384": {
+     "attention_macs": 39582418599936,
+     "linear_macs": 113799453474816,
+     "share": 0.25806451612903225
+    },
+    "32768": {
+     "attention_macs": 158329674399744,
+     "linear_macs": 227598906949632,
+     "share": 0.41025641025641024
+    },
+    "65536": {
+     "attention_macs": 633318697598976,
+     "linear_macs": 455197813899264,
+     "share": 0.5818181818181818
+    },
+    "131072": {
+     "attention_macs": 2533274790395904,
+     "linear_macs": 910395627798528,
+     "share": 0.735632183908046
+    }
+   }
+  },
+  "convention": "MAC share, not a time share: attention = QK+AV over query heads with causal n^2/2 pairs; linear = q/k/v/o projections + 3 MLP matrices; embeddings, LM head, norms and activations excluded; source data/wl/<run>/model_manifest.json config"
+ },
+ "equal_cost": {
+  "key_pair": {
+   "m=N/4": {
+    "m_prime_over_N": 0.2657470703125,
+    "m_prime_over_N_exact": "2177/8192",
+    "m_prime_over_m": 1.06298828125,
+    "nearest_k_over_64": "17/64",
+    "nearest_k_over_256": "68/256"
+   },
+   "m=N/8": {
+    "m_prime_over_N": 0.1407470703125,
+    "m_prime_over_N_exact": "1153/8192",
+    "m_prime_over_m": 1.1259765625,
+    "nearest_k_over_64": "9/64",
+    "nearest_k_over_256": "36/256"
+   },
+   "m=N/128": {
+    "m_prime_over_N": 0.0235595703125,
+    "m_prime_over_N_exact": "193/8192",
+    "m_prime_over_m": 3.015625,
+    "nearest_k_over_64": "2/64",
+    "nearest_k_over_256": "6/256"
+   },
+   "summary_as_exact_keys_per_block": {
+    "over_N": 0.0157470703125,
+    "note": "summary construction costs as much as this many extra exact keys per block, times N"
+   }
+  },
+  "tight_mac": {
+   "m=N/4": {
+    "m_prime_over_N_asymptotic": 0.277435302734375,
+    "m_prime_over_m_asymptotic": 1.1097412109375,
+    "nearest_k_over_64": "18/64",
+    "nearest_k_over_256": "71/256",
+    "at_N": {
+     "4096": {
+      "m": 1024.0,
+      "m_prime": 1137.37890625,
+      "m_prime_over_N": 0.2776803970336914,
+      "m_prime_over_m": 1.1107215881347656
+     },
+     "16384": {
+      "m": 4096.0,
+      "m_prime": 4546.50390625,
+      "m_prime_over_N": 0.2774965763092041,
+      "m_prime_over_m": 1.1099863052368164
+     },
+     "131072": {
+      "m": 32768.0,
+      "m_prime": 36365.00390625,
+      "m_prime_over_N": 0.27744296193122864,
+      "m_prime_over_m": 1.1097718477249146
+     }
+    }
+   },
+   "m=N/8": {
+    "m_prime_over_N_asymptotic": 0.1544036865234375,
+    "m_prime_over_m_asymptotic": 1.2352294921875,
+    "nearest_k_over_64": "10/64",
+    "nearest_k_over_256": "40/256",
+    "at_N": {
+     "4096": {
+      "m": 512.0,
+      "m_prime": 633.44140625,
+      "m_prime_over_N": 0.1546487808227539,
+      "m_prime_over_m": 1.2371902465820312
+     },
+     "16384": {
+      "m": 2048.0,
+      "m_prime": 2530.75390625,
+      "m_prime_over_N": 0.1544649600982666,
+      "m_prime_over_m": 1.2357196807861328
+     },
+     "131072": {
+      "m": 16384.0,
+      "m_prime": 20239.00390625,
+      "m_prime_over_N": 0.15441134572029114,
+      "m_prime_over_m": 1.235290765762329
+     }
+    }
+   },
+   "m=N/128": {
+    "m_prime_over_N_asymptotic": 0.039061546325683594,
+    "m_prime_over_m_asymptotic": 4.9998779296875,
+    "nearest_k_over_64": "2/64",
+    "nearest_k_over_256": "10/256",
+    "at_N": {
+     "4096": {
+      "m": 32.0,
+      "m_prime": 161.0,
+      "m_prime_over_N": 0.039306640625,
+      "m_prime_over_m": 5.03125
+     },
+     "16384": {
+      "m": 128.0,
+      "m_prime": 640.98828125,
+      "m_prime_over_N": 0.039122819900512695,
+      "m_prime_over_m": 5.007720947265625
+     },
+     "131072": {
+      "m": 1024.0,
+      "m_prime": 5120.87890625,
+      "m_prime_over_N": 0.03906920552253723,
+      "m_prime_over_m": 5.000858306884766
+     }
+    }
+   }
+  },
+  "e2e_prefill_check": {
+   "fd_llama3b_16k": {
+    "n_units": 200,
+    "fixed_mean_1/4@a4": {
+     "mean_keypair_cost_frac": 0.3930640649057276,
+     "mean_tight_mac_ratio": 0.34260559416520997
+    },
+    "drop_1/4@a4": {
+     "mean_keypair_cost_frac": 0.37737688084899335,
+     "mean_tight_mac_ratio": 0.3151145689338927
+    },
+    "drop_17/64@a4": {
+     "mean_keypair_cost_frac": 0.3929423635211829,
+     "mean_tight_mac_ratio": 0.3306800516060813
+    },
+    "drop_71/256@a4": {
+     "mean_keypair_cost_frac": 0.40461680774317155,
+     "mean_tight_mac_ratio": 0.3423544958280711
+    },
+    "fixed_mean_1/8@a4": {
+     "mean_keypair_cost_frac": 0.2685394410755263,
+     "mean_tight_mac_ratio": 0.22004186834210024
+    },
+    "drop_1/8@a4": {
+     "mean_keypair_cost_frac": 0.25285225701879194,
+     "mean_tight_mac_ratio": 0.1905899451036915
+    }
+   },
+   "fd_qwen8b_16k": {
+    "n_units": 200,
+    "fixed_mean_1/4@a4": {
+     "mean_keypair_cost_frac": 0.3929558307195984,
+     "mean_tight_mac_ratio": 0.342485788738133
+    },
+    "drop_1/4@a4": {
+     "mean_keypair_cost_frac": 0.37726584918540246,
+     "mean_tight_mac_ratio": 0.3149924341039429
+    },
+    "drop_17/64@a4": {
+     "mean_keypair_cost_frac": 0.39283411006981567,
+     "mean_tight_mac_ratio": 0.330560694988355
+    },
+    "drop_71/256@a4": {
+     "mean_keypair_cost_frac": 0.4045106301841636,
+     "mean_tight_mac_ratio": 0.3422372151027042
+    },
+    "fixed_mean_1/8@a4": {
+     "mean_keypair_cost_frac": 0.2684090005566789,
+     "mean_tight_mac_ratio": 0.21990020626698784
+    },
+    "drop_1/8@a4": {
+     "mean_keypair_cost_frac": 0.252719019022483,
+     "mean_tight_mac_ratio": 0.19044560394102342
+    }
+   }
+  },
+  "convention": "drop arm: anchor rows + exact set + causal triangle; mean arm adds k-bar, the zero-order states and (tight ledger) the per-query tilt and remainder merge. key_pair uses the code's account (summary over all N keys); tight_mac uses eq:app_cost_ours"
+ },
+ "text_claims": {
+  "eq_app_cost_ours_n_a=1": {
+   "coef_N_per_block": 385,
+   "coef_N_per_query": 12.03125,
+   "coef_m_per_query": 251.96875,
+   "per_query_at_m_N_over_4": 75.0234375,
+   "share_of_dense_256N": 0.293060302734375
+  },
+  "eq_app_cost_ours_n_a=4": {
+   "coef_N_per_block": 769,
+   "coef_N_per_query": 24.03125,
+   "coef_m_per_query": 251.96875,
+   "per_query_at_m_N_over_4": 87.0234375,
+   "share_of_dense_256N": 0.339935302734375
+  },
+  "setup_per_query_key_pairs": {
+   "n_a=1": {
+    "coef_N": 0.0469970703125,
+    "approx": "(n_a/32 + 1/64)N + m",
+    "dense_equiv_macs_coef_N": 12.03125
+   },
+   "n_a=4": {
+    "coef_N": 0.1407470703125,
+    "approx": "(n_a/32 + 1/64)N + m",
+    "dense_equiv_macs_coef_N": 36.03125
+   }
+  },
+  "keypair_minus_tight_per_query_extra_anchor_rows": "(n_a-1)d/L = 4(n_a-1) dense-equivalent MACs per key",
+  "p2_covariance_vs_dense": {
+   "covariance_macs_per_N": 8256,
+   "dense_macs_per_N": 8192,
+   "ratio": 1.0078125
+  },
+  "gated_summary_as_exact_keys": {
+   "over_N": 0.0157470703125,
+   "times_exact_set_at_N_over_128": 2.015625
+  },
+  "exact_set_at_N_over_128_longest": 128
+ }
+}

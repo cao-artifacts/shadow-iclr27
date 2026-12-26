@@ -1,0 +1,80 @@
+{
+ "all_passed": true,
+ "fd_llama3b_16k": {
+  "fixed_drop_1/4": {
+   "max_abs_diff": 0.0,
+   "mean_cost_frac_closed": 0.28398341297634244,
+   "mean_cost_frac_unit": 0.28398341297634244,
+   "n_cost_pairs_bit_exact": 200,
+   "n_units": 200,
+   "n_within_tol": 200,
+   "passed": true
+  },
+  "fixed_drop_1/4@a4": {
+   "max_abs_diff": 0.0,
+   "mean_cost_frac_closed": 0.3773768808489937,
+   "mean_cost_frac_unit": 0.3773768808489937,
+   "n_cost_pairs_bit_exact": 200,
+   "n_units": 200,
+   "n_within_tol": 200,
+   "passed": true
+  },
+  "fixed_drop_71/256": {
+   "max_abs_diff": 0.0,
+   "mean_cost_frac_closed": 0.31122333987052025,
+   "mean_cost_frac_unit": 0.31122333987052025,
+   "n_cost_pairs_bit_exact": 200,
+   "n_units": 200,
+   "n_within_tol": 200,
+   "passed": true
+  },
+  "fixed_drop_71/256@a4": {
+   "max_abs_diff": 0.0,
+   "mean_cost_frac_closed": 0.404616807743173,
+   "mean_cost_frac_unit": 0.404616807743173,
+   "n_cost_pairs_bit_exact": 200,
+   "n_units": 200,
+   "n_within_tol": 200,
+   "passed": true
+  }
+ },
+ "fd_qwen8b_16k": {
+  "fixed_drop_1/4": {
+   "max_abs_diff": 0.0,
+   "mean_cost_frac_closed": 0.28385572656321295,
+   "mean_cost_frac_unit": 0.28385572656321295,
+   "n_cost_pairs_bit_exact": 200,
+   "n_units": 200,
+   "n_within_tol": 200,
+   "passed": true
+  },
+  "fixed_drop_1/4@a4": {
+   "max_abs_diff": 0.0,
+   "mean_cost_frac_closed": 0.3772658491854029,
+   "mean_cost_frac_unit": 0.3772658491854029,
+   "n_cost_pairs_bit_exact": 200,
+   "n_units": 200,
+   "n_within_tol": 200,
+   "passed": true
+  },
+  "fixed_drop_71/256": {
+   "max_abs_diff": 0.0,
+   "mean_cost_frac_closed": 0.3111005075619737,
+   "mean_cost_frac_unit": 0.3111005075619737,
+   "n_cost_pairs_bit_exact": 200,
+   "n_units": 200,
+   "n_within_tol": 200,
+   "passed": true
+  },
+  "fixed_drop_71/256@a4": {
+   "max_abs_diff": 0.0,
+   "mean_cost_frac_closed": 0.4045106301841651,
+   "mean_cost_frac_unit": 0.4045106301841651,
+   "n_cost_pairs_bit_exact": 200,
+   "n_units": 200,
+   "n_within_tol": 200,
+   "passed": true
+  }
+ },
+ "tolerance": 0.0001
+}

@@ -1,0 +1,69 @@
+{
+ "analysis": {
+  "cost_acceptance": "every unit |cost_frac - closed form (code/tools/cost_ledger.py keypair_prefill_pairs)| <= 1e-4; closed forms in results/round1/S32/cost_precheck.json",
+  "descriptive": "drop - exact, per-task CIs, one-sided lower bounds, rel_q paired differences, identical gen_text share, E5; interaction (a4-a1)x(mean-drop) after (3); 1/8 row from e2e_r2",
+  "primary": "per model: fixed_mean_1/4@a4 - fixed_drop_71/256@a4, E4 = {fwe, lb_2wikimqa, lb_hotpotqa, niah}, two-sided 95% stratified paired bootstrap seed 20260726 B=2000",
+  "secondary": "same m: fixed_mean_1/4@a4 - fixed_drop_1/4@a4 (E4)",
+  "tool": "code/round1/S18/prereg_analysis.py (endpoint, s32_judgment) + code/anchor/fd_anchor_pertask.py (pair, interaction_2x2)"
+ },
+ "arms": {
+  "P0": [
+   "fixed_drop_1/4@a4",
+   "fixed_drop_71/256@a4"
+  ],
+  "P1": [
+   "fixed_drop_1/4"
+  ],
+  "P1_conditional": "fixed_drop_17/64@a4 only if s32 judgment categories of (1) same-m and (2) same-MAC differ on either model (17a 5.1 table)",
+  "P2_optional": "fixed_drop_71/256 if the step GPU cap (6.75 GPU-h) allows after the arms above"
+ },
+ "authority": "confirmed by the author delegation of 2026-09-25",
+ "closed_form_cost_precheck_sha256": "d02bd29887b4494cf70f903e6f1fc022d3fa59918be410ada0e36d1ed9654131",
+ "code_version": {
+  "check_on_pod": "sha256 of the flattened /runpod-volume/h2e2e/code files must equal these before the first unit",
+  "choice": "r2 (archived runner, unchanged; 17a sec. 5 allows r2 for S32; no S15 patch needed for fixed_drop arms)",
+  "files": {
+   "code/anchor/anchor_gate.py": "80b25fcc187c518f49ead90e42ffd05950236c9082a4508a2eddb607684102e9",
+   "code/anchor/fd_anchor_run.py": "50d1b854ac3dfcf8de77762746a2f7f79859ab41f31e3f15733844d3ec1374bb",
+   "code/main_campaign/code/fulldepth.py": "2e52f0f13ea7a893353c6d15f7f6c9d07edffa31c5a6ced7e5da99d2178a0992",
+   "code/main_campaign/code/fulldepth_models.py": "dabbc95111c2f3c9c906734d14f5c2517083d2aaf1981dcd8d6b7cdfdbb37be7"
+  }
+ },
+ "governed_by": "docs/research_notes/17a_e2e_preregistration.md sec. 5 and 5.1 (R1-R6)",
+ "gpu": "NVIDIA H100 80GB HBM3 only (S19: new arms preferably on H100; no H200)",
+ "prereg": {
+  "analysis_code": {
+   "fd_anchor_pertask.py": {
+    "path": "code/anchor/fd_anchor_pertask.py",
+    "sha256": "7710967316444147d5719fda06698f08c37bc2399da6578161ba73f991d90fcb"
+   },
+   "prereg_analysis.py": {
+    "path": "code/round1/S18/prereg_analysis.py",
+    "sha256": "714e38e8e65e3dfb540ffd994e3f44993bea02d36d263ebda41c4ae041d76356"
+   }
+  },
+  "authority": "confirmed by the author delegation of 2026-09-25",
+  "extra": {
+   "binding": "results/round1/S32/binding.json",
+   "code": "r2:fd_anchor_run.py=50d1b854,anchor_gate.py=80b25fcc",
+   "reference": "archived_e2e_r2_units_S19_smoke_passed"
+  },
+  "notes": {
+   "17a": {
+    "path": "docs/research_notes/17a_e2e_preregistration.md",
+    "sha256": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180"
+   }
+  },
+  "registered_utc": "2026-09-25T02:51:44Z",
+  "stamped_utc": "2026-09-25T03:47:46Z",
+  "step": "S32"
+ },
+ "reference_units": {
+  "choice": "archived results/e2e_r2 units (exact, fixed_mean_1/4@a4, fixed_mean_1/4); no same-pod rerun",
+  "reason": "S19 cross-pod smoke PASSED before any S32 unit: exact 20/20+20/20 pred, fixed_mean_1/4@a4 20/20+20/20 pred with identical cost_frac and |d rel_q|=0, fixed_mean_1/4 20/20+19/20 (Qwen vt_7 differs, both wrong); results/round1/S19/acceptance.json",
+  "s19_acceptance_sha256": "6bc38f708e719721f7b8849b4742f14b1cb88166f79876ee35fb549fc195c3d1"
+ },
+ "runner_flags": "fd_anchor_run.py --predictor predictor_e2e.json --device cuda, block 32, log_reference on (as e2e_r2)",
+ "step": "S32",
+ "written_utc": "2026-09-25T03:47:45Z"
+}

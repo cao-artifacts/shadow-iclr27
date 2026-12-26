@@ -1,0 +1,119 @@
+# claims_lint word list (created by S67; S65 extends this same file; do not fork it).
+#
+# One rule per line:   PATTERN [ ::: ALLOW-REGEX [ ::: REASON ] ]
+#   PATTERN      plain phrase, matched case-insensitively, starting at a word boundary and open at
+#                the end (so 'refut' also hits 'refuted'); whitespace inside a phrase also matches a
+#                line break.  're:' prefix = raw Python regex (case-insensitive).
+#   ALLOW-REGEX  optional; a hit is exempt when this regex (case-insensitive) matches a span of the
+#                stripped text that contains the hit.  Use it only for technical uses whose meaning
+#                cannot carry the flagged claim; every other hit needs a file:line whitelist row in
+#                code/tools/claims_lint_whitelist.tsv (reason + claims-ledger row).
+#   Lines starting with '[' open a group (reported with each hit).
+# Matching is done after comments are removed and after the arguments of \label, \ref, \cref,
+# \Cref, \eqref, \autoref, \pageref, \cite*, \includegraphics, \input, \include, \url are removed.
+
+[round1: S65 method 3 (original list)]
+refut
+inescapable
+foundational
+physically
+simply
+re:near[- ]exact
+invariant ::: prefix-invariant|prefix invariance|not prefix-invariant ::: prefix-invariance is the defined causality property tested in App F (C3)
+floor
+novel
+dictates
+lockstep
+all five tasks
+resolves this puzzle
+drop-in
+speedup
+not a property of
+almost entirely
+few dozen
+just 32
+identical ::: identical except|bit[- ]for[- ]bit|byte[- ]identical|bit-identical|identical (costs|text|sequences|and identical|head windows|to exact|across both architectures|between the dense|exact-part) ::: reproducibility and bookkeeping statements (bit-identical reruns, identical inputs, equal scores), reviewed in S67; not claims about the method
+mirror ::: a mirror of ::: model repository mirror in App H
+principled
+what is new
+average out
+absorbs
+only by scoring
+neither was refused
+contain zero
+close to exact
+closely match
+within a few points
+across all
+no better than random
+better directions
+held-out
+primary source
+does not decay
+does not grow
+effectively predictable
+orthogonal ::: orthogonal (frame|matrix|matrices|projection|projector|complement|basis|bases|eigenvectors?|columns?|directions?|factor|(positive )?random features)|orthonormal|not orthogonal ::: linear-algebra term (random orthogonal frame, orthogonal factor, orthogonal random features) or the statement that two error terms are NOT orthogonal
+whitened ::: whitened query (displacement|norm)|displacements are whitened|u_i\$ are whitened ::: defined term for u_i (setup.tex eq:anchor); the key deviations w_j are never called whitened (R2 D.3)
+standard device
+re:\bd_v\s*\+\s*1\b ::: \bd\s*\+\s*d_v\s*\+\s*1\b|\(d_v\s*\+\s*1\)(?!\$?-dim)|of \$d_v\s*\+\s*1\$ numbers|\$d_v\s*\+\s*1\$ (numbers|MACs|subtractions|floats)|d_v\s*\+\s*1\$ floats ::: C15: d+d_v+1 is the full block state; a bare d_v+1 is the remainder pair (S_0, S_1), the width of one block state, or a MAC count (all 25 sites reviewed in S67); '(d_v+1)-dimensional state' stays a violation
+re:\bcausal\b ::: strictly causal|non-causal|(full|local|in-block) causal|causal (key|keys|key-?pairs?|query-key|pairs?|block|blocks|softmax|prefix|mask|masking|part|region|history|legal|distribution|mass|configurations?|triangle|interactions|in-block)|causal in this sense|(four|4|progressive|causal) (arm|arms|selector|selectors|row|rows)|\(causal\)|marked causal|anchors, causal|the causal selector|causal replacement|causal four-row|causal single-row|causal multi-row|masks causal|causal at spatial ::: C3: 'causal' as a defined property, a causal mask of another method, or the strictly causal arms; a claim that the look-ahead selector is causal is a violation
+re:\blook(s|ing)?[- ]?ahead\b|\blookahead\b ::: look(s|ing)? ahead within|look-ahead (four-anchor|arms?|one|of chunked|within)|(in-block|in-chunk|needs its) look-ahead|\(look-ahead|marked \$\\dagger\$ look ahead|which look ahead ::: C3 disclosures that a selector reads later queries of its block or chunk; every such sentence states the scope (chunked prefill of a prompt available in full)
+prove
+guarantee ::: (pointwise|uniform|such a|no|no such|the|a 10\\%) guarantees?|guarantees? (that hold|to hold|on the other)|inequality guarantees|holds? (the|such a|no pointwise) guarantee|guarantees? would give ::: App B remark on what a pointwise guarantee costs (S50) and Jensen's inequality; no sentence claims a guarantee for the representation
+fundamental
+shadow
+
+[review2: C2 residue (S65 method 3')]
+what they allow
+what the directions allow
+realize this potential
+reachable
+attainable error
+floor on
+
+[review2: M2 (S65 method 3')]
+loss grows
+counter-intuitive
+counterintuitive
+pay off only
+plateau
+stays flat
+stagnat
+trapped
+barely budges
+fourth-order
+higher-order polynomial
+higher order
+
+names the cause
+
+[review2: D.9.1 (S65 method 3')]
+largely determined
+fixed by them
+matches the full
+nearly matches
+deviation directions of
+co-vary instead
+instead rise
+single resource
+stability
+Low-Rank Structure in Long-Context Attention
+
+[review2: D.9.6 (S65 method 3')]
+stable ::: numerically stable|numerical stability ::: numerical-analysis usage
+
+[downstream notes (S38, S40, S52, S69, S51)]
+reproduces the full-history subspace
+nearly the same attention distribution
+determines the subspace
+span the same subspace
+spans the same subspace
+which of the two dominates
+better directions make
+make the summary worse
+make the operator worse
+
+[edit-ai]
+delve
+leverage ::: \(leverage\)|leverage, drawn|Leverage ranks|by energy \(leverage ::: noun: the leverage (energy-ranked) key set of App C controls, not the verb
+novel paradigm

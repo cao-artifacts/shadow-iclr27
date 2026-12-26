@@ -1,0 +1,47 @@
+{
+ "step": "S21",
+ "written_utc": "2026-09-25T02:21:30Z",
+ "written_before": "the full 5120-window test sweep (results/round1/S21/e3_kernels); the 320-window pilot reproduction run of this step was still running and none of its numbers had been read",
+ "disclosure": "The sign-split rule (8) and the weighted-kernel rules (9) were fixed by the round-1 plan (reviews/round1_steps.md, S21 review2 block) AFTER the 320-window scratch pilot of review2 (tail_pilot.json: g_neg .57/.36, g_pos .50/.69, T4 .0599/.0716, P2(t/2)^2 .0440/.0607 on Llama/Qwen). They are therefore not blind to that pilot; they are fixed here before the full test sweep. The gap-closure rule (3) was fixed in round 1 after the 48-window smoke test (e3_smoke.py).",
+ "aggregation": {
+  "protocol": "b4: per-window mean over the 32 query rows (anchor row included), windows averaged within cluster task:seq, clusters equal within task, tasks equal; 95% CI = cluster bootstrap within task, 2000 resamples, seed 202609102 (capagg / b4_aggregate). Test split seqs 4-7, both models separately, 5120 windows.",
+  "no_anchor_column": "the same with per-window means over rows 1..31 (anchor row 0 dropped); reported next to the main column",
+  "ratio_statistics": "gap-closure g and sign-split shares are ratios of b4 cluster means; their 95% CI resamples clusters jointly for numerator and denominator with the b4 RNG scheme (one integers() draw per task, tasks sorted)",
+  "favor_seeds": "FAVOR+ per-row errors of the 5 seeds are averaged per window (seed-mean realization error); per-seed cluster means and their spread are reported as well",
+  "signed_candidates": "raw Chebyshev and WLS rows with Z <= 0 (or non-finite error) are invalid; the main column keeps every row with its as-computed error (non-finite -> excluded and counted); a second column excludes invalid rows; the invalid-row fraction is reported",
+  "per_block_floats": "separable: features x (d_v+1) with d_v=128 and features C(8+n,n) for a degree-n polynomial in the 8 projected coordinates (45, 495, 3003, 12870) or M for random features; gate: m(d+d_v)+(d+d_v+1) averaged over test windows with m=N/128, N/64, N/16 (b4_test); dense: N(d+d_v) averaged over test windows"
+ },
+ "rule_gap_closure": {
+  "definition": "g_X = (e_P2 - e_X) / (e_P2 - e_diag), e = b4 cluster mean L2/Vmax on test (anchor rows included), local r=8 coordinates",
+  "rule": "candidate X 'closes the gap' iff on BOTH models e_X <= e_diag + 0.25 (e_P2 - e_diag), i.e. g_X >= 0.75 on both",
+  "only_threshold": "this is the only gap-closing threshold (review2 S21 (6) 'the only threshold is S21 (3)')",
+  "recorded_also": "S40 secondary reading: e_X <= 1.25 e_diag on both models (recorded, not a judgement of this step)",
+  "applies_to": "all separable candidates on r=8 coordinates; oracle-labeled candidates (oracle interval, WLS, shift_oracle, sign-split) are reported but are not separable realizations and cannot establish outcome B; full-dimensional FAVOR+ is compared with dense (its reference error is 0) and is reported separately",
+  "outcome_A_B": "Outcome B iff some non-oracle separable candidate closes the gap with S per-block states; else outcome A (wording 'among the realizations we tested', never impossibility)"
+ },
+ "rule_sign_split": {
+  "definition": "g_neg = (e_P - e_negexact)/(e_P - e_diag), g_pos = (e_P - e_posexact)/(e_P - e_diag), interaction = 1 - g_neg - g_pos; P = P2 (primary) and P2(t/2)^2; negexact uses e^t where t<0 and P where t>=0, posexact the reverse",
+  "rule": "a side dominates iff its share is >= 0.60 on BOTH models and the other side's share is <= 0.40 on BOTH models; otherwise 'both sides contribute', described per model (which side is larger on each model)",
+  "primary": "P2; P2(t/2)^2 and the gated P2 remainder (gate 1/128 + local8 P2 remainder vs gate 1/128 + local8 exact remainder) are descriptive",
+  "note": "fixed after the 320-window review2 pilot (see disclosure)"
+ },
+ "rule_weighted_kernel": {
+  "bound": "prop:weighted: ||o_hat_i - o_i|| / Vmax_i <= 2 h_i Gamma_i / M_i",
+  "dense_version": "Gamma_i = sum_j p_a(j)|g_ij - exp(x_ij)|, x = u_i.w_j, M_i = sum_j p_a(j) exp(x_ij), h_i = dense history mass; compared with the error against dense",
+  "projected_version": "Gamma_i = sum_j p_a(j)|g_ij - exp(t_ij)|, M_i and h_i of the diagnostic row; compared with ||o_X - o_diag||/Vmax",
+  "violation": "actual > bound * (1 + 1e-9) + 1e-12 (float64 rounding allowance); must be 0 for both versions, otherwise an implementation bug",
+  "rows": "ratio quantiles and Spearman on rows 1..31 (the anchor row has bound 0 and error 0 up to rounding); all-row values reported as well",
+  "loose_rule": "decided on the dense version of P2: if the median of bound/actual exceeds 10 on at least one model, App B keeps only the qualitative sentence",
+  "rank_rule": "decided on the dense version of P2: if Spearman(h_i Gamma_i / M_i, err) < 0.5 on at least one model, the text says 'the weighted kernel error bounds but does not rank the output error'",
+  "per_realization": "the same two verdicts are recorded for every realization, descriptive"
+ },
+ "pilot_reproduction": {
+  "subset": "seq 4; Llama layers 0,4,...,24, Qwen layers 0,4,...,32; both captured heads; quarter and late windows (140 + 180 = 320 windows); rows 1..31; pooled row means (as tail_pilot.py)",
+  "targets": {"taylor4": [0.0599, 0.0716], "p2s2": [0.0440, 0.0607], "taylor6": [0.0531, 0.0640], "g_neg": [0.57, 0.36], "g_pos": [0.50, 0.69], "wdefect_neg_proj": [0.110, 0.112], "wdefect_pos_proj": [0.195, 0.326]},
+  "tolerance": 0.0005,
+  "note": "g_neg/g_pos targets are rounded to two decimals in the plan; tail_pilot.json has .565/.36 and .495/.687, which are compared at +-.0005"
+ },
+ "fixed_interval": "B = model-level p99 of the per-row local r=8 max|t| over all results/b0 windows (dev split): Llama 16.46507522583008, Qwen 21.859148902893086 (code/round1/S21/fixed_interval.py)",
+ "shift_choice": "shift_gauss: s_i = sum_j p_a(j) t_ij^2 (mean of t under e^t tilting if t were Gaussian under p_a; computable from the 45 P2 states); shift_oracle: s_i = mean of t under the diagnostic's history attention (oracle)",
+ "wls_choice": "oracle: per-window degree-n polynomial in t minimizing sum_ij p_diag(i,j) ((q(t_ij) - e^{t_ij}) / M_i)^2, p_diag the diagnostic's history-conditional attention"
+}

@@ -1,0 +1,2013 @@
+{
+ "schema": "fresh_struct-prereg-v1",
+ "title": "Operator-level structural replication (fixed-rank pairs, restricted basis, exact-set correction, projected-only and sink controls) on frozen fresh inputs and a third model",
+ "written_utc": "2026-11-12T00:04:24Z",
+ "written_before": "any capture or operator-level analysis of the Set A items, the Set B items or the Mistral training items; the only operator-level numbers computed by this work package are the dry-run checks on the ARCHIVED test sequence niah_4 (results/rebuttal/fresh_struct/dryrun) and the geometry reproduction on the ARCHIVED training items 0-1 (results/rebuttal/fresh_struct/geometry_check)",
+ "statement_of_knowledge": {
+  "end_to_end_known": "The end-to-end task results of the Set A items are known: they are S49 fresh inputs, and the S56 confirmation run (results/shadow_fresh, results/e2e_fresh) scored the first n confirm items per task on Llama-3.2-3B, Qwen3-8B-Base and Mistral-7B-v0.3, plus exact-only pilots of the first 20 Mistral items per old task. Those runs logged gate errors at m = N/4 only.",
+  "operator_level_never_run": "No operator-level (structural) analysis of any Set A, Set B or Mistral-training item has ever been run: no capture of these items exists, and no local/global basis, P2, restricted basis, captured variance, exact-set or sink quantity has been computed on them.",
+  "selection_by_index_only": "Items are chosen by index only, by the rules below, without looking at any result of any kind (task scores, gate errors or anything else)."
+ },
+ "item_rules": {
+  "setA": {
+   "rule": "I16 = the first 16 indices, in ascending order, i such that <task>_i is eligible (in the `confirm` or `pilot` role, i.e. not a zero-overlap conflict) for all five tasks (niah, vt, fwe, lb_hotpotqa, lb_2wikimqa) in all three runs fd_llama3b_16k_fresh, fd_qwen8b_16k_fresh, fd_mistral7b_16k_fresh of data/wl_fresh/MANIFEST.json",
+   "manifest": "data/wl_fresh/MANIFEST.json",
+   "manifest_sha256": "65b1d59ed7a6cb578455b283560e2ca0cede7d72377f5dcc61c33c0e448eda54",
+   "n_common_eligible": 70,
+   "items": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    16,
+    21,
+    22,
+    23,
+    27
+   ],
+   "sequences_per_model": 80,
+   "same_items_for_all_models": true,
+   "note": "synthetic item i has the same needles/definitions/word pool and question in the three runs (same seed and index); LongBench item i is the i-th eligible record of each model's run"
+  },
+  "mistral_train": {
+   "rule": "the next two common eligible indices after I16, ascending",
+   "items": [
+    28,
+    31
+   ],
+   "sequences": 10,
+   "training_windows_per_head": 20,
+   "purpose": "fit R and the frozen global basis of Mistral-7B-v0.3 exactly as the main campaign fitted them for Llama/Qwen on development items 0-1; never analysed"
+  },
+  "setB": {
+   "rule": "items 0..15 of each synthetic task (niah, vt, fwe) of the frozen run dirs data/wl_rebuttal/setb/fd_{llama3b,qwen8b,mistral7b}_16k_setb (16,384 tokens; built by code/rebuttal/setb from books never used in development). If a run dir is absent at bundle time, that model's Set B is skipped and reported as not run; the sha256 of every Set B file is recorded in BUNDLE.sha256.",
+   "items": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "tasks": [
+    "niah",
+    "vt",
+    "fwe"
+   ],
+   "sequences_per_model": 48,
+   "manifest": "data/wl_rebuttal/setb/MANIFEST.json",
+   "manifest_sha256": "42696b1677c53e49ec1f2fee85f3bb095c89aeaa4423867c6e0e565c130f896d",
+   "builder": "code/rebuttal/setb (README.md: per-item distinct filler segments of Gutenberg #1023/#599/#1400; VT items renumbered 0..15, generator indices in setb_provenance)"
+  },
+  "b6sub_subset": {
+   "rule": "the basis-layer support controls (b6_subspace) run on the first 8 indices of I16 only, to bound CPU time",
+   "items": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    11
+   ]
+  }
+ },
+ "models": {
+  "llama": {
+   "hf": "unsloth/Llama-3.2-3B",
+   "revision": "d4446454d87d51aa42e1fb174f25acc5f8762331",
+   "layers": 28,
+   "query_heads": 24,
+   "kv_heads": 8,
+   "captured_query_heads": [
+    0,
+    12
+   ],
+   "captured_kv_heads": [
+    0,
+    4
+   ],
+   "model_manifest": "data/wl_fresh/fd_llama3b_16k_fresh/model_manifest.json",
+   "model_manifest_sha256": "fee9992657011451977b6a698f59cb77178181bd47a0aa04904c1979fb1c7d06"
+  },
+  "qwen": {
+   "hf": "Qwen/Qwen3-8B-Base",
+   "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+   "layers": 36,
+   "query_heads": 32,
+   "kv_heads": 8,
+   "captured_query_heads": [
+    0,
+    16
+   ],
+   "captured_kv_heads": [
+    0,
+    4
+   ],
+   "model_manifest": "data/wl_fresh/fd_qwen8b_16k_fresh/model_manifest.json",
+   "model_manifest_sha256": "3407d296c4abf19792455cfd709081b6dd134a266a421a429631ccc2798746e3"
+  },
+  "mistral": {
+   "hf": "mistralai/Mistral-7B-v0.3",
+   "revision": "caa1feb0e54d415e2df31207e5f4e273e33509b1",
+   "layers": 32,
+   "query_heads": 32,
+   "kv_heads": 8,
+   "captured_query_heads": [
+    0,
+    16
+   ],
+   "captured_kv_heads": [
+    0,
+    4
+   ],
+   "model_manifest": "data/wl_fresh/fd_mistral7b_16k_fresh/model_manifest.json",
+   "model_manifest_sha256": "1f1608868300fa8daf5b22b25bed81d75039a9e90df5251ad40ee4245f4caf6f"
+  }
+ },
+ "environment": {
+  "image": "runpod/pytorch:1.2.0-rc.162-cu1281-torch2130-ubuntu2204-cluster",
+  "python": "3.12",
+  "torch": "2.13.0 (+cu129 on the archived pods)",
+  "transformers": "4.57.6",
+  "huggingface_hub": "0.36.2",
+  "numpy": "2.5.2 on the archived pods",
+  "gpu": "1x NVIDIA H100 80GB HBM3 or H200 (S37: re-captures on H200 were bit-identical to the archived H100 captures)",
+  "tf32": "off (capturer asserts; analyses export NVIDIA_TF32_OVERRIDE=0)",
+  "fallback": "code/rebuttal/fresh_struct/pod/requirements_pod_fallback.txt"
+ },
+ "capture": {
+  "tool": "code/rebuttal/fresh_struct/runpod_capture_r3m.py (= S28 runpod_capture_r3.py + mistral family mapping; default head plan)",
+  "heads": "query heads 0 and Hq/2 of every layer, K/V by the GQA map",
+  "dtype": "bf16 Q/K/V of all positions",
+  "verification": "independent fp32 tiled causal attention vs the native o_proj input, relative Frobenius < 5e-2 per layer (archived FAIL_TOL)",
+  "windows": "quarter (N//4//32)*32 and late (N//32-1)*32, 32 queries, anchor = first query (h2lab.window_spec)"
+ },
+ "geometry": {
+  "llama_qwen": {
+   "file": "iclr.rank/data/geometry_compact.npz",
+   "sha256": "53617ff714b2d944893f573848849d8240efb3e2c0d72443c849914c2f7404b7",
+   "use": "unchanged (fitted on development items 0-1 by structure_h2.fit_geometry)",
+   "reproduction": {
+    "report": "results/rebuttal/fresh_struct/geometry_check/compare_vs_archived.json",
+    "result": "fit_geometry_fresh.py fit on the archived captures, items 0-1: 128/128 units bitwise equal to the archived npz"
+   }
+  },
+  "mistral": {
+   "rule": "fit_geometry_fresh.py fit on the mistral_train captures: structure_h2.weighted_key_stats, whitening (eigenvalue floor max(tr/d * 1e-6, 1e-12)), eigenbasis; 20 windows per head; merged into a copy of the archived npz with the Llama/Qwen arrays verified bitwise unchanged"
+  }
+ },
+ "analyzers": [
+  {
+   "name": "t6a",
+   "spec": "code/round2/T6/t6a_projected.py:analyze",
+   "group": null,
+   "device": "cpu",
+   "dtype": "float64",
+   "workers": "nproc - 4 on the pod (CPU lane)",
+   "omp_per_worker": 1,
+   "save_npz": true,
+   "collections": [
+    "setA",
+    "setB"
+   ],
+   "items": "collection items",
+   "tasks": "collection tasks",
+   "windows": "quarter,late",
+   "conditional_on_file": null,
+   "purpose": "(c) exact-set correction p2/diag/gate128_{zero,p2,exactexp} + T6c support controls; (d) projected-only and sink arms",
+   "gate": {
+    "ref": "results/round2/T6/t6a/{model}/summary.jsonl",
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-10
+   },
+   "primary_keys": [
+    "p2",
+    "diag",
+    "gate128_zero",
+    "gate128_p2",
+    "gate128_exactexp",
+    "gate128_p2_projexact",
+    "sink_only_p2",
+    "hprime128_p2"
+   ]
+  },
+  {
+   "name": "t6b",
+   "spec": "code/round2/T6/t6b_basis.py:analyze",
+   "group": null,
+   "device": "cpu",
+   "dtype": "float32",
+   "workers": "nproc - 4 on the pod (CPU lane)",
+   "omp_per_worker": 1,
+   "save_npz": true,
+   "collections": [
+    "setA",
+    "setB"
+   ],
+   "items": "collection items",
+   "tasks": "collection tasks",
+   "windows": "quarter,late",
+   "conditional_on_file": null,
+   "purpose": "(b) restricted basis, full-history and global bases, r8 capture; (d) sink-excluded restricted basis",
+   "gate": {
+    "ref": "results/round2/T6/t6b/{model}/summary.jsonl",
+    "abs_tol": 1e-05
+   },
+   "primary_keys": [
+    "local.r8.exactexp",
+    "global.r8.exactexp",
+    "anchor_only.r0",
+    "f0.007812.restricted.r8",
+    "f0.007812.hprime.r8"
+   ]
+  },
+  {
+   "name": "h2lab",
+   "spec": "h2lab",
+   "group": "gpu32",
+   "device": "cuda",
+   "dtype": "float32",
+   "workers": 2,
+   "omp_per_worker": 2,
+   "save_npz": true,
+   "collections": [
+    "setA",
+    "setB"
+   ],
+   "items": "collection items",
+   "tasks": "collection tasks",
+   "windows": "quarter,late",
+   "conditional_on_file": null,
+   "purpose": "(a) fixed-rank global->local pairs (global/local r1..r16, exactexp and P2, per row with --save-npz)",
+   "gate": {
+    "ref": "results/round1/S20/b0_test/{model}/summary_shard*.jsonl",
+    "abs_tol": 0.0001,
+    "abs_tol_cpu": 1e-05
+   },
+   "primary_keys": [
+    "local.r8.exactexp",
+    "local.r8.p2",
+    "global.r8.exactexp",
+    "global.r8.p2",
+    "global.r1.p2",
+    "global.r1.exactexp"
+   ]
+  },
+  {
+   "name": "b4",
+   "spec": "b4",
+   "group": "gpu32",
+   "device": "cuda",
+   "dtype": "float32",
+   "workers": 2,
+   "omp_per_worker": 2,
+   "save_npz": true,
+   "collections": [
+    "setA",
+    "setB"
+   ],
+   "items": "collection items",
+   "tasks": "collection tasks",
+   "windows": "quarter,late",
+   "conditional_on_file": null,
+   "purpose": "tab:operator candidates incl. gate.anchor_mass.f0.007812.drop and the restricted basis (paper's b4 path)",
+   "gate": {
+    "ref": "results/b4_test/{model}/summary.jsonl",
+    "abs_tol": 0.0001
+   },
+   "primary_keys": [
+    "anchor_only.r0",
+    "local.r8.exactexp",
+    "local.r8.p2",
+    "gate.anchor_mass.f0.007812.drop",
+    "gate.anchor_mass.f0.007812.anchor_only"
+   ]
+  },
+  {
+   "name": "b6sub",
+   "spec": "code/rebuttal/fresh_struct/analyzers/b6_subspace_all.py:analyze",
+   "group": null,
+   "device": "cpu",
+   "dtype": "float32",
+   "workers": "nproc - 4 on the pod (CPU lane)",
+   "omp_per_worker": 1,
+   "save_npz": true,
+   "collections": [
+    "setA"
+   ],
+   "items": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    11
+   ],
+   "tasks": "collection tasks",
+   "windows": "quarter,late",
+   "conditional_on_file": null,
+   "purpose": "(b) basis-layer support controls (tail/unif/next/pas/lev/geo/mm) and principal angles; S22 b6_subspace with the is_test gate neutralised",
+   "gate": {
+    "ref": "results/round1/S22/b6_subspace/test/{model}/summary.jsonl",
+    "abs_tol": 1e-05
+   },
+   "primary_keys": [
+    "local.r8.exactexp",
+    "f0.007812.restricted.r8",
+    "f0.007812.c.tail.r8",
+    "f0.007812.c.unif0.r8",
+    "f0.007812.c.next.r8"
+   ]
+  },
+  {
+   "name": "norms128",
+   "spec": "code/rebuttal/offline/norms128.py:analyze",
+   "group": null,
+   "device": "cpu",
+   "dtype": "float32",
+   "workers": "nproc - 4 on the pod (CPU lane)",
+   "omp_per_worker": 1,
+   "save_npz": false,
+   "collections": [
+    "setA",
+    "setB"
+   ],
+   "items": "collection items",
+   "tasks": "collection tasks",
+   "windows": "quarter,late",
+   "conditional_on_file": "code/rebuttal/offline/norms128.py",
+   "purpose": "W5: output-relative-error arms (vmax/onorm/rms/raw) of gate N/128 and N/64 (zero, drop, P2 remainder), local r8 P2/e^t, global r8 e^t, own top-k (drop, zero), gate N/16 and N/8 (code/rebuttal/offline); smoke-gated",
+   "gate": null,
+   "primary_keys": [
+    "vmax.gate.anchor_mass.f0.007812.anchor_only",
+    "onorm.gate.anchor_mass.f0.007812.anchor_only",
+    "onorm.local.r8.p2"
+   ]
+  },
+  {
+   "name": "qrow_budget",
+   "spec": "code/rebuttal/offline/qrow_budget.py:analyze",
+   "group": null,
+   "device": "cpu",
+   "dtype": "float64",
+   "workers": "nproc - 4 on the pod (CPU lane)",
+   "omp_per_worker": 1,
+   "save_npz": false,
+   "collections": [
+    "setA",
+    "setB"
+   ],
+   "items": "collection items",
+   "tasks": [
+    "niah",
+    "vt",
+    "fwe"
+   ],
+   "windows": "late",
+   "conditional_on_file": "code/rebuttal/offline/qrow_budget.py",
+   "purpose": "W1: question-row error vs exact budget up to m = N on the final (question) block of the synthetic items; question_start from the collection's own meta.json (QROW_META), preflight capture -> .npy -> meta hashes",
+   "gate": null,
+   "primary_keys": []
+  },
+  {
+   "name": "fastcfg",
+   "spec": "code/rebuttal/offline/fastcfg.py:analyze",
+   "group": null,
+   "device": "cpu",
+   "dtype": "float64",
+   "workers": "nproc - 4 on the pod (CPU lane)",
+   "omp_per_worker": 1,
+   "save_npz": false,
+   "collections": [
+    "setA"
+   ],
+   "items": "collection items",
+   "tasks": "collection tasks",
+   "windows": "quarter:128,late:128",
+   "conditional_on_file": "code/rebuttal/offline/fastcfg.py",
+   "purpose": "W3: 128-query blocks at fixed m (256..4096, N/4), one or four anchor rows, against 32-query blocks on the same rows; all five tasks; the late:128 window holds the question block of the synthetic items (question-row metrics via QROW_META); lowest priority, last in the CPU lane",
+   "gate": null,
+   "primary_keys": []
+  }
+ ],
+ "aggregation": {
+  "convention": {
+   "source": "results/round2/T6/rules.frozen.json",
+   "source_sha256": "771e61ef22fe1a5858065c1e8d4691b5aeb28c2cad75e96ebc9942395d87355b",
+   "key": "aggregation",
+   "text": {
+    "protocol": "b4 / S21 / S22 convention: window values averaged within cluster task:seq, clusters equal within task, tasks equal; 95% CI = cluster bootstrap within task, 2000 resamples, seed 202609102, b4 RNG scheme (tasks sorted, one integers() draw per task); test split only; every model separately",
+    "levels": "capagg.level_cluster_stat of err_mean (also le3 and the rows-1..31 no-anchor column, reported next to the main column; decisions use the main column)",
+    "paired": "per-window difference a - b, then the cluster mean and CI (S21 aggregate.multi_cluster_boot)",
+    "ratios": "closures and shares are ratios of cluster means; CI by resampling clusters jointly for numerator and denominator (S21 aggregate.multi_cluster_boot)",
+    "seeded controls": "unif, pas and mm seeds are averaged within the window before any aggregation (S22 convention)",
+    "window statistics": "medians over windows (numpy linear quantile, each window equal weight) and cluster means with CI",
+    "kernel error": "cluster mean and CI of the per-window mean over rows 1..31; pooled row medians reported as well",
+    "output keys": "aggregate.json: levels.<arm>.<model> and gap.<arm>.<model> (g, g_ci95, lo, hi, paired_minus_p2, g_ee = closure with gate128_exactexp as endpoint) mirroring results/round1/S21/e3_kernels/aggregate.json, plus t6a, t6b1, t6b2, t6c, kernel_error, repro, decisions blocks"
+   }
+  },
+  "implementation": "capagg.level_cluster_stat / paired_cluster_stat (= b4_aggregate, 2000 resamples, seed 202609102, clusters task:item, clusters equal within task, tasks equal) and T6 aggregate.multi_cluster_boot for ratios (closures, shares); S69 paired per-row changes use the with-anchor 32-row means for means/CIs and rows 1-31 for fractions/Spearman (a2_paired conventions); the S22 window quantiles (capture q50) are numpy linear quantiles over windows",
+  "split": "each collection is its own evaluation set (no fitting on it); every model separately",
+  "clusters_per_task": {
+   "setA": 16,
+   "setB": 16,
+   "b6sub": 8
+  }
+ },
+ "reporting_levels": [
+  {
+   "level": "setA.all_tasks",
+   "tasks": [
+    "niah",
+    "vt",
+    "fwe",
+    "lb_hotpotqa",
+    "lb_2wikimqa"
+   ],
+   "note": "primary replication on frozen fresh inputs, per model"
+  },
+  {
+   "level": "setA.filler_independent",
+   "tasks": [
+    "fwe",
+    "lb_hotpotqa",
+    "lb_2wikimqa"
+   ],
+   "note": "no shared book filler with development: fresh NIAH/VT items share 93-99% of their 8-grams with development inputs (same filler stream), FWE ~10% (shared word pool), LongBench <= 2% (rebuttal/diagnosis/experiment-recon.md sec. 4.4)"
+  },
+  {
+   "level": "setB",
+   "tasks": [
+    "niah",
+    "vt",
+    "fwe"
+   ],
+   "note": "synthetic items on new books (filler-independent NIAH/VT)"
+  },
+  {
+   "level": "per_task",
+   "note": "every quantity per task (cluster mean and interval over the task's items)"
+  },
+  {
+   "level": "per_item",
+   "note": "every quantity per item (mean over its windows) with the item ids, for every model"
+  }
+ ],
+ "expected": {
+  "sequences": {
+   "setA.llama": 80,
+   "setA.qwen": 80,
+   "setA.mistral": 80,
+   "setB.llama": 48,
+   "setB.qwen": 48,
+   "setB.mistral": 48,
+   "mistral_train.mistral": 10
+  },
+  "windows": {
+   "t6a.setA.llama": {
+    "windows": 8960,
+    "clusters": 80,
+    "windows_per_cluster": 112,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "t6a.setA.qwen": {
+    "windows": 11520,
+    "clusters": 80,
+    "windows_per_cluster": 144,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "t6a.setA.mistral": {
+    "windows": 10240,
+    "clusters": 80,
+    "windows_per_cluster": 128,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "t6a.setB.llama": {
+    "windows": 5376,
+    "clusters": 48,
+    "windows_per_cluster": 112,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "t6a.setB.qwen": {
+    "windows": 6912,
+    "clusters": 48,
+    "windows_per_cluster": 144,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "t6a.setB.mistral": {
+    "windows": 6144,
+    "clusters": 48,
+    "windows_per_cluster": 128,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "t6b.setA.llama": {
+    "windows": 8960,
+    "clusters": 80,
+    "windows_per_cluster": 112,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "t6b.setA.qwen": {
+    "windows": 11520,
+    "clusters": 80,
+    "windows_per_cluster": 144,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "t6b.setA.mistral": {
+    "windows": 10240,
+    "clusters": 80,
+    "windows_per_cluster": 128,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "t6b.setB.llama": {
+    "windows": 5376,
+    "clusters": 48,
+    "windows_per_cluster": 112,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "t6b.setB.qwen": {
+    "windows": 6912,
+    "clusters": 48,
+    "windows_per_cluster": 144,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "t6b.setB.mistral": {
+    "windows": 6144,
+    "clusters": 48,
+    "windows_per_cluster": 128,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "h2lab.setA.llama": {
+    "windows": 8960,
+    "clusters": 80,
+    "windows_per_cluster": 112,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "h2lab.setA.qwen": {
+    "windows": 11520,
+    "clusters": 80,
+    "windows_per_cluster": 144,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "h2lab.setA.mistral": {
+    "windows": 10240,
+    "clusters": 80,
+    "windows_per_cluster": 128,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "h2lab.setB.llama": {
+    "windows": 5376,
+    "clusters": 48,
+    "windows_per_cluster": 112,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "h2lab.setB.qwen": {
+    "windows": 6912,
+    "clusters": 48,
+    "windows_per_cluster": 144,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "h2lab.setB.mistral": {
+    "windows": 6144,
+    "clusters": 48,
+    "windows_per_cluster": 128,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "b4.setA.llama": {
+    "windows": 8960,
+    "clusters": 80,
+    "windows_per_cluster": 112,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "b4.setA.qwen": {
+    "windows": 11520,
+    "clusters": 80,
+    "windows_per_cluster": 144,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "b4.setA.mistral": {
+    "windows": 10240,
+    "clusters": 80,
+    "windows_per_cluster": 128,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "b4.setB.llama": {
+    "windows": 5376,
+    "clusters": 48,
+    "windows_per_cluster": 112,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "b4.setB.qwen": {
+    "windows": 6912,
+    "clusters": 48,
+    "windows_per_cluster": 144,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "b4.setB.mistral": {
+    "windows": 6144,
+    "clusters": 48,
+    "windows_per_cluster": 128,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "b6sub.setA.llama": {
+    "windows": 4480,
+    "clusters": 40,
+    "windows_per_cluster": 112,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "b6sub.setA.qwen": {
+    "windows": 5760,
+    "clusters": 40,
+    "windows_per_cluster": 144,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "b6sub.setA.mistral": {
+    "windows": 5120,
+    "clusters": 40,
+    "windows_per_cluster": 128,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "norms128.setA.llama": {
+    "windows": 8960,
+    "clusters": 80,
+    "windows_per_cluster": 112,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "norms128.setA.qwen": {
+    "windows": 11520,
+    "clusters": 80,
+    "windows_per_cluster": 144,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "norms128.setA.mistral": {
+    "windows": 10240,
+    "clusters": 80,
+    "windows_per_cluster": 128,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "norms128.setB.llama": {
+    "windows": 5376,
+    "clusters": 48,
+    "windows_per_cluster": 112,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "norms128.setB.qwen": {
+    "windows": 6912,
+    "clusters": 48,
+    "windows_per_cluster": 144,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "norms128.setB.mistral": {
+    "windows": 6144,
+    "clusters": 48,
+    "windows_per_cluster": 128,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "qrow_budget.setA.llama": {
+    "windows": 2688,
+    "clusters": 48,
+    "windows_per_cluster": 56,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "qrow_budget.setA.qwen": {
+    "windows": 3456,
+    "clusters": 48,
+    "windows_per_cluster": 72,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "qrow_budget.setA.mistral": {
+    "windows": 3072,
+    "clusters": 48,
+    "windows_per_cluster": 64,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "qrow_budget.setB.llama": {
+    "windows": 2688,
+    "clusters": 48,
+    "windows_per_cluster": 56,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "qrow_budget.setB.qwen": {
+    "windows": 3456,
+    "clusters": 48,
+    "windows_per_cluster": 72,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "qrow_budget.setB.mistral": {
+    "windows": 3072,
+    "clusters": 48,
+    "windows_per_cluster": 64,
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe"
+    ],
+    "exact": true
+   },
+   "fastcfg.setA.llama": {
+    "windows": 8960,
+    "clusters": 80,
+    "windows_per_cluster": 112,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "fastcfg.setA.qwen": {
+    "windows": 11520,
+    "clusters": 80,
+    "windows_per_cluster": 144,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   },
+   "fastcfg.setA.mistral": {
+    "windows": 10240,
+    "clusters": 80,
+    "windows_per_cluster": 128,
+    "items": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     16,
+     21,
+     22,
+     23,
+     27
+    ],
+    "tasks": [
+     "niah",
+     "vt",
+     "fwe",
+     "lb_hotpotqa",
+     "lb_2wikimqa"
+    ],
+    "exact": true
+   }
+  },
+  "note": "exact counts asserted by pod_driver check (windows, clusters, windows per cluster, no duplicates, finite primary keys, no skips) for every analyzer x collection x model that ran"
+ },
+ "decision_rules": {
+  "application": "Every rule is applied unchanged, per model and per reporting level. Where an archived rule says 'both models', the fresh result is stated per model for all three models and as 'all three' jointly; no threshold is changed.",
+  "S69_fixed_rank": {
+   "verbatim": {
+    "source": "results/round1/S69/A2_paired.json",
+    "source_sha256": "38031ea765197e818aabe84e74693d5318c948b88a477748f7ed40c413b2b302",
+    "key": "branch.rule",
+    "text": "main pair global.r1->local_tilted.r8 only, with-anchor convention: A if both models mean dE_P2<0 and CI upper<0; B if both >0 and CI lower>0; C otherwise"
+   },
+   "pairs": "main pair global.r1 -> local.r8 (branch); descriptive pairs local.r1 -> local.r8, global.r8 -> local.r8 (the introduction's fixed-rank comparison), local.r4 -> local.r8; quantities mean dE_diag and dE_P2 with CIs",
+   "route": "h2lab analyzer rows (b0 candidate set) instead of the main-campaign H2 arrays; on the archived test split, capagg.paired_cluster_stat on the S20 h2lab rows reproduces the S69 numbers and intervals to every printed digit (recon sec. 3.2)"
+  },
+  "S21_rule3_gap_closure": {
+   "source": "results/round1/S21/prereg_rules.frozen.json",
+   "source_sha256": "7679d11697381fce14c62566dd6b71c3f849d4fa89fbcef9aba7cb29732bf077",
+   "key": "rule_gap_closure",
+   "text": {
+    "definition": "g_X = (e_P2 - e_X) / (e_P2 - e_diag), e = b4 cluster mean L2/Vmax on test (anchor rows included), local r=8 coordinates",
+    "rule": "candidate X 'closes the gap' iff on BOTH models e_X <= e_diag + 0.25 (e_P2 - e_diag), i.e. g_X >= 0.75 on both",
+    "only_threshold": "this is the only gap-closing threshold (review2 S21 (6) 'the only threshold is S21 (3)')",
+    "recorded_also": "S40 secondary reading: e_X <= 1.25 e_diag on both models (recorded, not a judgement of this step)",
+    "applies_to": "all separable candidates on r=8 coordinates; oracle-labeled candidates (oracle interval, WLS, shift_oracle, sign-split) are reported but are not separable realizations and cannot establish outcome B; full-dimensional FAVOR+ is compared with dense (its reference error is 0) and is reported separately",
+    "outcome_A_B": "Outcome B iff some non-oracle separable candidate closes the gap with S per-block states; else outcome A (wording 'among the realizations we tested', never impossibility)"
+   }
+  },
+  "T6": {
+   "verbatim": {
+    "source": "results/round2/T6/rules.frozen.json",
+    "source_sha256": "771e61ef22fe1a5858065c1e8d4691b5aeb28c2cad75e96ebc9942395d87355b",
+    "key": "decisions",
+    "text": {
+     "scope": "per model (llama, qwen), test split, m = N/128; each statement is made per model and the 'both models' summary is also given. Statements describe measured quantities only.",
+     "T6a_1_polynomial_localization": "e^t on H alone (projection unchanged) closes the realization gap iff closure(gate128_p2_projexact) >= .75 (the S21 rule-(3) threshold, the only gap-closing threshold)",
+     "T6a_2_omitted_directions": "restoring the omitted directions on H lowers the error further iff the CI of delta_BC has lower bound > 0; raises it iff upper bound < 0; else no detectable difference",
+     "T6a_3_reading": "on share_B_of_C (point estimate): >= .75 -> the projected-only correction captures most of the full-logit correction (the reviewer's 'polynomial-localization account strengthened'); <= .50 -> the full-logit correction is much better than the projected-only one (restoring omitted directions is an important part); otherwise both parts contribute",
+     "T6a_4_reference_dependence": "closure_ee of gate128_p2 and of gate128_p2_projexact, and closure of both, are reported with CIs; no threshold",
+     "T6a_repro": "closure(gate128_p2) must reproduce the archived S21 values .95357/.94414 (results/round1/S21/e3_kernels/aggregate.json gap.gate128_p2.<model>.g) to 1e-8 absolute",
+     "T6b1_1_sink_only": "sink-only correction closes the gap iff closure(sink_only) >= .75",
+     "T6b1_2_nonsink_increment": "the non-sink part of H adds a detectable reduction with positions 0-3 exact in both arms iff the CI of delta_ns has lower bound > 0",
+     "T6b1_3_reading": "on sink_share (point estimate): >= .90 -> sink-only correction captures nearly all of the gate's reduction (the reviewer's 'sink-conditioned account'); <= .50 -> sinks account for at most half of it; otherwise sinks account for more than half but not nearly all",
+     "T6b1_4_nonsink_alone": "the non-sink part of H alone closes the gap iff closure(gate128_minus_sink) >= .75",
+     "T6b1_5_sink_controlled": "with positions 0-3 exact in every comparator, the non-sink part of H closes the remaining gap iff sink_controlled_closure >= .75 (only when defined)",
+     "T6b1_statement": "report.md states plainly, per model, survival and inc_closure_ns: the share of the .954/.944 closure that survives the sink-in-all-arms control",
+     "T6b2_1_match_full": "the H' basis matches the full-history basis iff E[hprime] - E[local] <= .003 (paired point estimate, sweep B; the paper's all-head criterion)",
+     "T6b2_2_beats_global": "the H' basis beats the frozen global basis iff the CI of E[hprime] - E[global] has upper bound < 0",
+     "T6b2_3_gate_closure": "H' exact with full logits and P2 elsewhere closes the gap iff closure(hprime128_p2) >= .75 (sweep A)",
+     "T6b2_capture": "median and cluster mean (CI) of capture for H' and H, paired capture difference H' - H (CI), anchor mass of H'; descriptive, no threshold",
+     "T6b2_secondary": "hprime_rc (centre recomputed from the sink-excluded history): the same statistics, labelled as a different question; no decision",
+     "T6b2_N64": "the same statistics at m = N/64, descriptive",
+     "T6c": "supplementary and descriptive (not in the brief's arm list; requested by review.short.md Major 6 / D.7 Experiment B): per control, level, closure and the paired difference to the top-m arm of the same version; 'top-m outperforms control c' iff the CI of E[top-m arm] - E[control arm] has upper bound < 0"
+    }
+   },
+   "primary": [
+    "T6a_1_polynomial_localization",
+    "T6a_2_omitted_directions",
+    "T6a_3_reading",
+    "T6a_4_reference_dependence",
+    "T6b1_1_sink_only",
+    "T6b1_2_nonsink_increment",
+    "T6b1_3_reading",
+    "T6b1_4_nonsink_alone",
+    "T6b1_5_sink_controlled"
+   ],
+   "not_applicable": [
+    "T6a_repro (archived-value reproduction; replaced by the gate stage)"
+   ]
+  },
+  "S36_S53_restricted_basis": {
+   "S36": {
+    "source": "results/round1/S36/prereg.json",
+    "source_sha256": "0abe4915d77ba08fa327f54508394205a5470c195c33a6fde7e87b86d9f9d094",
+    "key": "decision_rule_(3)",
+    "text": {
+     "A": "share of pairs with test d_rf <= +.003",
+     "B": "share of pairs with test d_rg < 0",
+     "X": "share of pairs meeting both (d_rf <= +.003 and d_rg < 0)",
+     "evaluated_on": "the pooled 1,824 pairs (the sentence says 'of all 1,824 head-layer pairs'); per-model A, B, X are reported next to it and added to the sentence when a model falls into a lower category than the pool",
+     "categories": {
+      "all_heads": "A >= .80 and B >= .80 -> 'holds in X% of all 1,824 head-layer pairs'",
+      "most_heads": "min(A, B) in [.50, .80) -> 'holds in most heads', naming the layers and the ESS range of the exceptions",
+      "narrow": "min(A, B) < .50 -> narrow to the two heads: 'in the two heads per layer we examined first; the all-head audit shows the pattern in X% of head-layer pairs'"
+     },
+     "reading_note": "the spec text assigns 'both >= 80%' and 'both in 50%-80%'; the remaining mixed case (one >= .80, the other in [.50, .80)) is registered monotonically as 'most_heads' (a better share cannot give a weaker verdict); the literal reading (-> narrow) is reported alongside if that case occurs",
+     "exceptions": "pairs failing d_rf <= .003 or d_rg < 0: per-layer counts (layers with the highest failing share are named, all layers with >= 50% failing pairs listed), failure rate by test-ESS stratum [1,2), [2,4), [4,8), [8,16), [16,32), [32, inf), and the ESS median/IQR of failing vs passing pairs",
+     "fixed_heads_reference": "archived b4_test (S12): A = .750 / .694, B = .964 / .986, X = .732 / .681 (Llama / Qwen); the same shares recomputed from this run's check heads are reported next to the all-head shares",
+     "S53_note": "S53 replaces this absolute rule by criteria relative to the fixed heads (medians inside the fixed heads' cluster-bootstrap interval or within +-.05 energy / +-.001 error; A >= fixed - .10; B >= fixed - .05); S36 reports the inputs of those criteria but the S53 verdict and wording belong to S53"
+    }
+   },
+   "S53": {
+    "source": "results/round1/S53/prereg.json",
+    "source_sha256": "e26c84b1e790ddb2e2dc4c3af04a5ab74916cfc032cc2a4d396a71ba828b81d1",
+    "key": "rule",
+    "text": {
+     "unit": "each model separately (the plan quotes the fixed-head shares per model: 75%/69%, 96%/99%)",
+     "criterion_1": "for each of median(d_rf), median(d_rg) over pairs: the all-pair median lies inside the 95% cluster-bootstrap interval of the fixed-head median, or |all - fixed| <= .001; for each of median(E), median(M): inside that interval or |all - fixed| <= .05. The spec names the energy share; the mass share is added under the same tolerance as a stricter reading (all four must hold).",
+     "criterion_2": "A_all >= A_fixed - .10",
+     "criterion_3": "B_all >= B_fixed - .05",
+     "verdict": "'representative' if criteria 1-3 all hold in both models; otherwise 'fallback' for every model in which one of them fails",
+     "wording_representative": "change the two-head scope in setup.tex, mechanism.tex, abstract, intro (and the conclusion's scope sentence) to all heads for the statistics the audit covers (restricted basis, energy and mass shares, pairing of the gate and diagnostic errors), cite \\cref{app:allhead}, and write 'The same statistics over all 1{,}824 head-layer pairs have medians within Z of those of the two fixed heads (\\cref{app:allhead}).' with Z the largest |all - fixed| over the two models (error differences and shares reported separately). Results the audit does not cover (Sections 4, 5.3, 5.4, 6 and the appendix sweeps) keep the two-head scope.",
+     "wording_fallback": "'Across all heads, the restricted basis stays within .003 of the full-history basis in X\\% of head-layer pairs, against Y\\% for the two fixed heads; the pairs where it does not are those with diffuse anchor distributions, where both the diagnostic and the gate errors are high (\\cref{app:allhead}).' with the share of pairs meeting the mechanism by ESS stratum; the S01 two-head scope sentences stay",
+     "negative_results": "in either branch the pairs that fail (d_rf > .003 or d_rg >= 0) are reported as a scope boundary: their number, layers with >= 50% failing pairs, the ESS of failing vs passing pairs, and the diagnostic and gate errors by ESS stratum ([1,2), [2,4), [4,8), [8,16), [16,32), [32,inf); S36 prereg)",
+     "diffuse_claim_support": "a sentence that ties the failures to diffuse anchor distributions is written only if (i) the median ESS of failing pairs exceeds that of passing pairs in both models and (ii) the share of pairs meeting both conditions in the lowest ESS stratum exceeds that in the [8,16) stratum in both models; 'both errors high' additionally needs the median diagnostic and gate errors of the [8,16) stratum to exceed those of [1,2)"
+    }
+   },
+   "applied_here": "per model over head-layer pairs of the two captured heads: A = share with restricted - local <= +.003, B = share with restricted - global < 0 (per-pair cluster means over the collection's items), and the cluster-mean paired differences with CIs"
+  },
+  "S22_basis_controls": {
+   "verbatim": {
+    "source": "results/round1/S22/prereg.json",
+    "source_sha256": "04309500e6b626d0a5fbbd6b941ccb4683795d6d7518ec9d955ac910516693e7",
+    "key": "rules",
+    "text": {
+     "R1_repro": {
+      "what": "acceptance (1): re-computed values vs archived per window",
+      "maps": {
+       "dev_vs_results/b2": [
+        "local.r8.exactexp~local8_full",
+        "global.r8.exactexp~global8",
+        "anchor_only.r0~anchor_only",
+        "<tag>.restricted.r8~<tag>.local8_restricted",
+        "scalar <tag>.r8.E~<tag>.top8_energy_from_topm",
+        "scalar <tag>.T32~<tag>.anchor_tail_mass"
+       ],
+       "test_vs_results/b4_test": [
+        "local.r8.exactexp",
+        "global.r8.exactexp",
+        "random.r8.exactexp",
+        "anchor_only.r0",
+        "f0.007812.restricted.r8~local.r8.exactexp.restricted_f128",
+        "scalar <tag>.T32~<tag>.tail_mass"
+       ],
+       "dev_vs_results/b0 (extra, not in the acceptance)": [
+        "local.r{1,2,4,16}.exactexp",
+        "random.r{1,8}.{exactexp,p2}"
+       ]
+      },
+      "pass": "every window max|diff| <= 1e-4 over the mapped keys; >= 99% of windows <= 1e-5 (windows whose relevant eigengap gap_8/lambda_8 < 1e-3 may exceed and are counted: J for local-basis keys and the energy share, J_H of the same budget for restricted keys); cluster means of the restricted basis on test print as .0223 (llama) and .0289 (qwen) at 4 decimals; dev median energy share at 1/128 prints as .699 / .723 at 3 decimals"
+     },
+     "R2_subspace": {
+      "what": "acceptance (2)",
+      "statistic": "fraction of test windows whose largest principal angle between B8(J) and B8(J_H), m = N/128, is below 30 degrees",
+      "rule": ">= 0.50 in a model -> 'reproduce the full-history subspace' may be written for that model; otherwise the energy-capture + near-degeneracy wording (spec fallback sentence with X = median capture ratio tr(B_H^T J B_H)/sum_{i<=8} lambda_i(J), Y = median gap_8/lambda_8 of J, both test)"
+     },
+     "R3_davis_kahan": {
+      "what": "acceptance (3)",
+      "statistic": "fraction of test windows (m = N/128) with a non-vacuous Yu-Wang-Samworth Davis-Kahan bound 2 min(sqrt(8) eta, ||J_O||_F) / (lambda_8 - lambda_9) < sqrt(8) on ||sin Theta||_F (eta = ||J_O||_2); also reported: eta/gap_8 < 1 (S42/S52 definition) and 2 eta/gap_8 < 1",
+      "rule": "'essentially vacuous' iff the non-vacuous fraction is below 0.10 in both models -> S52 is written as the Ky Fan energy proposition"
+     },
+     "R4_controls": {
+      "what": "acceptance (4), main criterion = paired differences of the r=8 diagnostic error (test, m = N/128)",
+      "tail_rule": "D_tail = err(tail basis B8(J_O)) - err(restricted top-m). If the CI of D_tail contains 0 or the point estimate is below +.003, the model is 'tail_close': Sec 5.1 becomes 'the local directions are a property of the concentrated tilted distribution' and statements about key identity are removed (for that model if only one model is tail_close)",
+      "evidence_rule": "D_c = err(top-m) - err(control) for the three equal-m controls (b) unif (seed mean), (c) next, (d) pas (seed mean); if the CI upper bound is < 0 for all three, 'top-m beats the three equal-m controls' is listed as evidence",
+      "reported_also": "(a) tail, (e) lev and geo, (f) mm (seed mean) against top-m, same statistic"
+     },
+     "R5_self_centre": {
+      "what": "acceptance (5), test, m = N/128, cluster means of err_mean",
+      "rule_a": "if err(self) - err(local full r8) <= +.003: add 'Recomputing the center on H changes the error by X' with X = err(self) - err(restricted) (paired, CI)",
+      "rule_b": "if err(global r8) - err(self) < 0.5 * (err(global r8) - err(restricted)) (the advantage over the global basis shrinks by more than half): write 'determined by a small exact set together with the full-history tilted mean, which one anchor row provides'",
+      "else": "numbers only"
+     },
+     "A_tv": {
+      "what": "review-2 (A)",
+      "statistic": "per-row TV between the history-conditional distributions p ∝ p_a(j) exp(t_ij) induced by the restricted basis B8(J_H) (m = N/128) and by U_8(J), rows 1..31, pooled per model on test",
+      "rule": "median <= .05 and p90 <= .15 in both models -> 'induces nearly the same attention distribution' may be written (distribution level only, never as a subspace statement); otherwise only 'matches in diagnostic error'",
+      "reference": "TV of each basis to the dense history distribution p ∝ p_a(j) exp(u_i^T w_j) is reported as scale"
+     },
+     "B_r_sweep": "restricted (3 budgets) vs full-history basis for r in {1,2,4,8,16}: angles, capture, energy share, r-dim diagnostic error (descriptive; windows with m < 16 flagged for r = 16)",
+     "C_lev": {
+      "statistic": "E_top/E_lev per window (energy share of the top-m by mass over that of the top-m by leverage p_a ||U_8^T w_j||^2), test, m = N/128",
+      "rule": "cluster mean >= .90 in both models -> 'on average, the top keys by mass hold at least 90% of the energy that any m keys could hold'; the fraction of windows with ratio >= .9 is reported",
+      "check": "acceptance (7): E_lev >= E of top-m, unif0-2, next, pas0-2, geo in every window (tolerance 1e-12); any failure = bug"
+     },
+     "C_mass_matched": "(f): size/m, overlap with H, E, r8 error, reported; disjoint mass-matched sets are feasible only when T >= 1/2: the number of such windows is reported",
+     "G_shuffle": {
+      "what": "review-2 (g), m = N/128, per model, test decides, dev reported",
+      "statistics": "ratio_obs = E/M; ratio_shuf = mean over 3 shuffles of E_s/M_s (M_s == M bit for bit); Delta = ratio_obs - ratio_shuf; S = ratio_shuf - 1; cluster means and CIs",
+      "case_1": "CI(S) upper < 0 and (CI(Delta) contains 0 or |Delta| <= .03): E < M is explained by the weighting itself; keep 'consistent with high-mass keys pulling the tilted mean toward themselves' and replace 'an energy share equal to the mass share is the natural null expectation' by the shuffle null value",
+      "case_2": "Delta < 0, CI(Delta) upper < 0, |Delta| > .03: 'high-mass keys lie closer to the tilted mean than the same weights placed on randomly chosen keys'",
+      "case_3": "Delta > 0, CI(Delta) lower > 0, |Delta| > .03: delete 'does not show that a few keys shape the directions beyond their mass'; report the relative concentration and that E is still below M",
+      "else": "numbers only",
+      "check": "acceptance (8): M_shuf == M_obs bit for bit in every window and shuffle"
+     },
+     "D_rank_m": {
+      "check": "acceptance (9): on every window with m < d (d = 128): sum_{l>m} lambda_l(J) <= span_resid <= T max_O ||w_j||^2 (relative tolerance 1e-9 of tr J), also <= tr J_O in between",
+      "also": "S52: capture ratio >= energy share E_H at r = 8 in every window (must hold 100%)"
+     },
+     "E_random_seeds": {
+      "what": "review-2 (E), test only, seeds 20260911..20260915 (+ archived 20260910), r in {1, 8}",
+      "rule": "if for any seed and model the r=8 cluster-mean error differs from anchor-only r=0 by more than .005, or is below the global r=8 basis (.0430 / .0487), S40 rewrites 'The random basis reproduces the $r=0$ anchor-only baseline' and lists the range; otherwise App H gets 'Five further random draws change the random-basis diagnostic error by at most X' with X = max over the five seeds and both models of |mean(seed) - mean(20260910)| (cluster means, r = 8)",
+      "sec4_statistics": "Sec 4 convention (diag/a2_analyze.py): per cluster the median (and the share <= .03) over all rows of both models, clusters equal within task, tasks equal; range over seeds"
+     },
+     "T2_for_S62": {
+      "what": "data for the frozen S62 title rule T2 (decisions_round1.md section 4); S22 does not choose a title",
+      "statistic": "paired difference of ||sin Theta||_F (r = 8) between B8(J_H) and U_8 minus that between the mass-matched random subset basis (mm, seed mean) and U_8; test, m = N/128",
+      "rule": "T2 holds for a model if the CI upper bound < 0 ('smaller distance, CIs separated'); the error-based version is reported alongside"
+     }
+    }
+   },
+   "note": "descriptive readings of the basis-layer controls; R1_repro is replaced by the gate stage"
+  }
+ },
+ "gate": {
+  "control": "P3: re-capture niah_4 (Llama, Qwen) and s28_pod_check compare (layer 0 bit-equal or <= 1 bf16 ulp) and b4 (<= 2% relative or <= 5e-4 absolute per window mean) against the archive",
+  "analyzers": {
+   "t6a": {
+    "ref": "results/round2/T6/t6a/{model}/summary.jsonl",
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-10
+   },
+   "t6b": {
+    "ref": "results/round2/T6/t6b/{model}/summary.jsonl",
+    "abs_tol": 1e-05
+   },
+   "h2lab": {
+    "ref": "results/round1/S20/b0_test/{model}/summary_shard*.jsonl",
+    "abs_tol": 0.0001,
+    "abs_tol_cpu": 1e-05
+   },
+   "b4": {
+    "ref": "results/b4_test/{model}/summary.jsonl",
+    "abs_tol": 0.0001
+   },
+   "b6sub": {
+    "ref": "results/round1/S22/b6_subspace/test/{model}/summary.jsonl",
+    "abs_tol": 1e-05
+   },
+   "norms128": null,
+   "qrow_budget": null,
+   "fastcfg": null
+  },
+  "dryrun": "results/rebuttal/fresh_struct/dryrun (local CPU, archived niah_4): see reports/gate.json"
+ },
+ "deviations_from_archived_protocol": [
+  "16 items per task (archived test split: 4); intervals are therefore not comparable in width",
+  "Set A mixes `confirm` and `pilot` roles of S49 (both are fresh relative to development; roles matter only for S56)",
+  "Mistral geometry is fitted on two fresh items per task (no development split exists for Mistral)",
+  "(a) uses the h2lab route instead of the H2 arrays (identical on the archived test split)",
+  "b6_subspace runs through a wrapper that computes the extra random-basis seeds for every item (archived: seq 4-7 only)",
+  "h2lab and b4 run on the GPU in one capsweep pass (archived b0/b4: GPU float32 via their own scripts); t6a/t6b/b6sub on CPU as archived",
+  "offline analyzers (code/rebuttal/offline: norms128, qrow_budget, fastcfg) are new; qrow_budget/fastcfg read question_start only from the collection's own meta.json via QROW_META (qrow_budget.py preflight: capture -> .npy -> meta hashes before every pass)"
+ ],
+ "change_policy": "No item, rule or threshold changes after the first capture. Any later change is written to code/rebuttal/fresh_struct/DEVIATIONS.md with time and reason before the affected numbers are read.",
+ "code_sha256": {
+  "code/anchor/capsweep.py": "af0ba86783a352b27f0767d860e591fae92fe6c97e31ca61c80e854a9a2a5421",
+  "code/anchor/h2lab.py": "83ce578f0762c27fb53d37fd27ef462b9f09305d24951f615e105592021eef03",
+  "code/anchor/b4_confirm.py": "2383e4b8d02cba43a86f2b08281c0c71f29d0a964b7e0550779a1eaf13c69320",
+  "code/anchor/b0_sweep.py": "daecb63ac097eeb20b963ccdec984096f743742145da429888c9c773ba19d8f8",
+  "code/anchor/capagg.py": "ca59ddd0e40afe1a293f007d55d3caecc8848050d9439de148bc5cd580d6b2c7",
+  "code/anchor/b4_aggregate.py": "68652f93889f4bf5d7d58ab96d89b77d28a484cf42420d6e7814c52519558c21",
+  "code/anchor/rankstats.py": "33e381c9c94249576855c8c0031ef2c86812d0b8828805654a8c4dfa5cca79fb",
+  "code/round2/T6/t6a_projected.py": "b61a27bbe1b146df88ba45e812bbac8942d991b41c5af772a8f9cc65d6ced6b1",
+  "code/round2/T6/t6b_basis.py": "ee37cf40ce58f2ff889f8dad126eb60fd607b0558933fd597eac3d33a7218d24",
+  "code/round2/T6/aggregate.py": "d4823efb62dca0e58439f810544cb5a1b46378a6b44c89f4312c5250e285cc07",
+  "code/round1/S22/b6_subspace.py": "0287da2caaeab52ecd0632b4eae28c01c9f539d543d5e7d4dfeed775c9fb6c7a",
+  "code/round1/S22/aggregate.py": "23a02f76ad0979bdec090e8e5b19b937df6567753aef38df1a5c0a4409ecf559",
+  "code/round1/S21/aggregate.py": "6a236124f5e54784ae746908426cef8315def1c4673f0f5ee90aa6e79ce2bc95",
+  "code/anchor/diag/a2_paired.py": "b54ba531e088efa4d582a94be73cc62618a80367ec041b9e8495b27532a3a536",
+  "code/round1/S28/runpod_capture_r3.py": "67767594ff902276dda00e9ed6c95b06744d611cd74a18c69fc07d5267232465",
+  "code/round1/S28/s28_pod_check.py": "3fdae3bd977c0ca814a27bfcd0466b2d9b32b3c4154cb306daddf14282a237e4",
+  "code/round1/S28/capture_io.py": "05aa08be181abae5b0802843e8deef8e7d306ab2993ec98870b8fed5c0a1bf2b",
+  "code/main_campaign/code/runpod_capture.py": "957c8acab0105c99d00bab3b8b7b39ad48a3face9d33e4061f218d472f2522e6",
+  "code/main_campaign/code/capture.py": "c25500e3f993ba0b6b099eddc09caec2e87b42515889625bf11fcf70a8cb69ed",
+  "code/main_campaign/code/fulldepth_models.py": "dabbc95111c2f3c9c906734d14f5c2517083d2aaf1981dcd8d6b7cdfdbb37be7",
+  "code/main_campaign/code/fulldepth_workloads.py": "668644d4ca3f1250d53030874aa9e5c98a6f0121f516ab0c02c87b0e9b5fbd48",
+  "code/main_campaign/code/structure_h2.py": "1214de936047d69678b165f80aff347ce9a34b7ad1f6931816db4d4bb8281f7f",
+  "code/main_campaign/code/structure_campaign_common.py": "1a59e6c7b8805525dbc083057e919e922be46ca8e09bc6f2b54d2f65422fcb28",
+  "code/rebuttal/fresh_struct/runpod_capture_r3m.py": "a6d41e7c0645d9c90df8c7a04d56ae6a394a054a74f8c5410e1ad39e90f50ce1",
+  "code/rebuttal/fresh_struct/fit_geometry_fresh.py": "b8c199253472068ced66426eb118453f95a08e0189586ea87fcfa6608917dd75",
+  "code/rebuttal/fresh_struct/analyzers/b6_subspace_all.py": "da42a1630f971d16c7aa12dea3a4a10736d446a7542ab97124cdc84087031903",
+  "code/rebuttal/fresh_struct/pod_driver.py": "bb95227c5d03c50e10d3227eb366f7b8c8fdd8d366a4c894f3d25cc9ee761d82",
+  "code/rebuttal/fresh_struct/pipeline.json": "b674a776a31568eab79f32d33787af902fa817e53b0b404a7eb7d1f7a3c60867",
+  "code/rebuttal/fresh_struct/pod/p2_setup.sh": "ae213cd5ac519204cdfd6f3978cf6d057023b5726b4c79736e2c8e9977e91147",
+  "code/rebuttal/fresh_struct/pod/run_stage.sh": "bfd9e3c23ed8398a693cb0e9aa0d6fb443f89e6422eb3c6c2a94b12510adbf03",
+  "code/rebuttal/fresh_struct/pod/download_models.py": "c983273904ea049958c2b8f893aea2a4f271718ce90ed8938ba8c4437e137adc",
+  "code/rebuttal/fresh_struct/pod/requirements_pod_fallback.txt": "14e883719865aba7a598b1b382042bc57353175b09662891e9f63d9d55353ed7",
+  "code/rebuttal/fresh_struct/make_bundle.sh": "835220517c1936e616cf737de65737ce60aae5d6daaf20789cdbd6711bc1c8fd",
+  "code/rebuttal/fresh_struct/tests_runpod_capture_r3m.py": "e7e2173c8fe4c7367c4b35c407ec321ebdea111053cdeec6275af7ccf7a78312",
+  "code/rebuttal/offline/norms128.py": "0f9429c320a1bbdeb68332126bf2b00dd64cd4fe0dbf34afbcd454baa4c071a1",
+  "code/rebuttal/offline/qrow_budget.py": "b5ac23d5e779360864dcccec4021753ae0948c91efdb3c3a3761425f75b8a20d",
+  "code/rebuttal/offline/fastcfg.py": "daa98632a48d4fae20ca31613ae104adf1c8e56ad6d1330a1dc3d79196eb7c3d",
+  "code/rebuttal/offline/gatecore.py": "4a4d9586a1189e3b4924bf330ed61c01930a0b6643a44ecb36c2b205663f9406",
+  "code/rebuttal/offline/common.py": "9bdbcaaff670c6b8bdc8d16c8deb7a8e05bc2f8008cf5056c037340dc1a4b8d4",
+  "data/wl_rebuttal/setb/MANIFEST.json": "42696b1677c53e49ec1f2fee85f3bb095c89aeaa4423867c6e0e565c130f896d",
+  "data/wl_rebuttal/setb/SHA256SUMS": "db87fd48e24b71e7748e0ef8a7836f47b2e54d38903d813e749c3907fcc67682",
+  "iclr.rank/code/runpod/e2e_setup.sh": "89ed9e114ce99d1ad2d0c008ca28556d9b13b8160276748e496ed5257ebddf16"
+ }
+}

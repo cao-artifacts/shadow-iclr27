@@ -1,0 +1,23 @@
+# Python 3.12. Pinned to the versions recorded on the GPU pods that produced the paper's results:
+#   torch / transformers / numpy: the `versions` field of every results/e2e_r2 unit JSON and
+#   data/provenance/runpod_20260908/setup.json; huggingface-hub: code/runpod/e2e_setup.sh and
+#   code/main_campaign/commands/runpod_setup.sh. Both pod generations started from the image
+#   runpod/pytorch:1.2.0-rc.162-cu1281-torch2130, whose torch build is 2.13.0+cu129.
+# For the GPU scripts, install the CUDA build of torch 2.13.0 that matches your driver (the pods used +cu129).
+torch==2.13.0
+transformers==4.57.6
+huggingface-hub==0.36.2
+numpy==2.5.2
+
+# Tokenizer dependencies of the two pinned models. e2e_setup.sh installed them unpinned; the round-2
+# setup log (results/e2e_r2/logs_podA/setup.log) shows sentencepiece 0.2.2 and protobuf 7.36.1.
+sentencepiece
+protobuf
+
+# Only needed by code/anchor/fd_anchor_stats.py (summary.png) and by the figure scripts in figures/.
+# No version was recorded; tested with matplotlib 3.10.8.
+matplotlib
+
+# Only needed by code/anchor/b3_predictor.py (retracted budget predictor, context only, not used in the paper).
+# b5_predictor_e2e.py needs numpy only. Uncomment if you want to run b3_predictor.py.
+# scikit-learn

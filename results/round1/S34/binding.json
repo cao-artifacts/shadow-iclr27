@@ -1,0 +1,156 @@
+{
+ "analysis": {
+  "descriptive": [
+   "E5 versions",
+   "center - exact (E4/E5, lb97.5)",
+   "center - drop_1/4@a4 and center - drop_71/256@a4 (third remainder level of the S32 4-anchor row)",
+   "per task",
+   "same generated text",
+   "rel_q per input"
+  ],
+  "headline_arm": "never replaced without an author decision; not in any correction family (17a 5.3)",
+  "registered": "code/round1/S18/prereg_analysis.py: endpoint (E4 = PRIMARY_TASKS_DEV, delta .05, seed 20260726, B 2000) and s34_rule(endpoint(center - a4, E4), rel_q CI95 of center - a4)",
+  "rel_q_ci": "fd_anchor_pertask.pair (S08): task-equal-weight paired difference of rel_question_mean, stratified bootstrap 95% CI",
+  "script": "code/round1/S34/s34_analysis.py"
+ },
+ "arms": {
+  "descriptive_sensitivity": {
+   "arm": "fixed_mean_1/4_ctr_dsum@a4",
+   "condition": "run after the main arm only if the GPU-h held so far plus ~0.15 stays within the step cap (2.1)",
+   "inputs": "the 40 S19 smoke inputs (results/round1/S19/smoke_selection.json, 20 per model)",
+   "purpose": "size of the T-form effect (S73 direct-sum T and mu_out vs the r2 prefix form) end to end; not registered, never enters s34_rule, reported descriptively only"
+  },
+  "models": [
+   "fd_llama3b_16k",
+   "fd_qwen8b_16k"
+  ],
+  "n_inputs_per_model": 200,
+  "registered": "fixed_mean_1/4_ctr@a4",
+  "registered_note": "prereg_stamp.REGISTERED_ARMS['S34'] and 17a sec. 5.3; center='remainder': c_i = scale (q_i - q_a).kbar_O, kbar_O = sum_{j notin H} p_a(j) k_j / T_d by a direct masked sum, kbar where T_d < 1e-6; remainder T, log S0, mu_out in the r2 form (tail_sum='prefix', T = 1 - fp32 prefix sum): the arm name as registered; App F must state the r2 T form (17a 5.3 last line; S73 report sec. 5)",
+  "single_anchor_centred_arm": "not run (spec, review2)"
+ },
+ "authority": "confirmed by the author delegation of 2026-09-25 (17a sec. 5.3; S34 spec)",
+ "code_note": "the S73 versions of the r3 files (S73 options off by default; every r2 and S15 arm torch.equal to the S15 version); the same sha as S33's binding",
+ "code_sha256": {
+  "anchor_gate_r3.py": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f",
+  "fd_anchor_run_r3.py": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd",
+  "fulldepth.py": "2e52f0f13ea7a893353c6d15f7f6c9d07edffa31c5a6ced7e5da99d2178a0992",
+  "fulldepth_models.py": "dabbc95111c2f3c9c906734d14f5c2517083d2aaf1981dcd8d6b7cdfdbb37be7",
+  "pod_prep.sh": "41222bff955d5a00f780bd756825692e5d9ad1b9b80f5f2879e1aee6b765d13c",
+  "predictor_e2e.json": "1ddad469406c848676a3a8278ce2f71c6d811f044cde183270f0c390c0294d46",
+  "run_s34.sh": "b98afff9d58340ccf1a3ecacd8f46a8576aefc52737bd53e642e1e07f8225e3e"
+ },
+ "gpu": {
+  "cap_gpu_h": 2.1,
+  "cap_rule": "1.5 x plan estimate 1.4 GPU-h, pod-hours x GPUs while held",
+  "never_stop_or_terminate": true,
+  "pool": "code/round1/podpool.py acquire --step S34 --gpus 1 (H100 preferred)"
+ },
+ "outputs": {
+  "pod_checks": "results/round1/S34/podcheck_units/{regress,sens}/<run>/",
+  "stats": "results/round1/S34/",
+  "summary": "results/e2e_r3_center/summary.json",
+  "units": "results/e2e_r3_center/<run>/<seq>.fixed_mean_1-4_ctr_a4.json (spec path)"
+ },
+ "pod_regression": {
+  "arm": "fixed_mean_1/4@a4 (archived arm) with the r3 runner",
+  "criteria": "S19 (d): input_sha256 equal, cost_frac identical, |d rel_question_mean| <= .002, validation.passed; gen_ids identity reported (S19 H100 noise floor 119/120)",
+  "inputs": "the 40 S19 smoke inputs",
+  "order": "first phase of the pod queue, before the S34 arm",
+  "reference": "results/e2e_r2 units of the same inputs"
+ },
+ "prereg": {
+  "analysis_code": {
+   "fd_anchor_pertask.py": {
+    "path": "code/anchor/fd_anchor_pertask.py",
+    "sha256": "7710967316444147d5719fda06698f08c37bc2399da6578161ba73f991d90fcb"
+   },
+   "prereg_analysis.py": {
+    "path": "code/round1/S18/prereg_analysis.py",
+    "sha256": "714e38e8e65e3dfb540ffd994e3f44993bea02d36d263ebda41c4ae041d76356"
+   }
+  },
+  "authority": "confirmed by the author delegation of 2026-09-25",
+  "extra": {
+   "arm": "fixed_mean_1/4_ctr@a4",
+   "binding": "results/round1/S34/binding.json",
+   "code_anchor_gate_r3": "d7cad7b1ae05e69f05dd6401b9c2b11cf726c4e18247704e03fc869c2a69fb1f",
+   "code_fd_anchor_run_r3": "a4c3d26b4d26cbb6d331a233af013f354c5c226c8526652e4832e31ab42d78bd",
+   "reference_units": "e2e_r2"
+  },
+  "notes": {
+   "17a": {
+    "path": "docs/research_notes/17a_e2e_preregistration.md",
+    "sha256": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180"
+   }
+  },
+  "registered_utc": "2026-09-25T02:51:44Z",
+  "stamped_utc": "2026-09-25T05:58:14Z",
+  "step": "S34"
+ },
+ "reference_units": {
+  "a4": "results/e2e_r2/<run>/*.fixed_mean_1-4_a4.json",
+  "cross_pod_note": "S19 smoke passed (archived fixed_mean_1/4@a4 reproduced 40/40 on H100); pod regression above",
+  "drop_same_m": "results/e2e_r3/<run>/*.fixed_drop_1-4_a4.json (S32)",
+  "drop_same_mac": "results/e2e_r3/<run>/*.fixed_drop_71-256_a4.json (S32)",
+  "exact": "results/e2e_r2/<run>/*.exact.json"
+ },
+ "soft_gate": {
+  "decision": "RUN: the 95% CI is below 0 on both models (test and dev)",
+  "rule": "run if S24 shows kbar_O - kbar CI below 0 on both models at m=1/4 (4-anchor); N/A if S24 done and no improvement at 1/4",
+  "source": "results/round1/S24/b6_center/aggregate.json splits.<split>.paired['<model>|a4.f0.250000|kbarO-kbar']",
+  "values": {
+   "dev.llama": {
+    "ci": [
+     -0.0005292420703115945,
+     -0.00043655499007899727
+    ],
+    "diff": -0.0004838811429894032,
+    "rel_change": -0.09958239726672803,
+    "rel_ci": [
+     -0.10891764405290948,
+     -0.08984270844332377
+    ]
+   },
+   "dev.qwen": {
+    "ci": [
+     -0.0005302805416578276,
+     -0.0004938406887390501
+    ],
+    "diff": -0.0005122598562049593,
+    "rel_change": -0.11701704337465538,
+    "rel_ci": [
+     -0.12113356217997748,
+     -0.11280949813726134
+    ]
+   },
+   "test.llama": {
+    "ci": [
+     -0.0005643028800840575,
+     -0.00046072675513052496
+    ],
+    "diff": -0.0005107102682687691,
+    "rel_change": -0.10643339870035572,
+    "rel_ci": [
+     -0.11760224368964062,
+     -0.09601669961905289
+    ]
+   },
+   "test.qwen": {
+    "ci": [
+     -0.000535955367078557,
+     -0.0004889147964940827
+    ],
+    "diff": -0.0005119948126539162,
+    "rel_change": -0.12092474407566012,
+    "rel_ci": [
+     -0.12658383248847405,
+     -0.11547362430176408
+    ]
+   }
+  }
+ },
+ "spec": "reviews/round1_steps.md ### S34 (round-1 text + review2 amendments; review2 wins)",
+ "step": "S34",
+ "written_utc": "2026-09-25T05:58:14Z"
+}

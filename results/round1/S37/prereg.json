@@ -1,0 +1,68 @@
+{
+ "step": "S37",
+ "title": "Long-history operator-level budget scaling: m_eps(N) for N = 4K-128K (Llama-3.2-3B), up to 32K (Qwen3-8B-Base)",
+ "written": "2026-09-25, before any S37 capture, sweep or analysis output existed (no pod acquired yet)",
+ "spec": "reviews/round1_steps.md '### S37' (round-1 audited text; the S37 section has no review2 supplement); upstream S16, S19, S27, S28 notes; executed under the author's delegation of 2026-09-25",
+ "data": {
+  "main_llama": "data/wl/fd_llama3b_128k (131,008 tokens), niah/vt/fwe items 0-7 (24 sequences), one native bf16 prefill each",
+  "main_qwen": "data/wl/fd_qwen8b_32k (32,704 tokens; Qwen3-8B-Base native limit 32,768), niah/vt/fwe items 0-7 (24 sequences)",
+  "late_only_spec": "data/wl/fd_llama3b_32k and fd_llama3b_64k items 0-7: question block only (spec: 'if S16 also built Llama 32K/64K, only add their late windows')",
+  "late_only_supplement": "not in the spec, cheap, reported as supplementary: question block of fd_llama3b_{4k,8k}, fd_qwen8b_{4k,8k} items 0-7 and of fd_{llama3b,qwen8b}_16k items 0-3 (so that the 16K question point uses the same pipeline and grid for all 8 items)",
+  "control_16k": "data/wl/fd_{llama3b,qwen8b}_16k niah/vt/fwe items 4-7 (12 forwards per model), S27 windows {1024,2048,4096,8192,12288,16320} + question block 16352, compared with results/round1/S27/per_window.jsonl",
+  "heads": "query heads 0 and Hq/2 (Llama 0/12, Qwen 0/16), every layer (28 / 36)",
+  "pipeline": "code/round1/S28/runpod_capture_r3.capture_sequence(persist=False, layer_sink=...) on the S19 pinned environment (torch 2.13.0, transformers 4.57.6), TF32 forced off; each verified layer (fp32 tiled verification, tile 256, FAIL_TOL 5e-2) is handed as bf16 GPU tensors to the analyser; nothing but per-window scalars is kept",
+  "precision": "analyser in float64 on the GPU from the bf16 captured tensors (the same values a saved capture holds); dense reference = capsweep.Ctx.dense() in float64"
+ },
+ "windows": {
+  "block": "32 consecutive queries starting at history length N (queries [N, N+32)), causal inside the block, as S27",
+  "llama_128k_filler_primary": [4096, 8192, 16384, 32768, 65536, 130944],
+  "llama_128k_filler_secondary": [1024, 2048],
+  "qwen_32k_filler_primary": [4096, 8192, 16384, 32640],
+  "qwen_32k_filler_secondary": [1024, 2048],
+  "top_window_note": "the spec's '128K-32' is capped by the input length: the last full filler block before the question block is n-64 (Llama 130944 = 131008-64, Qwen 32640 = 32704-64), the analogue of S27's 16320 = 16384-64",
+  "filler_rule": "every filler window must end at or before question_start (asserted)",
+  "question_block": "late window: start = (n // 32) * 32 - 32 (Llama 128K 130976, 64K 65504, 32K 32736, 16K 16352, 8K 8160, 4K 4064; Qwen 32K 32672); question rows [question_start, n) (14-27 rows, asserted inside the block)"
+ },
+ "budgets": {
+  "absolute": [16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384],
+  "absolute_note": "superset of the spec's {64,128,256,512,1024,4096,16384} and S27's {16,...,4096}",
+  "fractions": ["1/128", "1/64", "1/32", "1/16", "1/8", "1/4"],
+  "fraction_to_m": "max(1, round(f N)) (Python round)",
+  "grid": "union restricted to m < N"
+ },
+ "selectors": {"first": "1-anchor: top-m by the block-first anchor weight p_a", "max4": "4-anchor: top-m by max over anchor rows {0,10,21,31} of p_a", "own": "per-query top-k of each query's own logits"},
+ "remainders": {"zero": "zero-order tilted mean (b4 anchor_only = e2e mean)", "drop": "keys outside H dropped"},
+ "metrics": {"l2v": "||o_hat_i - o_i|| / Vmax_i", "rel": "||o_hat_i - o_i|| / ||o_i||", "window_value": "mean over the 32 rows; question block also over its question rows (l2v_q, rel_q)"},
+ "saved_per_window": "errors on the m grid for every selector x remainder x metric, anchor tail masses T(m), true outside shares, the 64-point log-rank mass grid (r, T_first, T_max4, p_first, share_first), Vmax and ||o|| means (S27 b6_budget_scaling fields)",
+ "aggregation": "cluster = task:item; window values averaged within cluster (over layers and the 2 heads), clusters equal within task, tasks equal (as S27 / b4_aggregate)",
+ "eps_grid": {
+  "l2v": [0.01, 0.02, 0.03],
+  "rel": [0.02, 0.05, 0.10],
+  "note": "l2v {.01,.02,.03} is the spec's preregistered grid; rel {.02,.05,.10} follows S27 (S27 found that relative L2 decides and recommended reporting rel .05/.10 in S37)",
+  "headline": "rel .05 with the zero-order remainder, selectors first and max4 (S27's primary; S27 rule 'if the two metrics disagree, relative L2 decides' is carried over); every other cell is reported"
+ },
+ "m_eps": {
+  "primary_rule": "spec: interpolate the aggregated error curve e_N(m) linearly in log m and take the first point where it falls to eps: first grid point k with e <= eps; if k = 0 -> left-censored (m_eps <= m_min); if none -> right-censored (m_eps > m_max); else m_eps = exp(log m_{k-1} + t (log m_k - log m_{k-1})), t = (e_{k-1} - eps) / (e_{k-1} - e_k)",
+  "s27_rule_variant": "S27's rule (log m linear in log e between the same two points) is also reported for comparability with S27",
+  "censor_flag": "a cell (model x selector x remainder x metric x eps x N) is flagged when more than 20% of its windows are censored on their own curves, or when more than 20% of bootstrap replicates are censored at that N"
+ },
+ "alpha_fit": {
+  "model": "OLS slope of log m_eps(N) on log N over the uncensored primary N (at least 3, else not estimable)",
+  "bootstrap": "2000 replicates, seed 202609102, cluster resampling within task (tasks in sorted order, one rng.integers(0, n, (2000, n)) per task), whole pipeline recomputed per replicate; 95% percentile interval over replicates where alpha is estimable",
+  "sets": {"primary": "filler windows at the primary N of the main long input", "secondary": "all filler windows 1K-128K (1K-32K Qwen) of the main input", "question_rows": "question-block question rows, N from the late-only inputs + main input + 16K; different sequences per N (unpaired): bootstrap resamples each N's clusters independently"}
+ },
+ "decision_rule": {
+  "spec_3": "per model, selector (first, max4), remainder zero, metric, eps: 'linear' if the alpha CI contains 1 or its lower bound >= 0.9 -> 'the exact budget needed for a fixed error grows roughly linearly with N, so the saving is a constant factor up to 128K tokens' (Qwen: 32K); 'sublinear' if the upper bound < 0.9 -> report the measured alpha and recompute Table 8 (tab:app_cost) with the measured m_eps; otherwise 'between' (CI excludes 1, lower bound < 0.9 <= upper bound) -> report the measured alpha with its CI and no linear/sublinear claim; 'not_estimable' if fewer than 3 uncensored N or < 50% estimable replicates",
+  "headline_cells": "rel .05, zero, first and max4; if they disagree the sentence names each selector",
+  "fixed_m_rule": "Llama 128K filler windows, zero remainder, rel metric: ratio e(N=130944) / e(N=16384) at m = 1024 (paired on the same 24 sequences, joint cluster bootstrap), for first and for max4; if either point ratio > 2, every efficiency statement is limited to <= 16K tokens. Also reported at m in {64,...,16384}, l2v, drop, own.",
+  "negative_results": "if alpha's CI contains 1, only a constant factor is saved (C9) and abstract, introduction and conclusion must say so (S54); if the error runs away at long N, everything is limited to <= 16K and stated as a limitation"
+ },
+ "fixed_m": {"m": [64, 128, 256, 512, 1024, 4096, 16384], "curves": "error vs N for every selector x remainder x metric, cluster CI"},
+ "table8_measured": "tab:app_cost rows N in {4096, 16384, 32768, 65536, 131072 (measured at 130944)}: MAC ratio of eq:app_cost_ours ((n_a+1) d + d_v + 1) N + (64 d - d_v - 1) m + 1088 d + 32 (d_v + 1) over dense 64 d N + 1056 d with m = measured m_eps(N) (rel .05 and l2v .03, zero; n_a = 1 for first, 4 for max4), next to the m = N/4 rows",
+ "question_rows": "per N: question-row rel/l2v at m = N/4 and m = 1024; m needed to reach S27's matched e2e @a4 target (Llama .0581, Qwen .0482; results/round1/S27/aggregate.json question.<model>.b_e2e_target) with max4 and first",
+ "consistency_check_spec_1": {
+  "windows": "16K control (items 4-7, S27 windows): a window passes if every value common to both (selector x remainder x metric x m, question-row fields included) satisfies |new - S27| <= max(1e-4, 0.01 |S27|); PASS if >= 99% of windows pass (per model)",
+  "qkv": "relative Frobenius error of new vs archived Q, K, V <= 1e-3 on the archived capture files uploaded to the pod (niah_4 all layers, and layers {0, L/2, L-1} of the other 11 control items); bf16 sha256 fingerprints of every control layer and head compared with the archive for bit-equality",
+  "s28_pod_checks": "S28 (a)(b)(c) first-boot checks on this pod for both models (runpod_capture_r3 capture of niah_4 + s28_pod_check compare and b4) must PASS before the long runs"
+ }
+}

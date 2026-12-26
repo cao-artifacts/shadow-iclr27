@@ -1,0 +1,80 @@
+{
+ "step": "S27",
+ "title": "m_eps(N) within 16K on the existing captures (filler and question block separate), plus the matched question-row target",
+ "written": "2026-09-25, before any S27 sweep output existed",
+ "spec": "reviews/round1_steps.md section '### S27' including the '(review2 supplement)' block; the review2 text overrides round 1 where they conflict",
+ "data": {
+  "captures": "data/captures/{llama,qwen}/<task>_<seq>.L<layer>.pt (read-only), seqs 0-7 (all 8, i.e. 40 clusters per model), tensor heads 0 and 1 (Llama q-heads 0/12, Qwen 0/16), all layers",
+  "question_start": "data/wl/fd_{llama3b,qwen8b}_16k/meta.json question_start (synthetic tasks)",
+  "precision": "float64 on CPU (captures are bf16, cast to float64); dense reference = capsweep ctx.dense() in float64"
+ },
+ "windows": {
+  "scaling_windows": "32-query block starting at history length N in {1024, 2048, 4096, 8192, 12288, 16320}",
+  "synthetic": "niah/vt/fwe: all six scaling windows; each must contain no question row (asserted: start + 32 <= question_start); these are the 'filler' windows",
+  "longbench": "lb_hotpotqa/lb_2wikimqa: only windows with N <= N_item - 64 (spec)",
+  "question_block": "synthetic tasks only: the block [16352, 16384) (history N = 16352), analysed separately; question rows [question_start, 16384)"
+ },
+ "budgets": {
+  "absolute": [16, 32, 64, 128, 256, 512, 1024, 2048, 4096],
+  "fractions": ["1/128", "1/64", "1/32", "1/16", "1/8", "1/4"],
+  "fraction_to_m": "max(1, round(f * N)) (Python round, as b4_confirm / anchor_gate)",
+  "grid": "union of the two lists restricted to m < N; m >= N is exact attention (error 0 by construction) and is not part of the interpolation grid"
+ },
+ "selectors": {
+  "first": "top-m history keys by the block-first anchor's softmax weight p_a (b4 gate.anchor_mass)",
+  "max4": "top-m by the elementwise max of p_a over anchor rows {0, 10, 21, 31} of the block (as the e2e @a4 arms, anchor_gate.py)",
+  "own": "each query's own top-m logits (per-query top-k reference; needs full QK scoring)"
+ },
+ "remainders": {
+  "zero": "zero-order tilted-mean remainder, logit s_a(j) + scale*(q_i - q_a).kbar for every j outside H, tilt from the block-first anchor (b4 'anchor_only' = e2e 'mean')",
+  "drop": "keys outside H are dropped"
+ },
+ "metrics": {
+  "l2v": "||o_hat_i - o_i|| / Vmax_i (b4 L2/Vmax, Vmax_i = max_{j <= i} ||v_j||)",
+  "rel": "||o_hat_i - o_i|| / ||o_i|| (relative L2)",
+  "window_value": "mean over the 32 rows of the window (b4 convention); the question block additionally over its question rows"
+ },
+ "aggregation": "cluster = task:seq; window values averaged within cluster, clusters equal within task, tasks equal (tasks with at least one cluster at that N); code/anchor/b4_aggregate.py conventions",
+ "eps_grid": {
+  "l2v": [0.01, 0.02, 0.03],
+  "rel": [0.02, 0.05, 0.10],
+  "primary": {"l2v": 0.03, "rel": 0.05},
+  "rationale": "l2v grid = the grid S37 fixes; .03 is the paper's <=3% threshold. rel: .05 is close to the archived end-to-end question-row relative error of the deployed arm (.059 / .045, results/e2e_r2/*/summary.json, known before this sweep)"
+ },
+ "m_eps": "on the aggregated curve e_N(m) over the grid of N: first grid point k with e <= eps; k = 0 -> left-censored (m_eps <= m_min); no such point -> right-censored (m_eps > m_max); otherwise linear interpolation of log m against log e between points k-1 and k",
+ "alpha_fit": {
+  "model": "OLS slope of log m_eps(N) on log N over the uncensored N (at least 3 required, else 'not estimable')",
+  "bootstrap": "2000 replicates, seed 202609102, cluster resampling within task (tasks in sorted order, one rng.integers(0, n, (2000, n)) per task, as b4_aggregate.cluster_bootstrap), whole pipeline recomputed per replicate; 95% percentile interval over replicates where alpha is estimable; the share of estimable replicates and of replicates with the point estimate's set of uncensored N is reported",
+  "per_unit_check": "per window m_eps by the same rule on the window's own curve; per unit (model, task_seq, layer, head) OLS slope over its uncensored N (>= 3); median, IQR, and cluster-bootstrap 95% CI of the median"
+ },
+ "sets": {
+  "primary": "all: the five tasks (synthetic filler windows + valid LongBench windows), as the spec",
+  "robustness": ["synthetic: the three synthetic tasks only (24 clusters present at every N)", "longbench: the two LongBench tasks only", "per-unit slope median"]
+ },
+ "decision_rule": {
+  "applies_to": "primary set, primary eps of each metric, zero-order remainder, each model x selector x metric; headline selectors: first (operator-level representation of Sections 4-5) and max4 (the e2e selector); if their categories differ the sentence names each selector",
+  "categories": {
+   "proportional": "95% CI inside [0.8, 1.2]",
+   "sublinear": "upper bound < 0.8 (then Table 8 gets fixed-m rows)",
+   "superlinear": "lower bound > 1.2 (then every efficiency claim is limited to <= 16K)",
+   "too_short": "CI crosses 0.8 or 1.2: 'the range is too short to separate the exponent from 1'"
+  },
+  "metric_conflict": "relative L2 decides (spec)",
+  "robustness_conflict": "reported next to the primary result; the primary category is kept"
+ },
+ "fixed_m": {
+  "m": [256, 1024],
+  "curves": "error vs N for every selector x remainder x metric with the b4 cluster CI",
+  "q19": "ratio e(N=16320) / e(N=4096) at m = 1024 on the synthetic set (like-for-like: LongBench has no N = 16320 window), with the joint cluster-bootstrap CI; question block separately: e(16352, question rows) and e(16352, all rows) against filler e(16320) and e(4096)"
+ },
+ "question_rows": {
+  "a": "operator level: mean over question rows of rel (and l2v) for first and max4 with the zero-order remainder on the m grid of N = 16352; 24 synthetic clusters; also per task",
+  "b": "e2e matched target: results/e2e_r2/<run>/<seq>.<arm>.json for arms fixed_mean_1/4@a4 and fixed_mean_1/4, the 24 captured synthetic sequences (seq 0-7 x fwe/niah/vt), heads 0 and Hq/2, per_layer[].rel_report; per layer: mean over the 2 heads, cluster-equal within task, task-equal; overall: same weighting over (layer, head); contrast: the archived all-200-input rel_q (.059 / .045 for @a4)",
+  "c": "per layer ratio op(max4, N/4) / e2e(@a4) and op(first, N/4) / e2e(1/4); median and IQR over layers; also the ratio of the overall means",
+  "d": "m at which the aggregated operator question-row rel curve of first and of max4 reaches the (b) @a4 matched target (overall), by the m_eps interpolation rule; censored outside the grid; also a per-layer version (median over layers, censored count)",
+  "Z": "first + zero-order, rel, synthetic filler window N = 16320, m = N/128 (l2v also reported)",
+  "rule_c": "if the (c) ratio < 0.7 the upstream-perturbation sentence is added with R = 1 / ratio",
+  "rule_d": "if first is censored or above N/4 = 4088, use 'A single block-first anchor does not reach this level within m <= N/4.'"
+ },
+ "reference_note": "e2e rel_report compares the bf16-delivered gated output with bf16 SDPA on the layer's own (upstream-perturbed) inputs; the operator level compares against a float64 dense reference on the exact-model captures"
+}

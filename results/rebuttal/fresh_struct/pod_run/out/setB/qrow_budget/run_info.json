@@ -1,0 +1,58 @@
+{
+ "args": {
+  "captures": "/runpod-volume/fs/captures/setB",
+  "geometry": "none",
+  "geometry_builder": null,
+  "models": "llama,qwen,mistral",
+  "split": "test",
+  "seqs": "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15",
+  "tasks": "niah,vt,fwe",
+  "layers": "",
+  "heads": "0,1",
+  "windows": "late",
+  "analyzer": [
+   "qrow_budget=/runpod-volume/fs/repo/code/rebuttal/offline/qrow_budget.py:analyze"
+  ],
+  "device": "cpu",
+  "dtype": "float64",
+  "threads": 27,
+  "workers": 27,
+  "limit_files": 0,
+  "sample_windows": 0,
+  "sample_seed": 20260925,
+  "f64_spotcheck": 0,
+  "save_npz": false,
+  "resume": true,
+  "progress": 20,
+  "out": "/runpod-volume/fs/out/setB/qrow_budget"
+ },
+ "analyzers": [
+  "qrow_budget"
+ ],
+ "windows": [
+  "late"
+ ],
+ "files": 4608,
+ "jobs": 9216,
+ "rows_written": {
+  "qrow_budget.llama": 2688,
+  "qrow_budget.mistral": 3072,
+  "qrow_budget.qwen": 3456
+ },
+ "skipped": {},
+ "duplicates_skipped": 0,
+ "f64_spotcheck_windows": 0,
+ "elapsed_s": 400.6,
+ "threads": 27,
+ "workers": 27,
+ "torch": "2.13.0+cu129",
+ "numpy": "2.5.2",
+ "python": "3.12.13",
+ "host_cpu": "x86_64",
+ "code_sha256": {
+  "capsweep.py": "af0ba86783a352b27f0767d860e591fae92fe6c97e31ca61c80e854a9a2a5421",
+  "h2lab.py": "83ce578f0762c27fb53d37fd27ef462b9f09305d24951f615e105592021eef03",
+  "b0_sweep.py": "daecb63ac097eeb20b963ccdec984096f743742145da429888c9c773ba19d8f8",
+  "b4_confirm.py": "2383e4b8d02cba43a86f2b08281c0c71f29d0a964b7e0550779a1eaf13c69320"
+ }
+}

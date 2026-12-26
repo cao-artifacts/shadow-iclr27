@@ -1,0 +1,206 @@
+{
+ "authority": "confirmed by the author delegation of 2026-09-25",
+ "code": {
+  "fd_anchor_pertask.py": {
+   "path": "code/anchor/fd_anchor_pertask.py",
+   "sha256": "7710967316444147d5719fda06698f08c37bc2399da6578161ba73f991d90fcb"
+  },
+  "lb_fresh_counts.json": {
+   "path": "results/round1/S18/lb_fresh_counts.json",
+   "sha256": "6f71b82711c359faeabf415ef3b9199d0d5a99474ed11ae481724df837ece6c4"
+  },
+  "power_table.json": {
+   "path": "results/round1/S18/power_table.json",
+   "sha256": "c51735904fe49d0c68474cfc6819c35523b4b874b12331335e8375d6167fc653"
+  },
+  "power_table.py": {
+   "path": "code/round1/S18/power_table.py",
+   "sha256": "ceb75a611638f8ccc40b4e6860a97099f969fd604c07685e77ea472180296198"
+  },
+  "prereg_analysis.py": {
+   "path": "code/round1/S18/prereg_analysis.py",
+   "sha256": "714e38e8e65e3dfb540ffd994e3f44993bea02d36d263ebda41c4ae041d76356"
+  },
+  "tests_prereg_analysis.py": {
+   "path": "code/round1/S18/tests_prereg_analysis.py",
+   "sha256": "7b0ea70c888af6a31a5c29ba0454418f1fbf3f6f117ef852553efe5c103f6c08"
+  }
+ },
+ "e2e_r3_files_at_registration": [
+  "results/e2e_r3/causality_tests.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/fwe_27.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/fwe_27.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/fwe_27.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/fwe_37.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/fwe_37.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/fwe_37.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/fwe_4.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/fwe_4.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/fwe_4.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/fwe_8.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/fwe_8.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/fwe_8.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_2wikimqa_13.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_2wikimqa_13.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_2wikimqa_13.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_2wikimqa_20.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_2wikimqa_20.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_2wikimqa_20.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_2wikimqa_22.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_2wikimqa_22.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_2wikimqa_22.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_2wikimqa_33.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_2wikimqa_33.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_2wikimqa_33.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_hotpotqa_17.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_hotpotqa_17.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_hotpotqa_17.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_hotpotqa_30.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_hotpotqa_30.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_hotpotqa_30.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_hotpotqa_37.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_hotpotqa_37.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_hotpotqa_37.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_hotpotqa_7.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_hotpotqa_7.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/lb_hotpotqa_7.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/niah_1.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/niah_1.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/niah_1.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/niah_12.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/niah_12.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/niah_12.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/niah_3.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/niah_3.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/niah_3.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/niah_7.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/niah_7.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/niah_7.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/vt_15.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/vt_15.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/vt_15.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/vt_21.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/vt_21.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/vt_21.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/vt_22.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/vt_22.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/vt_22.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/vt_27.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/vt_27.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k/vt_27.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/fwe_10.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/fwe_10.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/fwe_10.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/fwe_2.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/fwe_2.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/fwe_2.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/fwe_23.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/fwe_23.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/fwe_23.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/fwe_7.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/fwe_7.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/fwe_7.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_2wikimqa_0.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_2wikimqa_0.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_2wikimqa_0.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_2wikimqa_18.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_2wikimqa_18.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_2wikimqa_18.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_2wikimqa_24.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_2wikimqa_24.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_2wikimqa_24.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_2wikimqa_7.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_2wikimqa_7.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_2wikimqa_7.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_hotpotqa_11.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_hotpotqa_11.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_hotpotqa_11.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_hotpotqa_14.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_hotpotqa_14.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_hotpotqa_14.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_hotpotqa_17.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_hotpotqa_17.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_hotpotqa_17.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_hotpotqa_6.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_hotpotqa_6.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/lb_hotpotqa_6.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/niah_16.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/niah_16.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/niah_16.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/niah_23.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/niah_23.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/niah_23.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/niah_29.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/niah_29.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/niah_29.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/niah_7.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/niah_7.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/niah_7.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/vt_11.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/vt_11.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/vt_11.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/vt_17.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/vt_17.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/vt_17.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/vt_31.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/vt_31.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/vt_31.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/vt_7.exact.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/vt_7.fixed_mean_1-4.json",
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k/vt_7.fixed_mean_1-4_a4.json",
+  "results/e2e_r3/repro_smoke/summary.json",
+  "results/e2e_r3/repro_smoke/unit_compare.json"
+ ],
+ "e2e_r3_unit_arms_at_registration": {
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k :: exact": 20,
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k :: fixed_mean_1-4": 20,
+  "results/e2e_r3/repro_smoke/main/fd_llama3b_16k :: fixed_mean_1-4_a4": 20,
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k :: exact": 20,
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k :: fixed_mean_1-4": 20,
+  "results/e2e_r3/repro_smoke/main/fd_qwen8b_16k :: fixed_mean_1-4_a4": 20
+ },
+ "e2e_r3_unit_jsons_at_registration": 120,
+ "governs": {
+  "S32": [
+   "17a"
+  ],
+  "S33": [
+   "17a"
+  ],
+  "S34": [
+   "17a"
+  ],
+  "S35": [
+   "17a",
+   "17b"
+  ],
+  "S56": [
+   "17a"
+  ],
+  "S60": [
+   "17a",
+   "17b"
+  ],
+  "S71": [
+   "17a",
+   "17c"
+  ]
+ },
+ "note": "No unit of a registered round-3 arm existed when these notes were registered: results/e2e_r3 held only the files listed (S15 causality tests and the S19 cross-pod smoke of archived arms exact, fixed_mean_1/4@a4, fixed_mean_1/4, whose results the registrant did not read).  Every round-3 run must copy notes.<k>.sha256 for the notes that govern it into its frozen plan and its code/runpod ledger before its first unit (prereg_stamp.py stamp).",
+ "notes": {
+  "17a": {
+   "path": "docs/research_notes/17a_e2e_preregistration.md",
+   "sha256": "d88a35f2625bcd12660ca00458e139fdfcc8355b78773daf2d5da1e609fed180"
+  },
+  "17b": {
+   "path": "docs/research_notes/17b_baseline_addendum.md",
+   "sha256": "0c9f4f1b50d023e6c9a8494b9eff8ff61c224911905bf215024ff3f8d8ad8194"
+  },
+  "17c": {
+   "path": "docs/research_notes/17c_drift_addendum.md",
+   "sha256": "8bcaa57e8e7b4eb8fdca39f647248711ca537e90fd83c9366c497f68ddfb2031"
+  }
+ },
+ "registered_utc": "2026-09-25T02:51:44Z",
+ "step": "S18"
+}

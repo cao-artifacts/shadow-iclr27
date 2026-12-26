@@ -1,0 +1,156 @@
+{
+ "E5_variant_for_app_F": {
+  "Llama-3.2-3B": {
+   "inputs": {
+    "center_minus_a4": {
+     "ci95": [
+      -0.039025,
+      0.025
+     ],
+     "delta": 0.05,
+     "diff": -0.006500000000000001,
+     "lb97_5": -0.039025,
+     "tasks": [
+      "fwe",
+      "lb_2wikimqa",
+      "lb_hotpotqa",
+      "niah",
+      "vt"
+     ]
+    },
+    "rel_q_diff": {
+     "a_mean": 0.05266522910695535,
+     "b_mean": 0.059202443573917414,
+     "ci95": [
+      -0.006731455370801657,
+      -0.0063496748280157
+     ],
+     "diff": -0.0065372144669620545,
+     "rel_change": -0.11042136223313159
+    }
+   },
+   "rule": {
+    "else_where": "App F (negative result or side evidence); never replaces the headline arm",
+    "rel_q_lower": true,
+    "score_ni": true,
+    "table2_row": true
+   }
+  },
+  "Qwen3-8B-Base": {
+   "inputs": {
+    "center_minus_a4": {
+     "ci95": [
+      -0.027666666666666666,
+      0.0016666666666666666
+     ],
+     "delta": 0.05,
+     "diff": -0.010916666666666668,
+     "lb97_5": -0.027666666666666666,
+     "tasks": [
+      "fwe",
+      "lb_2wikimqa",
+      "lb_hotpotqa",
+      "niah",
+      "vt"
+     ]
+    },
+    "rel_q_diff": {
+     "a_mean": 0.04101226160112847,
+     "b_mean": 0.04547148404357639,
+     "ci95": [
+      -0.004541803325560981,
+      -0.004379245722552084
+     ],
+     "diff": -0.004459222442447916,
+     "rel_change": -0.09806634941086478
+    }
+   },
+   "rule": {
+    "else_where": "App F (negative result or side evidence); never replaces the headline arm",
+    "rel_q_lower": true,
+    "score_ni": true,
+    "table2_row": true
+   }
+  }
+ },
+ "function": "code/round1/S18/prereg_analysis.py s34_rule(center_vs_a4=endpoint(ctr - a4, E4), relq_ci95=S08 pair() rel_q 95% CI of ctr - a4)",
+ "per_model": {
+  "Llama-3.2-3B": {
+   "inputs": {
+    "center_minus_a4": {
+     "ci95": [
+      -0.052515625,
+      0.021875
+     ],
+     "delta": 0.05,
+     "diff": -0.014375,
+     "lb97_5": -0.052515625,
+     "tasks": [
+      "fwe",
+      "lb_2wikimqa",
+      "lb_hotpotqa",
+      "niah"
+     ]
+    },
+    "rel_q_diff": {
+     "a_mean": 0.05266522910695535,
+     "b_mean": 0.059202443573917414,
+     "ci95": [
+      -0.006731455370801657,
+      -0.0063496748280157
+     ],
+     "diff": -0.0065372144669620545,
+     "rel_change": -0.11042136223313159
+    }
+   },
+   "rule": {
+    "else_where": "App F (negative result or side evidence); never replaces the headline arm",
+    "rel_q_lower": true,
+    "score_ni": false,
+    "table2_row": false
+   }
+  },
+  "Qwen3-8B-Base": {
+   "inputs": {
+    "center_minus_a4": {
+     "ci95": [
+      -0.034583333333333334,
+      0.0020833333333333333
+     ],
+     "delta": 0.05,
+     "diff": -0.013645833333333334,
+     "lb97_5": -0.034583333333333334,
+     "tasks": [
+      "fwe",
+      "lb_2wikimqa",
+      "lb_hotpotqa",
+      "niah"
+     ]
+    },
+    "rel_q_diff": {
+     "a_mean": 0.04101226160112847,
+     "b_mean": 0.04547148404357639,
+     "ci95": [
+      -0.004541803325560981,
+      -0.004379245722552084
+     ],
+     "diff": -0.004459222442447916,
+     "rel_change": -0.09806634941086478
+    }
+   },
+   "rule": {
+    "else_where": "App F (negative result or side evidence); never replaces the headline arm",
+    "rel_q_lower": true,
+    "score_ni": true,
+    "table2_row": true
+   }
+  }
+ },
+ "registered": "E4",
+ "rule_text": "Table 2 row (S64) only if the rel_q paired-difference CI upper end < 0 AND the E4 one-sided 97.5% lower bound of centred - @a4 > -delta (.05); otherwise App F as a negative result / side evidence; never replaces the headline arm; descriptive, outside every correction family (17a 5.3)",
+ "table2_row": false,
+ "table2_row_per_model": {
+  "Llama-3.2-3B": false,
+  "Qwen3-8B-Base": true
+ }
+}

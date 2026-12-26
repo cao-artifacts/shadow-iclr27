@@ -1,0 +1,194 @@
+[
+ {
+  "id": "zo_vs_drop_rel_a1_128",
+  "set": "paper",
+  "a": "a1.f0.007812.kbar.rel",
+  "b": "a1.f0.007812.drop.rel",
+  "label": "a1 1/128: zero-order vs drop at the same m, rel error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_vrms_a1_128",
+  "set": "paper",
+  "a": "a1.f0.007812.kbar.vrms",
+  "b": "a1.f0.007812.drop.vrms",
+  "label": "a1 1/128: zero-order vs drop at the same m, vrms error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_abs_a1_128",
+  "set": "paper",
+  "a": "a1.f0.007812.kbar.abs",
+  "b": "a1.f0.007812.drop.abs",
+  "label": "a1 1/128: zero-order vs drop at the same m, abs error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_rel_a1_64",
+  "set": "text",
+  "a": "a1.f0.015625.kbar.rel",
+  "b": "a1.f0.015625.drop.rel",
+  "label": "a1 1/64: zero-order vs drop at the same m, rel error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_vrms_a1_64",
+  "set": "text",
+  "a": "a1.f0.015625.kbar.vrms",
+  "b": "a1.f0.015625.drop.vrms",
+  "label": "a1 1/64: zero-order vs drop at the same m, vrms error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_abs_a1_64",
+  "set": "text",
+  "a": "a1.f0.015625.kbar.abs",
+  "b": "a1.f0.015625.drop.abs",
+  "label": "a1 1/64: zero-order vs drop at the same m, abs error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_rel_a1_32",
+  "set": "text",
+  "a": "a1.f0.031250.kbar.rel",
+  "b": "a1.f0.031250.drop.rel",
+  "label": "a1 1/32: zero-order vs drop at the same m, rel error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_vrms_a1_32",
+  "set": "text",
+  "a": "a1.f0.031250.kbar.vrms",
+  "b": "a1.f0.031250.drop.vrms",
+  "label": "a1 1/32: zero-order vs drop at the same m, vrms error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_abs_a1_32",
+  "set": "text",
+  "a": "a1.f0.031250.kbar.abs",
+  "b": "a1.f0.031250.drop.abs",
+  "label": "a1 1/32: zero-order vs drop at the same m, abs error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_rel_a1_16",
+  "set": "text",
+  "a": "a1.f0.062500.kbar.rel",
+  "b": "a1.f0.062500.drop.rel",
+  "label": "a1 1/16: zero-order vs drop at the same m, rel error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_vrms_a1_16",
+  "set": "text",
+  "a": "a1.f0.062500.kbar.vrms",
+  "b": "a1.f0.062500.drop.vrms",
+  "label": "a1 1/16: zero-order vs drop at the same m, vrms error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_abs_a1_16",
+  "set": "text",
+  "a": "a1.f0.062500.kbar.abs",
+  "b": "a1.f0.062500.drop.abs",
+  "label": "a1 1/16: zero-order vs drop at the same m, abs error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_rel_a1_8",
+  "set": "text",
+  "a": "a1.f0.125000.kbar.rel",
+  "b": "a1.f0.125000.drop.rel",
+  "label": "a1 1/8: zero-order vs drop at the same m, rel error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_vrms_a1_8",
+  "set": "text",
+  "a": "a1.f0.125000.kbar.vrms",
+  "b": "a1.f0.125000.drop.vrms",
+  "label": "a1 1/8: zero-order vs drop at the same m, vrms error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_abs_a1_8",
+  "set": "text",
+  "a": "a1.f0.125000.kbar.abs",
+  "b": "a1.f0.125000.drop.abs",
+  "label": "a1 1/8: zero-order vs drop at the same m, abs error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_rel_a1_4",
+  "set": "text",
+  "a": "a1.f0.250000.kbar.rel",
+  "b": "a1.f0.250000.drop.rel",
+  "label": "a1 1/4: zero-order vs drop at the same m, rel error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_vrms_a1_4",
+  "set": "text",
+  "a": "a1.f0.250000.kbar.vrms",
+  "b": "a1.f0.250000.drop.vrms",
+  "label": "a1 1/4: zero-order vs drop at the same m, vrms error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_abs_a1_4",
+  "set": "text",
+  "a": "a1.f0.250000.kbar.abs",
+  "b": "a1.f0.250000.drop.abs",
+  "label": "a1 1/4: zero-order vs drop at the same m, abs error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_rel_a4_16",
+  "set": "text",
+  "a": "a4.f0.062500.kbar.rel",
+  "b": "a4.f0.062500.drop.rel",
+  "label": "a4 1/16: zero-order vs drop at the same m, rel error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_vrms_a4_16",
+  "set": "text",
+  "a": "a4.f0.062500.kbar.vrms",
+  "b": "a4.f0.062500.drop.vrms",
+  "label": "a4 1/16: zero-order vs drop at the same m, vrms error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_abs_a4_16",
+  "set": "text",
+  "a": "a4.f0.062500.kbar.abs",
+  "b": "a4.f0.062500.drop.abs",
+  "label": "a4 1/16: zero-order vs drop at the same m, abs error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_rel_a4_4",
+  "set": "text",
+  "a": "a4.f0.250000.kbar.rel",
+  "b": "a4.f0.250000.drop.rel",
+  "label": "a4 1/4: zero-order vs drop at the same m, rel error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_vrms_a4_4",
+  "set": "text",
+  "a": "a4.f0.250000.kbar.vrms",
+  "b": "a4.f0.250000.drop.vrms",
+  "label": "a4 1/4: zero-order vs drop at the same m, vrms error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ },
+ {
+  "id": "zo_vs_drop_abs_a4_4",
+  "set": "text",
+  "a": "a4.f0.250000.kbar.abs",
+  "b": "a4.f0.250000.drop.abs",
+  "label": "a4 1/4: zero-order vs drop at the same m, abs error",
+  "source": "S24 (1) multi-metric; gated.tex reading 1, tab:app_metrics"
+ }
+]

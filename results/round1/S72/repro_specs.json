@@ -1,0 +1,490 @@
+{
+ "date": "2026-09-25",
+ "decisions": {
+  "momentkv_second_order": "not done",
+  "quoka_e2e_rows": "q_0 + 3 lowest-cosine rows",
+  "s24_variant4_label": "tilted first-order moment (ours), not MomentKV-style"
+ },
+ "doc": "docs/planning/baseline_specs.md section 11",
+ "methods": {
+  "clusterattention": {
+   "arxiv": "2608.26965v1",
+   "bib": "clusterattention2026",
+   "budget": {
+    "budget_map_method": null,
+    "key_pair": "top-k of 128 key clusters per 64-query cluster: exact fraction ~ k/128 of a bidirectional N^2 reference; not convertible to the causal N(N+1)/2 ledger"
+   },
+   "official_code": {
+    "head": "03fbb23b4f5ea8e466fd74c2a93f3875305b0107",
+    "head_date": "2026-09-14T18:33:29+02:00",
+    "license": "MIT",
+    "status": "official code (MHA, SM90, bidirectional)",
+    "url": "https://github.com/SpoketKasper/ClusterAttention"
+   },
+   "s47": {
+    "reason": "bidirectional attention only; MHA only",
+    "verdict": "incompatible"
+   }
+  },
+  "cobs": {
+   "arxiv": "2607.09052v1",
+   "bib": "cobs2026",
+   "budget": {
+    "budget_map_method": "cobs_style",
+    "key_pair": "(Lk^2 + r Lk)/2 + n_a ceil(s/Lk)(1+r)/2 + L Lk ceil(m/Lk) + L(L+1)/2 [+ s + rho s for zero-order]"
+   },
+   "label": "COBS-style block ranking, adapted to prefill blocks (optional)",
+   "official_code": {
+    "evidence": "no link in v1; GitHub search 0 hits (2026-09-25); trained NSA architecture",
+    "status": "no official code",
+    "url": null
+   },
+   "s47": {
+    "not_comparable_to": "COBS paper numbers (trained NSA, NoPE selection branch)",
+    "rules": [
+     "aligned 32-key history blocks; descriptors = mean post-RoPE key + top-4 eigenpairs of the block covariance (full space, no subspace, no FP4, no NoPE)",
+     "per anchor row: l_b = beta q.kbar_b + beta^2/2 sum_i (q.xi_i)^2, softmax over blocks, summed over rows (COBS GQA formula with rows for heads)",
+     "top ceil(m/32) blocks exact; remainder drop or our zero-order (needs the exact q_0 row)"
+    ],
+    "unit_tests": [
+     "r=0 -> mean-pool scoring",
+     "identical keys in a block -> exact block-mass ranking",
+     "block size 1, n_a=1 -> anchor-row top-m"
+    ],
+    "verdict": "port (optional; selector only)"
+   }
+  },
+  "flexprefill": {
+   "arxiv": "2502.20766v1",
+   "bib": "lai2025flexprefill",
+   "budget": {
+    "budget_map_method": "flexprefill_*",
+    "cost_floor": {
+     "min_budget=1024": {
+      "16384": {
+       "cost_floor_high": 0.24915213178294573,
+       "kept_floor_high": 0.23352713178294573,
+       "kept_floor_low": 0.12063953488372094
+      },
+      "4194": {
+       "cost_floor_high": 0.7883015083851969,
+       "kept_floor_high": 0.7272727272727273,
+       "kept_floor_low": 0.4206773618538324
+      },
+      "8192": {
+       "cost_floor_high": 0.46586347749955404,
+       "kept_floor_high": 0.4346153846153846,
+       "kept_floor_low": 0.2326923076923077
+      },
+      "mean_over_fd_llama3b_16k_inputs": {
+       "cost_floor_high": 0.31312070660157443,
+       "cost_floor_low": 0.17479706559124483,
+       "n_units": 200
+      },
+      "mean_over_fd_qwen8b_16k_inputs": {
+       "cost_floor_high": 0.3089789945256548,
+       "cost_floor_low": 0.172258316992481,
+       "n_units": 200
+      }
+     },
+     "min_budget=512": {
+      "16384": {
+       "cost_floor_high": 0.13626453488372092,
+       "kept_floor_high": 0.12063953488372094,
+       "kept_floor_low": 0.06128875968992248
+      },
+      "4194": {
+       "cost_floor_high": 0.481706142966302,
+       "kept_floor_high": 0.4206773618538324,
+       "kept_floor_low": 0.22459893048128343
+      },
+      "8192": {
+       "cost_floor_high": 0.2639404005764771,
+       "kept_floor_high": 0.2326923076923077,
+       "kept_floor_low": 0.1201923076923077
+      },
+      "mean_over_fd_llama3b_16k_inputs": {
+       "cost_floor_high": 0.17479706559124483,
+       "cost_floor_low": 0.09964314771312184,
+       "n_units": 200
+      },
+      "mean_over_fd_qwen8b_16k_inputs": {
+       "cost_floor_high": 0.172258316992481,
+       "cost_floor_low": 0.09813291676631315,
+       "n_units": 200
+      }
+     }
+    },
+    "selector": "min(128,N) N + ceil(N/128) + a ceil(N/128)^2"
+   },
+   "cpu_interpreter_probe": {
+    "all_checks_pass": true,
+    "dense_short_path": "ValueError: numpy data itemsize (32 bits) exceeds dtype primitive_bitwidth (1 bits) for triton type int1",
+    "interpreter_bf16_dot": {
+     "note": "test-side patch of triton.runtime.interpreter create_dot (bf16 -> fp32 before matmul); FlexPrefill files untouched",
+     "rel_err_patched": 0.0,
+     "rel_err_unpatched": 8585712640.0
+    },
+    "not_verified": [
+     "NVIDIA backend code generation under triton 3.7",
+     "speed"
+    ],
+    "rel_err_vs_pattern_reference": [
+     0.004477745245078066,
+     0.004240304492435164,
+     0.004324506522621979,
+     0.00419947324433835,
+     0.0042126404388005065,
+     0.004277544886342915
+    ]
+   },
+   "facts": {
+    "batch_and_dtype": [
+     "flex_prefill/ops/flex_prefill_attention.py:244: assert q.dtype == torch.bfloat16, \"only support dtype bfloat16\"",
+     "flex_prefill/ops/flex_prefill_attention.py:535: assert q.dtype == torch.bfloat16, \"only support dtype bfloat16\"",
+     "flex_prefill/ops/flex_prefill_attention.py:672: assert q.dtype == torch.bfloat16, \"only support dtype bfloat16\""
+    ],
+    "dense_short_path": [
+     "flex_prefill/ops/flex_prefill_attention.py:1842: if q_len <= max(2 * block_size, math.ceil(min_budget / block_size) * block_size):"
+    ],
+    "flash_attn_optional": [
+     "flex_prefill/ops/flex_prefill_attention.py:1782: from transformers.utils import is_flash_attn_2_available",
+     "flex_prefill/ops/flex_prefill_attention.py:1784: if is_flash_attn_2_available():",
+     "flex_prefill/ops/flex_prefill_attention.py:1787: flash_attn_func = triton_flash_attention"
+    ],
+    "gqa": [
+     "flex_prefill/ops/flex_prefill_attention.py:151: pid_kh = pid_h // NUM_SHARE_Q_HEADS",
+     "flex_prefill/ops/flex_prefill_attention.py:361: pid_kh = pid_h // NUM_SHARE_Q_HEADS",
+     "flex_prefill/ops/flex_prefill_attention.py:763: pid_kh = pid_h // NUM_SHARE_Q_HEADS",
+     "flex_prefill/ops/flex_prefill_attention.py:1102: pid_kh = pid_h // NUM_SHARE_Q_HEADS",
+     "flex_prefill/ops/flex_prefill_attention.py:1673: num_share_q_heads = num_heads // k.shape[2]"
+    ],
+    "head_dim_asserts": [
+     "flex_prefill/ops/flex_prefill_attention.py:245: assert head_dim in {16, 32, 64, 128}, \"only support head_dim in {16, 32, 64, 128}\"",
+     "flex_prefill/ops/flex_prefill_attention.py:536: assert head_dim in {16, 32, 64, 128}, \"only support head_dim in {16, 32, 64, 128}\"",
+     "flex_prefill/ops/flex_prefill_attention.py:673: assert head_dim in {16, 32, 64, 128}, \"only support head_dim in {16, 32, 64, 128}\"",
+     "flex_prefill/ops/flex_prefill_attention.py:869: assert head_dim in {16, 32, 64, 128}, \"only support head_dim in {16, 32, 64, 128}\"",
+     "flex_prefill/ops/flex_prefill_attention.py:1837: assert head_dim in {16, 32, 64, 128}"
+    ],
+    "min_budget_to_blocks": [
+     "flex_prefill/ops/flex_prefill_attention.py:1710: num_vertical_blocks[num_vertical_blocks < min_budget] = min_budget",
+     "flex_prefill/ops/flex_prefill_attention.py:1842: if q_len <= max(2 * block_size, math.ceil(min_budget / block_size) * block_size):",
+     "flex_prefill/ops/flex_prefill_attention.py:1862: math.ceil(min_budget / block_size),"
+    ],
+    "paper_scripts_cfg": [
+     "block_size=128,flex_prefill_min_budget=1024,flex_prefill_gamma=0.9,flex_prefill_tau=0.1",
+     "block_size=128,flex_prefill_min_budget=1024,flex_prefill_gamma=0.95,flex_prefill_tau=0.1"
+    ],
+    "patch_model_families": [
+     "glm",
+     "llama",
+     "qwen2"
+    ],
+    "readme_requirements": [
+     "- `torch==2.4.0`\n",
+     "- `triton==3.0.0`\n",
+     "- `transformers==4.44.0`\n",
+     "- `flash_attn==2.6.3` (optional)\n",
+     "- `vllm==0.5.4` (optional)\n"
+    ],
+    "setup_install_requires": [
+     "setup.py:23: install_requires=[\"transformers==4.44.0\", \"triton==3.0.0\", \"einops\"],"
+    ]
+   },
+   "integration": "op-level AttentionInterface backend (upstream_gate.py): flex_prefill_attention on [1,N,Hq,d]/[1,N,Hkv,d] without repeat; decode via SDPA; no patch_model",
+   "official_code": {
+    "commits_after_frozen": 0,
+    "frozen_commit": "a24b27bf117fd6ad4ba34b0db82c598e7786fd59",
+    "frozen_commit_date": "2025-05-19T11:12:10+08:00",
+    "head": "a24b27bf117fd6ad4ba34b0db82c598e7786fd59",
+    "head_date": "2025-05-19T11:12:10+08:00",
+    "license": "Apache-2.0",
+    "status": "official code, frozen",
+    "url": "https://github.com/ByteDance-Seed/FlexPrefill"
+   },
+   "s35": {
+    "gpu_h_estimate": {
+     "audit_unit": 0.2,
+     "exact_rerun": 0.07,
+     "runs_3_gammas_2_models": "0.4-1.0",
+     "setup_and_smoke": 0.3,
+     "total": "1-1.6"
+    },
+    "how": "op level, not patch_model",
+    "runnable_llama32_3b": true,
+    "runnable_qwen3_8b": true,
+    "scope_change": [
+     "no flash-attn and no compiled extension: build timebox 0.5 H100-h",
+     "min_budget=1024 (paper)",
+     "report cost per N bucket",
+     "state that the selector reads the last 128 prompt queries (question-aware)"
+    ]
+   },
+   "s47": {
+    "fallback": "if the S35 build fails: pure-PyTorch copy of get_active_blocks on the full capture Q/K, error on the window rows (S35 fallback sentence)",
+    "verdict": "not in S47 (official end-to-end run in S35)"
+   }
+  },
+  "minference": {
+   "arxiv": "2407.02490v2",
+   "bib": "jiang2024minference",
+   "budget": {
+    "budget_map_method": "minference_vs_*",
+    "kept_upper": "(max(v,30)+max(s,50)) N",
+    "selector": "64 N"
+   },
+   "facts": {
+    "cuda_extension_import": [
+     "minference/ops/pit_sparse_flash_attention_v2.py:10: from ..cuda import convert_vertical_slash_indexes"
+    ],
+    "cuda_sources": [
+     "csrc/kernels.cpp",
+     "csrc/vertical_slash_index.cu"
+    ],
+    "gqa_repeat_kv": [
+     "minference/modules/minference_forward.py:550: key_states = repeat_kv(key_states, self.num_key_value_groups)"
+    ],
+    "head_dim_asserts": [
+     "minference/ops/pit_sparse_flash_attention_v2.py:172: assert Lk in {16, 32, 64, 128}"
+    ],
+    "install_requires": [
+     "setup.py:37: \"transformers>=4.37.0\",",
+     "setup.py:38: \"torch\",",
+     "setup.py:39: \"triton\","
+    ],
+    "llama32_or_qwen3_supported": false,
+    "release_wheels": {
+     "v0.1.5.post1": [
+      "torch2.0",
+      "torch2.1",
+      "torch2.2",
+      "torch2.3"
+     ],
+     "v0.1.6": [
+      "torch2.4",
+      "torch2.5",
+      "torch2.6"
+     ]
+    },
+    "search_candidates": [
+     "minference/modules/minference_forward.py:209: vs_list = [(30, 800), (100, 750), (500, 700), (3500, 100)]",
+     "minference/modules/minference_forward.py:260: vs_list = [(30, 800), (100, 800), (100, 750), (500, 700), (3500, 100), (1000, 4096)]"
+    ],
+    "supported_models_frozen": [
+     "gradientai/Llama-3-8B-Instruct-262k",
+     "gradientai/Llama-3-8B-Instruct-Gradient-1048k",
+     "gradientai/Llama-3-8B-Instruct-Gradient-4194k",
+     "01-ai/Yi-9B-200K",
+     "microsoft/Phi-3-mini-128k-instruct",
+     "Qwen/Qwen2-7B-Instruct",
+     "Qwen/Qwen2.5-7B-Instruct",
+     "Qwen/Qwen2.5-32B-Instruct",
+     "Qwen/Qwen2.5-72B-Instruct",
+     "Qwen/Qwen2.5-7B-Instruct-1M",
+     "Qwen/Qwen2.5-14B-Instruct-1M",
+     "THUDM/glm-4-9b-chat-1m",
+     "meta-llama/Meta-Llama-3.1-8B-Instruct",
+     "meta-llama/Meta-Llama-3.1-70B-Instruct",
+     "meta-llama/Llama-3.1-8B-Instruct",
+     "meta-llama/Llama-3.1-70B-Instruct",
+     "gradientai/Llama-3-70B-Instruct-Gradient-262k",
+     "gradientai/Llama-3-70B-Instruct-Gradient-1048k"
+    ],
+    "supported_models_head": [
+     "gradientai/Llama-3-8B-Instruct-262k",
+     "gradientai/Llama-3-8B-Instruct-Gradient-1048k",
+     "gradientai/Llama-3-8B-Instruct-Gradient-4194k",
+     "01-ai/Yi-9B-200K",
+     "microsoft/Phi-3-mini-128k-instruct",
+     "Qwen/Qwen2-7B-Instruct",
+     "Qwen/Qwen2.5-7B-Instruct",
+     "Qwen/Qwen2.5-32B-Instruct",
+     "Qwen/Qwen2.5-72B-Instruct",
+     "Qwen/Qwen2.5-7B-Instruct-1M",
+     "Qwen/Qwen2.5-14B-Instruct-1M",
+     "THUDM/glm-4-9b-chat-1m",
+     "meta-llama/Meta-Llama-3.1-8B-Instruct",
+     "meta-llama/Meta-Llama-3.1-70B-Instruct",
+     "meta-llama/Llama-3.1-8B-Instruct",
+     "meta-llama/Llama-3.1-70B-Instruct",
+     "gradientai/Llama-3-70B-Instruct-Gradient-262k",
+     "gradientai/Llama-3-70B-Instruct-Gradient-1048k",
+     "Meta-Llama-3.1-8B-Instruct",
+     "Qwen2.5-7B-Instruct"
+    ],
+    "unsupported_model_assert": [
+     "minference/minference_configuration.py:85: model_name in MODEL2PATH"
+    ],
+    "vs_last_q": [
+     "minference/modules/minference_forward.py:39: last_q = 64",
+     "minference/modules/minference_forward.py:132: last_q = 64",
+     "minference/modules/minference_forward.py:232: last_q = 64"
+    ]
+   },
+   "integration": "per-head op call (official index estimation + vertical_slash_sparse_attention) with KV repeated to Hq; decode via SDPA",
+   "official_code": {
+    "commits_after_frozen": 35,
+    "frozen_commit": "d76b76e89cb59817c89e1777c4c51b1c7f233335",
+    "frozen_commit_date": "2025-06-17T17:28:00+08:00",
+    "head": "29ef1974fcb5a1440ccf92d7d7996900230fddcf",
+    "head_date": "2026-09-10T21:46:22+08:00",
+    "license": "MIT",
+    "status": "official code, frozen",
+    "url": "https://github.com/microsoft/MInference"
+   },
+   "s35": {
+    "blockers": [
+     "minference.cuda must be compiled with nvcc against torch 2.13 (wheels only for torch <= 2.6)",
+     "no pattern config for either model (MODEL2PATH assert): offline search (~15 min A100 per model, v2 App. C.2) or uniform VS config"
+    ],
+    "gpu_h_estimate": "1-2 (build 0.2-0.5, optional search 2 x 0.25, runs 0.3-0.6)",
+    "runnable_llama32_3b": false,
+    "runnable_qwen3_8b": false,
+    "status_in_S35": "optional, 1 H100-h gate",
+    "uniform_config_suggestion": "(3500,100) and (500,700) from the official candidate grid bracket .393 at N=16384 by the upper bound"
+   },
+   "s47": {
+    "verdict": "not in S47 (optional official run in S35 (6))"
+   }
+  },
+  "momentkv": {
+   "arxiv": "2606.01563v1",
+   "bib": "momentkv2026",
+   "budget": {
+    "budget_map_method": [
+     "momentkv_prefix",
+     "momentkv_tilted"
+    ],
+    "key_pair": "prefix: n_a s + 64(L+m) + 64 + 64.5 L + L m + L(L+1)/2 -> m' = 3m + 130.5; tilted: >= 32 s for every m (equal-cost drop arm = exact)"
+   },
+   "label": "MomentKV-style first-order remainder, adapted to prefill blocks",
+   "official_code": {
+    "evidence": "no link in v1; GitHub search 0 hits (2026-09-25)",
+    "status": "no official code",
+    "url": null
+   },
+   "s47": {
+    "rules": [
+     "selector stays ours; E = O = history minus H; eviction score alpha*||r|| not ported",
+     "untilted statistics: n=|O|, mean key, mean value, S~ = sum v (k - kbar_u)^T; f_E = vbar + beta S~ q / n; Z_E = n exp(beta q.kbar_u); one normalization with the exact part",
+     "end to end: running prefix sums of all history minus the H members ((L+m) d d_v MACs per block)",
+     "no second order (decided by S72)",
+     "S24 variant (4) (anchor-tilted M1 at kbar_O) is our extension, labelled separately, not MomentKV-style"
+    ],
+    "unit_tests": [
+     "|O|=1 exact",
+     "all q_i orthogonal to {k_j - kbar_u} -> exact",
+     "halving the logit spread divides the error by about 4"
+    ],
+    "verdict": "port (remainder only)"
+   }
+  },
+  "muse": {
+   "arxiv": "2509.10406v4",
+   "bib": "muse2025",
+   "budget": {
+    "budget_map_method": null,
+    "key_pair": "per query: m ~ B/2 + k1 k2 B/C exact keys + (C-k1)(N/B) tilted monopoles; clustering ~ I_c N C d MACs per forward; default N=64k, B=8k, C=128, k1=8, k2=1 -> m ~ 4608 (.14 of N/2)"
+   },
+   "official_code": {
+    "status": "OpenReview supplementary only (v4 App. I)",
+    "url": null
+   },
+   "s47": {
+    "reason": "training-time attention; clustering over the whole sequence (not causal at token level); remainder form = our zero-order state with one key cluster",
+    "verdict": "incompatible"
+   }
+  },
+  "quoka": {
+   "arxiv": "2602.08722v1",
+   "bib": "quoka2026",
+   "budget": {
+    "budget_map_method": "quoka_style",
+    "key_pair": "n_a s + [rho s] + L m + L(L+1)/2 + 48.5 + n_a/2 (L=32); GQA group variant: n_a s / G"
+   },
+   "label": "our reimplementation of QuoKA-style selection, adapted to prefill blocks",
+   "official_code": {
+    "evidence": "v1 Reproducibility Statement: 'we have not included source code'; GitHub search 0 hits (2026-09-25)",
+    "status": "no official code",
+    "url": null
+   },
+   "s47": {
+    "rules": [
+     "block L=32 (B_CP), n_a in {1,4} representative rows (N_Q; 4/32 = 16/128), m_b = max(1, round(f s_b)) (B_SA; QuoKA's own 25% setting = f 1/4)",
+     "representative rows (a) pure QuoKA: n_a queries with the lowest cosine to the block mean; (b) block-first q_0 + (n_a-1) lowest-cosine among the other 31",
+     "score = cosine between normalized rows and normalized history keys (main); score = dot only for the degeneration test; max over rows",
+     "per query head (captures hold one query head per KV group); GQA group pre-aggregation optional flag for S57 only",
+     "remainder: drop (= QuoKA) or our zero-order remainder tilted at q_0"
+    ],
+    "unit_tests": [
+     "one-query block: rows = {q_0}; score=dot gives the anchor-1 set exactly; score=cos equals it when all key norms are equal"
+    ],
+    "verdict": "port"
+   },
+   "s57_s60": {
+    "cost": {
+     "ours_cost_ledger": 0.39197412839487333,
+     "quoka_style": 0.3921663826182007,
+     "relative_difference": 0.0004904768182396038
+    },
+    "reason": "a separate q_0 row for the remainder would add 8.0% (f=1/4) / 11.7% (f=1/8) key-pair cost, violating S60's 1% rule",
+    "remainder": "identical to fixed_mean@a4 (tilt at q_0)",
+    "rows": "[0] + 3 lowest-cosine among rows 1..31, per (head, block)"
+   }
+  },
+  "reskv": {
+   "arxiv": "2607.29591v1",
+   "bib": "reskv2026",
+   "budget": {
+    "budget_map_method": [
+     "reskv_scratch",
+     "reskv_prefix"
+    ],
+    "key_pair": "scratch: n_a s + I r (s-m)/2 + L r + L m + L(L+1)/2 (I=4): r=16 never below dense; prefix: see budget_map"
+   },
+   "label": "ResKV-style residual cluster entries, adapted to prefill blocks",
+   "official_code": {
+    "evidence": "no link in v1; GitHub search: only a same-named repository",
+    "same_named_repo": {
+     "head": "6560cfc1ddfefd47b5234a1b2479a6212845379e",
+     "url": "https://github.com/Liam-L2/reskv",
+     "verdict": "not the ResKV of arXiv 2607.29591 (authors Zhan, Chen, Shang): no k-means residual entries; SnapKV scoring with layer-importance budgets under the same name"
+    },
+    "status": "no official code",
+    "url": null
+   },
+   "s47": {
+    "rules": [
+     "E = O; k-means on O keys, 4 Lloyd iterations, init = the r keys of O with the highest selector score",
+     "entry logit beta q.kbar_c + log c_c + log g(q); gate tau=.25, alpha=12, g_min=0 over H and the in-block causal part; also report gate off",
+     "r in {16, 4} fixed; the validation proxy for r is not ported",
+     "end to end: centroids fitted once per head on a prefix, new keys assigned, per-cluster running sums minus H; fitting on all keys is not causal"
+    ],
+    "unit_tests": [
+     "r=|O|, one key per cluster, gate off -> exact attention"
+    ],
+    "verdict": "port (remainder only)"
+   }
+  },
+  "snapkv": {
+   "arxiv": "2404.14469v2",
+   "bib": "li2024snapkv",
+   "budget": {
+    "budget_map_method": null,
+    "key_pair": "prefill N(N+1)/2 + L_obs N selection"
+   },
+   "official_code": {
+    "head": "e216ddc84c5bd210378cbdbbba12ba02102aa640",
+    "head_date": "2025-07-10T14:54:27-07:00",
+    "license": "Apache-2.0",
+    "status": "official code, not used",
+    "url": "https://github.com/FasterDecoding/SnapKV"
+   },
+   "s47": {
+    "reason": "prefill is exact (cost 1.0); compression acts on the decode cache; the observation window lies after every block but the last",
+    "verdict": "incompatible"
+   }
+  }
+ },
+ "step": "S72"
+}
